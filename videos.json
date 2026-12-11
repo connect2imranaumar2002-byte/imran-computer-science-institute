@@ -172,7 +172,38 @@
     {
       "id": "web-development",
       "name": "Web Development",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Gabatarwa ga Web Development",
+          "description": "Koyi muhimman abubuwan gina shafin yanar gizo da yadda ake fara aikin Web Development.",
+          "url": "https://youtu.be/prLv5uwUtuY",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Jerin Darussa: Koyon Web Development",
+          "description": "Wannan playlist ya ƙunshi darussa masu jere domin koyon Web Development.",
+          "url": "https://youtube.com/playlist?list=PLoYCgNOIyGAB_8_iq1cL8MVeun7cB6eNc",
+          "credit": "Third-party YouTube playlist; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Ƙarin Koyon Web Development",
+          "description": "Ci gaba da fahimtar yadda ake gina shafukan yanar gizo.",
+          "url": "https://youtu.be/erEgovG9WBs",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Gina Shafin Yanar Gizo",
+          "description": "Kalli wannan bidiyo domin koyon ƙarin dabarun gina website.",
+          "url": "https://youtu.be/ysEN5RaKOlA",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Aiki da Web Development",
+          "description": "Ƙarin koyarwa domin ƙarfafa fahimtarka a gina shafukan yanar gizo.",
+          "url": "https://youtu.be/GxmfcnU3feo",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "database-backend",
