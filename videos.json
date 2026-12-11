@@ -51,6 +51,31 @@
       "name": "Recommended Videos",
       "videos": [
         {
+          "title": "Video 1",
+          "url": "https://youtu.be/XPCWdk6CO6s",
+          "credit": "Original YouTube creator"
+        },
+        {
+          "title": "Video 2",
+          "url": "https://www.youtube.com/shorts/Pb4Fbb6vVZo",
+          "credit": "Original YouTube creator"
+        },
+        {
+          "title": "Video 3",
+          "url": "https://www.youtube.com/shorts/D8gJK3bnNjk",
+          "credit": "Original YouTube creator"
+        },
+        {
+          "title": "Video 4",
+          "url": "https://youtu.be/3VjroRmxZ2Y",
+          "credit": "Original YouTube creator"
+        },
+        {
+          "title": "Video 5",
+          "url": "https://youtu.be/wMHyLXp1y0o",
+          "credit": "Original YouTube creator"
+        },
+        {
           "title": "Recommended YouTube Lesson",
           "url": "https://youtu.be/RCmq8kxJcOQ",
           "credit": "Original YouTube creator"
