@@ -40,8 +40,21 @@ try{
  if(mode==="signup"){
   const fullName=$("fullName").value.trim();if(!fullName)throw new Error("Please enter your full name.");
   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)throw error;
-  if(data.session){message("Your account has been created. Opening your student dashboard…");location.replace("dashboard.html")}
-  else{message("Account created. Please check your email to confirm your account, then log in.","ok")}
+  if(data.session){
+   message("Your account has been created. Opening your student dashboard…");
+   location.replace("dashboard.html");
+   return;
+  }
+  // If signup returned no session, try signing in immediately. This works when
+  // email confirmation is disabled; otherwise Supabase will require confirmation.
+  const {error:loginError}=await supabase.auth.signInWithPassword({email,password});
+  if(!loginError){
+   message("Your account has been created. Opening your student dashboard…");
+   location.replace("dashboard.html");
+   return;
+  }
+  message("Your account has been created, but Supabase did not issue a login session. Please check that Confirm email is OFF in Authentication settings. If email confirmation is required, confirm your email first, then log in.","error");
+
  }else{
   const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
   location.replace(nextPage);
