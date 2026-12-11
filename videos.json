@@ -208,7 +208,38 @@
     {
       "id": "database-backend",
       "name": "Database & Backend",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Database & Backend",
+          "description": "Kalli wannan bidiyo domin koyon muhimman abubuwan Database da Backend.",
+          "url": "https://youtu.be/F7Vwp2Xo5Do",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Database & Backend",
+          "description": "Ci gaba da fahimtar yadda ake adanawa da sarrafa bayanai a manhajoji.",
+          "url": "https://youtu.be/pEzrn6PIxRo",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Database & Backend",
+          "description": "Ƙarin koyarwa kan database da yadda yake aiki tare da manhaja.",
+          "url": "https://youtu.be/NzEYYemQ3_8",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Database & Backend",
+          "description": "Koyi ƙarin dabaru da ake amfani da su wajen gina backend.",
+          "url": "https://youtu.be/OeEHJgzqS1k",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 5: Database & Backend",
+          "description": "Ƙarfafa fahimtarka kan Database & Backend ta wannan darasi.",
+          "url": "https://youtu.be/gOghS3BmaxI",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "artificial-intelligence",
