@@ -25,7 +25,8 @@ const courses=[
 ["database-backend","🗄️","Database & Backend","Store data and build systems that power websites."],
 ["artificial-intelligence","🤖","Artificial Intelligence","Understand AI and use it responsibly."],
 ["cybersecurity-basics","🛡️","Cybersecurity Basics","Protect data, accounts and devices online."],
-["software-engineering","⚙️","Software Engineering","Learn software design, testing and improvement."]
+["software-engineering","⚙️","Software Engineering","Learn software design, testing and improvement."],
+["creating-applications","📱","Creating Applications — Ƙirƙirar Manhajoji","Koyi yadda ake ƙirƙirar manhajoji (applications) daga tushe."]
 ];
 const {data:{session}}=await supabase.auth.getSession();
 if(!session){location.replace("login.html?next="+encodeURIComponent("/dashboard.html"))}
