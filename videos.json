@@ -244,7 +244,38 @@
     {
       "id": "artificial-intelligence",
       "name": "Artificial Intelligence",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Artificial Intelligence",
+          "description": "Kalli wannan bidiyo domin fahimtar Artificial Intelligence da yadda ake amfani da shi.",
+          "url": "https://youtu.be/uMzUB89uSxU",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Artificial Intelligence",
+          "description": "Ci gaba da koyon muhimman dabaru da tushen ilimin AI.",
+          "url": "https://youtu.be/qYNweeDHiyU",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Artificial Intelligence",
+          "description": "Ƙarin bayani kan yadda AI ke aiki da misalai a aikace.",
+          "url": "https://youtu.be/JMUxmLyrhSk",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Artificial Intelligence",
+          "description": "Koyi ƙarin abubuwan da suka shafi fasahar Artificial Intelligence.",
+          "url": "https://youtu.be/Yq0QkCxoTHM",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 5: Artificial Intelligence",
+          "description": "Ƙarfafa fahimtarka kan AI ta wannan darasi.",
+          "url": "https://youtu.be/ad79nYk2keg",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "cybersecurity-basics",
