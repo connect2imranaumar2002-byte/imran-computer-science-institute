@@ -136,7 +136,38 @@
     {
       "id": "python-programming",
       "name": "Python Programming",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Gabatarwa ga Python",
+          "description": "Koyi menene Python da yadda ake amfani da shi wajen rubuta shirye-shiryen kwamfuta.",
+          "url": "https://youtube.com/shorts/AZ0M2s-dX4c",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Koyon Python",
+          "description": "Ƙarin bayani da misalai domin fara koyon harshen Python.",
+          "url": "https://youtube.com/shorts/nluUYtejoIE",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Python a aikace",
+          "description": "Kalli wannan bidiyo domin ƙara fahimtar amfani da Python.",
+          "url": "https://youtube.com/shorts/GfWRxr1OBm4",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Ƙarin koyon Python",
+          "description": "Ci gaba da koyon Python ta hanyar misalai masu sauƙi.",
+          "url": "https://youtube.com/shorts/80yIVH2aOy0",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 5: Python Programming cikakke",
+          "description": "Koyi muhimman abubuwan Python ta wannan cikakken darasi.",
+          "url": "https://youtu.be/kqtD5dpn9C8",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "web-development",
