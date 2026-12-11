@@ -316,7 +316,38 @@
     {
       "id": "software-engineering",
       "name": "Software Engineering",
-      "videos": []
+      "videos": [
+        {
+          "title": "Jerin Darussa: Software Engineering",
+          "description": "Wannan playlist ya ƙunshi jerin darussa kan Software Engineering.",
+          "url": "https://youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+          "credit": "Third-party YouTube playlist; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 1: Software Engineering",
+          "description": "Kalli wannan bidiyo domin koyon muhimman abubuwan Software Engineering.",
+          "url": "https://youtu.be/AlqTPomaSLA",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Software Engineering",
+          "description": "Ci gaba da fahimtar tsarin ƙirƙira da haɓaka manhajoji.",
+          "url": "https://youtu.be/IHx9ImEMuzQ",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Software Engineering",
+          "description": "Ƙarin koyarwa kan tsarawa, gwaji da inganta software.",
+          "url": "https://youtu.be/iIxZrYzJJ7I",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Software Engineering",
+          "description": "Ƙarfafa fahimtarka kan Software Engineering ta wannan darasi.",
+          "url": "https://youtu.be/5U5uSmgDFQ4",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "creating-applications",
