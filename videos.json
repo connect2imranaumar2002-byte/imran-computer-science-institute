@@ -1,0 +1,50 @@
+{
+  "instructions": "Saka YouTube video IDs ko videos array. Ana karɓar youtube.com/watch?v=ID, youtu.be/ID ko YouTube Shorts links.",
+  "courses": [
+    {
+      "id": "computer-fundamentals",
+      "name": "Computer Fundamentals",
+      "videos": []
+    },
+    {
+      "id": "html-css",
+      "name": "HTML & CSS",
+      "videos": []
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "videos": []
+    },
+    {
+      "id": "python-programming",
+      "name": "Python Programming",
+      "videos": []
+    },
+    {
+      "id": "web-development",
+      "name": "Web Development",
+      "videos": []
+    },
+    {
+      "id": "database-backend",
+      "name": "Database & Backend",
+      "videos": []
+    },
+    {
+      "id": "artificial-intelligence",
+      "name": "Artificial Intelligence",
+      "videos": []
+    },
+    {
+      "id": "cybersecurity-basics",
+      "name": "Cybersecurity Basics",
+      "videos": []
+    },
+    {
+      "id": "software-engineering",
+      "name": "Software Engineering",
+      "videos": []
+    }
+  ]
+}
