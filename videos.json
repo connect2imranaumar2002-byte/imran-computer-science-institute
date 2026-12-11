@@ -52,7 +52,50 @@
     {
       "id": "html-css",
       "name": "HTML & CSS",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Gabatarwa ga HTML da CSS",
+          "description": "Koyi menene HTML da CSS da yadda ake amfani da su wajen gina shafin yanar gizo.",
+          "url": "https://youtu.be/qz0aGYrrlhU",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Jerin Darussa: Koyon HTML da CSS",
+          "description": "Wannan playlist ya ƙunshi darussa a matakai domin koyon HTML da CSS daga tushe.",
+          "url": "https://www.youtube.com/playlist?list=PL4cUxeGkcC9ivBf_eKCPIAYXWzLlPAm6G",
+          "credit": "Third-party YouTube playlist"
+        },
+        {
+          "title": "Darasi na 2: Ƙarin Koyon HTML da CSS",
+          "description": "Ci gaba da koyon yadda ake tsara shafukan yanar gizo ta amfani da HTML da CSS.",
+          "url": "https://youtu.be/X4sClFRMJ00",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Aiki da HTML da CSS",
+          "description": "Kalli wannan bidiyo domin ƙara fahimtar yadda ake amfani da HTML da CSS wajen tsara website.",
+          "url": "https://youtu.be/cZHp-Oozg6I",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Jerin Darussa: Ayyukan HTML da CSS",
+          "description": "Wannan jerin bidiyoyi na taimakawa wajen ƙara ƙwarewa a HTML da CSS ta hanyar darussa masu jere.",
+          "url": "https://www.youtube.com/playlist?list=PL4-IK0AVhVjOJs_UjdQeyEZ_cmEV3uJvx",
+          "credit": "Third-party YouTube playlist"
+        },
+        {
+          "title": "Darasi na 4: Ƙirƙirar Shafin Yanar Gizo",
+          "description": "Koyi ƙarin dabaru kan gina da tsara shafin yanar gizo ta amfani da HTML da CSS.",
+          "url": "https://youtu.be/salY_Sm6mv4",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 5: Aiwatar da HTML da CSS",
+          "description": "Ƙarin darasi domin ƙarfafa fahimtarka da iya amfani da HTML da CSS a aikace.",
+          "url": "https://youtu.be/FQdaUv95mR8",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "javascript",
