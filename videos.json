@@ -45,6 +45,17 @@
       "id": "software-engineering",
       "name": "Software Engineering",
       "videos": []
+    },
+    {
+      "id": "recommended-videos",
+      "name": "Recommended Videos",
+      "videos": [
+        {
+          "title": "Recommended YouTube Lesson",
+          "url": "https://youtu.be/RCmq8kxJcOQ",
+          "credit": "Original YouTube creator"
+        }
+      ]
     }
   ]
 }
