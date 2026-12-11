@@ -280,7 +280,38 @@
     {
       "id": "cybersecurity-basics",
       "name": "Cybersecurity Basics",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Cybersecurity Basics",
+          "description": "Kalli wannan bidiyo domin koyon muhimman abubuwan tsaron yanar gizo.",
+          "url": "https://youtu.be/inWWhr5tnEA",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Cybersecurity Basics",
+          "description": "Ci gaba da fahimtar yadda ake kare asusu da bayanai a intanet.",
+          "url": "https://youtu.be/r0qQbj1ycAE",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: Cybersecurity Basics",
+          "description": "Ƙarin koyarwa kan hanyoyin kariya daga barazanar yanar gizo.",
+          "url": "https://youtu.be/7jSYXvOOD_M",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Cybersecurity Basics",
+          "description": "Koyi ƙarin dabarun kiyaye na'urori da bayanan sirri.",
+          "url": "https://youtu.be/z5nc9MDbvkw",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 5: Cybersecurity Basics",
+          "description": "Ƙarfafa fahimtarka kan Cybersecurity ta wannan darasi.",
+          "url": "https://youtu.be/X-O1-l0gP5Q",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "software-engineering",
