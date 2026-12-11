@@ -47,38 +47,44 @@
       "videos": []
     },
     {
-      "id": "recommended-videos",
-      "name": "Recommended Videos",
+      "id": "creating-applications",
+      "name": "Creating Applications — Ƙirƙirar Manhajoji",
       "videos": [
         {
-          "title": "Video 1",
+          "title": "Darasi na 1: Yadda ake ƙirƙirar Application",
+          "description": "Wannan bidiyo yana cikin jerin darussan koyon ƙirƙirar manhaja. Ka kalla domin koyon matakan gina manhaja.",
           "url": "https://youtu.be/XPCWdk6CO6s",
-          "credit": "Original YouTube creator"
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
         },
         {
-          "title": "Video 2",
-          "url": "https://www.youtube.com/shorts/Pb4Fbb6vVZo",
-          "credit": "Original YouTube creator"
+          "title": "Darasi na 2: Koyon ƙirƙirar Application",
+          "description": "Ci gaba da koyon yadda ake ƙirƙirar manhajoji. Ka bi bayanin bidiyon, sannan ka gwada abin da ka koya.",
+          "url": "https://youtu.be/Pb4Fbb6vVZo",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
         },
         {
-          "title": "Video 3",
-          "url": "https://www.youtube.com/shorts/D8gJK3bnNjk",
-          "credit": "Original YouTube creator"
+          "title": "Darasi na 3: Matakan Gina Manhaja",
+          "description": "Wani bidiyo daga jerin koyon ƙirƙirar application. Ka lura da matakan da aka nuna, sannan ka yi amfani da su a aikinka.",
+          "url": "https://youtu.be/D8gJK3bnNjk",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
         },
         {
-          "title": "Video 4",
+          "title": "Darasi na 4: Koyon Gina Application",
+          "description": "Ka kalli wannan darasi domin ƙara fahimtar yadda ake ƙirƙirar application da kuma aiwatar da abin da aka koya.",
           "url": "https://youtu.be/3VjroRmxZ2Y",
-          "credit": "Original YouTube creator"
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
         },
         {
-          "title": "Video 5",
+          "title": "Darasi na 5: Ƙirƙirar Manhaja a Aiki",
+          "description": "Wannan bidiyo yana cikin jerin koyon application. Ka kalla, ka rubuta muhimman abubuwan da ka fahimta, sannan ka yi atisaye.",
           "url": "https://youtu.be/wMHyLXp1y0o",
-          "credit": "Original YouTube creator"
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
         },
         {
-          "title": "Recommended YouTube Lesson",
+          "title": "Darasi na 6: Ƙarin Koyarwa kan Application",
+          "description": "Ƙarin bidiyo domin zurfafa fahimta kan ƙirƙirar manhajoji. Ka haɗa abin da ka koya da atisayen aikinka.",
           "url": "https://youtu.be/RCmq8kxJcOQ",
-          "credit": "Original YouTube creator"
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
         }
       ]
     }
