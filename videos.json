@@ -100,7 +100,38 @@
     {
       "id": "javascript",
       "name": "JavaScript",
-      "videos": []
+      "videos": [
+        {
+          "title": "Darasi na 1: Gabatarwa ga JavaScript",
+          "description": "Koyi menene JavaScript da yadda yake taimakawa wajen sa shafukan yanar gizo su zama masu mu'amala.",
+          "url": "https://youtu.be/PkZNo7MFNFg",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 2: Koyon JavaScript daga tushe",
+          "description": "Ci gaba da koyon muhimman abubuwan JavaScript da yadda ake rubuta code.",
+          "url": "https://youtu.be/Ihy0QziLDf0",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 3: JavaScript Fundamentals",
+          "description": "Koyi muhimman ginshiƙan harshen JavaScript tare da misalai.",
+          "url": "https://youtu.be/EerdGm-ehJQ",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 4: Aiki da JavaScript",
+          "description": "Kalli wannan bidiyo domin ƙara fahimtar yadda ake amfani da JavaScript a aikace.",
+          "url": "https://youtu.be/c-I5S_zTwAc",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        },
+        {
+          "title": "Darasi na 5: Koyon JavaScript a aikace",
+          "description": "Ƙarin koyarwa da misalai domin ƙarfafa ƙwarewarka a JavaScript.",
+          "url": "https://youtu.be/W6NZfCO5SIk",
+          "credit": "Third-party YouTube video; not owned or produced by IMRAN COMPUTER SCIENCE INSTITUTE"
+        }
+      ]
     },
     {
       "id": "python-programming",
