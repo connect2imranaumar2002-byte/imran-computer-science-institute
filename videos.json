@@ -4,7 +4,50 @@
     {
       "id": "computer-fundamentals",
       "name": "Computer Fundamentals",
-      "videos": []
+      "videos": [
+        {
+          "title": "Bidiyo na 1: Gabatarwa ga Kwamfuta",
+          "description": "Koyi muhimman abubuwan da suka shafi kwamfuta da yadda ake amfani da ita.",
+          "url": "https://youtu.be/WGR0AFFaxwE",
+          "credit": "Third-party YouTube content"
+        },
+        {
+          "title": "Jerin Darussa: Koyon Computer Fundamentals",
+          "description": "Wannan playlist ya ƙunshi jerin bidiyoyi domin koyon tushen ilimin kwamfuta a matakai.",
+          "url": "https://www.youtube.com/playlist?list=PLeH4ngtDM7eE-1_mdWuXWyZrI_FMHnyJ0",
+          "credit": "Third-party YouTube playlist"
+        },
+        {
+          "title": "Bidiyo na 2: Koyon Muhimman Abubuwan Kwamfuta",
+          "description": "Ƙarin koyarwa kan ilimin kwamfuta da amfani da na'urorinta.",
+          "url": "https://youtu.be/qfUZBKDh9BY",
+          "credit": "Third-party YouTube content"
+        },
+        {
+          "title": "Bidiyo na 3: Fahimtar Aikin Kwamfuta",
+          "description": "Kalli wannan bidiyo domin ƙara fahimtar yadda kwamfuta da muhimman sassan aikinta suke.",
+          "url": "https://youtu.be/eEo_aacpwCw",
+          "credit": "Third-party YouTube content"
+        },
+        {
+          "title": "Bidiyo na 4: Koyon Amfani da Kwamfuta",
+          "description": "Darasi na ƙarin fahimta game da amfani da kwamfuta a karatu da ayyukan yau da kullum.",
+          "url": "https://youtu.be/rtnPIb6Dszk",
+          "credit": "Third-party YouTube content"
+        },
+        {
+          "title": "Jerin Darussa: Computer Fundamentals",
+          "description": "Wannan jerin bidiyoyi na taimakawa wajen koyon muhimman ilimin kwamfuta daga tushe.",
+          "url": "https://www.youtube.com/playlist?list=PLVbRFL6i5RVJIy_M1NKgMoVpDNXiKzDaQ",
+          "credit": "Third-party YouTube playlist"
+        },
+        {
+          "title": "Bidiyo na 5: Ƙarin Darasi kan Computer Fundamentals",
+          "description": "Ƙarin bayani da atisaye domin ƙarfafa ilimin kwamfuta.",
+          "url": "https://youtu.be/pLnN3ooJcqw",
+          "credit": "Third-party YouTube content"
+        }
+      ]
     },
     {
       "id": "html-css",
