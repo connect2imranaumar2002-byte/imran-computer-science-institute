@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#681d80">
+<title>Student Login | IMRAN COMPUTER SCIENCE INSTITUTE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#fbf5fc,#f3e8f7);color:#392443;display:grid;place-items:center;padding:22px}.box{width:min(460px,100%);background:#fff;border:1px solid #eee1f1;border-radius:24px;padding:30px;box-shadow:0 20px 60px #4f126715}.brand{display:flex;align-items:center;gap:12px;color:#5e1a75;font-weight:900;margin-bottom:22px}.mark{width:45px;height:45px;border-radius:13px;background:#681d80;color:#fff;display:grid;place-items:center}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#8b6c95}.eyebrow{color:#76248b;font-size:11px;font-weight:900;letter-spacing:2px}h1{font-size:30px;line-height:1.15;color:#511563;margin:8px 0}p{color:#786b7e;font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f7eff9;padding:5px;border-radius:12px;margin:24px 0}.tabs button{border:0;border-radius:9px;padding:11px;background:transparent;color:#6b4b75;font-weight:800;cursor:pointer}.tabs button.active{background:#681d80;color:#fff;box-shadow:0 4px 12px #681d8025}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:800;color:#5e1a75}.field input{padding:13px 14px;border:1px solid #e6d9e9;border-radius:10px;font:inherit;outline:none}.field input:focus{border-color:#8a3ca0;box-shadow:0 0 0 3px #8a3ca018}.btn{width:100%;border:0;border-radius:10px;padding:14px;background:#681d80;color:#fff;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}.btn:disabled{opacity:.6;cursor:wait}.status{display:none;padding:12px;border-radius:10px;font-size:13px;margin:15px 0}.status.show{display:block}.status.error{background:#fff0f0;color:#a52d35}.status.ok{background:#effaf3;color:#16703a}.back{display:block;text-align:center;margin-top:20px;color:#702486;font-weight:800;font-size:13px}.fine{font-size:11px;text-align:center;margin-top:16px;color:#93869a}
+</style>
+</head>
+<body>
+<main class="box">
+<a class="brand" href="index.html"><span class="mark">IC</span><span>IMRAN COMPUTER SCIENCE<small>INSTITUTE · STUDENT PORTAL</small></span></a>
+<div class="eyebrow">WELCOME, LEARNER</div><h1 id="heading">Sign in to your account</h1><p id="subheading">Continue learning with your student account.</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">Log In</button><button id="signupTab" type="button">Create Account</button></div>
+<div id="status" class="status" role="status"></div>
+<form id="authForm">
+<div class="field" id="nameField" hidden><label for="fullName">Full name</label><input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<button class="btn" id="submitBtn" type="submit">Log In</button>
+</form>
+<a class="back" href="index.html">← Back to institute website</a>
+<div class="fine">Your account is private. Never share your password with anyone.</div>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const supabase = createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const $ = id => document.getElementById(id);
+let mode = "login";
+const nextParam = new URLSearchParams(location.search).get("next");
+const nextPage = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "dashboard.html";
+function message(text,type="ok"){const box=$("status");box.textContent=text;box.className="status show "+type}
+function setMode(next){mode=next;$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("nameField").hidden=mode!=="signup";$("fullName").required=mode==="signup";$("heading").textContent=mode==="login"?"Sign in to your account":"Create your student account";$("subheading").textContent=mode==="login"?"Continue learning with your student account.":"Register once, then return any time to continue your lessons.";$("submitBtn").textContent=mode==="login"?"Log In":"Create Account";$("password").autocomplete=mode==="login"?"current-password":"new-password";$("status").className="status"}
+$("loginTab").addEventListener("click",()=>setMode("login"));$("signupTab").addEventListener("click",()=>setMode("signup"));
+const {data:{session}}=await supabase.auth.getSession();if(session)location.replace("dashboard.html");
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("submitBtn");btn.disabled=true;btn.textContent=mode==="login"?"Signing in…":"Creating account…";$("status").className="status";
+const email=$("email").value.trim();const password=$("password").value;
+try{
+ if(mode==="signup"){
+  const fullName=$("fullName").value.trim();if(!fullName)throw new Error("Please enter your full name.");
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)throw error;
+  if(data.session){message("Your account has been created. Opening your student dashboard…");location.replace("dashboard.html")}
+  else{message("Account created. Please check your email to confirm your account, then log in.","ok")}
+ }else{
+  const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
+  location.replace(nextPage);
+ }
+}catch(err){message(err.message||"Something went wrong. Please try again.","error")}
+finally{btn.disabled=false;btn.textContent=mode==="login"?"Log In":"Create Account"}
+});
+</script>
+</body></html>
