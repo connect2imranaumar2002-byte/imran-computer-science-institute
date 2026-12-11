@@ -34,4 +34,35 @@ const courses={
 const params=new URLSearchParams(location.search),key=params.get("course"),c=courses[key];
 if(c){document.title=c.name+" | IMRAN COMPUTER SCIENCE INSTITUTE";document.getElementById("title").textContent=c.name;document.getElementById("intro").textContent=c.intro;document.getElementById("outcome").textContent=c.out;document.getElementById("enroll").href="https://wa.me/2347011147059?text="+encodeURIComponent("Assalamu alaikum. Ina son yin rajista a darasin "+c.name+" a IMRAN COMPUTER SCIENCE INSTITUTE.");document.getElementById("lessons").innerHTML=c.lessons.map((l,i)=>'<article class="lesson"><button type="button" aria-expanded="false"><span>Lesson '+(i+1)+': '+l[0]+'</span><span>＋</span></button><div class="lesson-body"><p>'+l[1]+'</p><div class="note"><b>Exercise:</b> '+l[2]+'</div></div></article>').join("");document.querySelectorAll(".lesson button").forEach(b=>b.addEventListener("click",()=>{const el=b.parentElement;el.classList.toggle("open");b.setAttribute("aria-expanded",el.classList.contains("open"));b.lastElementChild.textContent=el.classList.contains("open")?"−":"＋"}));}else{document.getElementById("title").textContent="Ba a sami wannan darasin ba";document.getElementById("intro").textContent="Ka koma jerin darussa ka zaɓi ɗaya daga cikin darussan da ke akwai."}
 fetch("videos.json").then(r=>r.json()).then(data=>{const course=(data.courses||[]).find(x=>x.id===key);const list=course&&course.videos||[];const box=document.getElementById("courseVideos");if(!list.length){box.innerHTML='<p class="muted">Ba a saka bidiyon YouTube a wannan fanni ba tukuna. Ka duba shafin <a href="videos.html" style="color:#078f84;font-weight:800">Course Videos</a>.</p>';return}box.innerHTML=list.map(v=>{let id=null;try{const u=new URL(v.url);id=u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.pathname.includes("/shorts/")||u.pathname.includes("/embed/")?u.pathname.split("/").filter(Boolean).pop():u.searchParams.get("v")}catch(e){}return id?'<article style="margin:16px 0"><h3 style="margin:0 0 10px">'+v.title+'</h3><div style="aspect-ratio:16/9;background:#071a2d;border-radius:12px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+v.title.replace(/"/g,"&quot;")+'" style="width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div></article>':''}).join("")||'<p class="muted">No valid YouTube link was found.</p>'}).catch(()=>{document.getElementById("courseVideos").textContent="An kasa loda bidiyoyin a yanzu."});document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const supabase=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const {data:{session}}=await supabase.auth.getSession();
+if(!session){
+ const next=location.pathname+location.search;
+ location.replace("login.html?next="+encodeURIComponent(next));
+}else{
+ const courseId=new URLSearchParams(location.search).get("course");
+ const lessons=[...document.querySelectorAll("#lessons .lesson")];
+ if(courseId&&lessons.length){
+  const {data:progress}=await supabase.from("lesson_progress").select("lesson_index,completed").eq("user_id",session.user.id).eq("course_id",courseId);
+  const done=new Set((progress||[]).filter(x=>x.completed).map(x=>x.lesson_index));
+  lessons.forEach((lesson,index)=>{
+   const body=lesson.querySelector(".lesson-body");
+   if(!body)return;
+   const button=document.createElement("button");
+   button.type="button";button.textContent=done.has(index)?"✓ Completed":"Mark as completed";
+   button.style.cssText="margin-top:14px;border:0;border-radius:8px;padding:10px 14px;background:#20b765;color:#fff;font-weight:800;cursor:pointer";
+   if(done.has(index))button.disabled=true;
+   button.addEventListener("click",async()=>{
+    button.disabled=true;button.textContent="Saving…";
+    const {error}=await supabase.from("lesson_progress").upsert({user_id:session.user.id,course_id:courseId,lesson_index:index,completed:true,updated_at:new Date().toISOString()},{onConflict:"user_id,course_id,lesson_index"});
+    if(error){button.disabled=false;button.textContent="Try again";alert("Could not save progress: "+error.message)}
+    else{button.textContent="✓ Completed"}
+   });
+   body.appendChild(button);
+  });
+ }
+}
 </script></body></html>
