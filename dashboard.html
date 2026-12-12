@@ -12,7 +12,36 @@
 <header class="nav"><div class="wrap navin"><a class="brand" href="index.html">IMRAN COMPUTER SCIENCE INSTITUTE<small>STUDENT PORTAL</small></a><button class="btn" id="logout">Log Out</button></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome, <span id="studentName">Student</span> 👋</h1><p>Choose a course and continue learning at your own pace.</p></div></section>
 <main class="wrap content"><div class="sectionhead"><div><h2>My Courses</h2><p>All currently listed institute courses are available from your student account.</p></div></div><div id="courses" class="grid"><div class="status">Loading your courses…</div></div></main>
-<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>Student Benefits</h2><p>Certificates and monthly learning access.</p></div></div><div class="feature-grid"><article class="feature-card"><div class="icon">🎓</div><span class="feature-tag">CERTIFICATE · ₦2,000</span><h3>My Certificates</h3><p>Za a buɗe damar neman certificate bayan ka kammala dukkan darussan course ɗinka. Za a haɗa tsarin tantance kammalawa da biyan kuɗin certificate.</p><button type="button" disabled>Coming Soon · Ana shiryawa</button></article><article class="feature-card"><div class="icon">💳</div><span class="feature-tag">₦3,000 / MONTH</span><h3>Monthly Subscription</h3><p>Subscription na wata-wata zai ba ka damar shiga dukkan Premium Courses yayin da rajistarka take aiki. Tsarin biyan subscription yana kan shiryawa.</p><button type="button" disabled>Coming Soon · Ana shiryawa</button></article></div></section><footer class="foot"><div class="wrap">© <span id="year"></span> IMRAN COMPUTER SCIENCE INSTITUTE · Learn. Build. Innovate.</div></footer>
+<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>Student Benefits</h2><p>Certificates and monthly learning access.</p></div></div><div class="feature-grid"><article class="feature-card"><div class="icon">🎓</div><span class="feature-tag">CERTIFICATE · ₦2,000</span><h3>My Certificates</h3><p>Za a buɗe damar neman certificate bayan ka kammala dukkan darussan course ɗinka. Za a haɗa tsarin tantance kammalawa da biyan kuɗin certificate.</p><label for="certificateCourse" style="display:block;font-size:13px;font-weight:800;color:#5e1a75;margin:12px 0 6px">Zaɓi course ɗin da ka kammala</label><select id="certificateCourse" style="width:100%;padding:11px;border:1px solid #e5d8e9;border-radius:8px;margin-bottom:10px"><option value="">Loading courses...</option></select><button type="button" id="requestCertificate">Pay ₦2,000 & Get Certificate</button><p id="certificateStatus" style="font-size:12px;margin-top:9px"></p></article><article class="feature-card"><div class="icon">💳</div><span class="feature-tag">₦3,000 / MONTH</span><h3>Monthly Subscription</h3><p>Subscription na wata-wata zai ba ka damar shiga dukkan Premium Courses yayin da rajistarka take aiki. Tsarin biyan subscription yana kan shiryawa.</p><button type="button" disabled>Coming Soon · Ana shiryawa</button></article></div></section>
+<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>My Issued Certificates</h2><p>Certificates you have successfully paid for.</p></div></div><div id="certificateList" class="status">Loading certificates…</div></section>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const courseNames={"computer-fundamentals":"Computer Fundamentals","html-css":"HTML & CSS","javascript":"JavaScript","python-programming":"Python Programming","web-development":"Web Development","database-backend":"Database & Backend","artificial-intelligence":"Artificial Intelligence","cybersecurity-basics":"Cybersecurity Basics","software-engineering":"Software Engineering","creating-applications":"Creating Applications"};
+const {data:{session}}=await sb.auth.getSession();
+if(session){
+ const select=document.getElementById("certificateCourse"),status=document.getElementById("certificateStatus"),button=document.getElementById("requestCertificate");
+ const [{data:progress},{data:certs}] = await Promise.all([
+  sb.from("lesson_progress").select("course_id,lesson_index,completed").eq("user_id",session.user.id).eq("completed",true),
+  sb.from("certificates").select("id,course_id,certificate_number,issued_at").eq("user_id",session.user.id).order("issued_at",{ascending:false})
+ ]);
+ const done=new Map();(progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
+ const issued=new Set((certs||[]).map(x=>x.course_id));
+ select.innerHTML='<option value="">-- Zaɓi course --</option>'+Object.entries(courseNames).map(([id,name])=>'<option value="'+id+'" '+(done.get(id)?.size>=5&&!issued.has(id)?'':'disabled')+'>'+name+(issued.has(id)?' · Certificate already issued':done.get(id)?.size>=5?' · Completed':' · Not completed')+'</option>').join('');
+ const list=document.getElementById("certificateList");
+ list.innerHTML=certs?.length?certs.map(x=>'<p style="margin:8px 0"><strong>'+courseNames[x.course_id]+'</strong> · '+x.certificate_number+'<br><a href="certificate.html?id='+encodeURIComponent(x.id)+'" style="display:inline-block;margin-top:5px;padding:8px 12px;background:#681d80;color:white;border-radius:7px">View / Print Certificate ↗</a></p>').join(''):'Ba ka da certificate tukuna. Ka kammala duk darussa 5 na course sannan ka nema.';
+ button.addEventListener("click",async()=>{
+  const courseId=select.value;if(!courseId){status.textContent="Da farko zaɓi course ɗin da ka kammala.";return;}
+  button.disabled=true;status.textContent="Ana haɗawa da Paystack…";
+  try{const {data,error}=await sb.functions.invoke("initialize-payment",{body:{type:"certificate",course_id:courseId}});
+   if(error){let msg=error.message;if(error.context?.json){try{const x=await error.context.json();msg=x.error||x.message||msg}catch{}}throw new Error(msg);}
+   if(!data?.authorization_url)throw new Error(data?.error||"Ba a iya fara biyan kuɗi ba.");
+   location.href=data.authorization_url;
+  }catch(e){status.textContent=e.message||"An samu matsala.";button.disabled=false;}
+ });
+}
+</script>
+<footer class="foot"><div class="wrap">© <span id="year"></span> IMRAN COMPUTER SCIENCE INSTITUTE · Learn. Build. Innovate.</div></footer>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const supabase=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
