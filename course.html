@@ -74,6 +74,16 @@ if(!session){
  location.replace("login.html?next="+encodeURIComponent(next));
 }else{
  const courseId=new URLSearchParams(location.search).get("course");
+ const activitySessionKey="imran_activity_session";
+ let activitySession=sessionStorage.getItem(activitySessionKey);
+ if(!activitySession){activitySession=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2));sessionStorage.setItem(activitySessionKey,activitySession);}
+ const logCourseActivity=async(type="page_view")=>{
+  try{await supabase.from("student_activity").insert({user_id:session.user.id,page_path:location.pathname,course_id:courseId,activity_type:type,session_id:activitySession});}
+  catch(error){console.warn("Student activity tracking unavailable",error);}
+ };
+ logCourseActivity("page_view");
+ setInterval(()=>{if(!document.hidden)logCourseActivity("heartbeat");},5*60*1000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)logCourseActivity("heartbeat");});
  const lessons=[...document.querySelectorAll("#lessons .lesson")];
  if(courseId&&lessons.length){
   const {data:progress}=await supabase.from("lesson_progress").select("lesson_index,completed").eq("user_id",session.user.id).eq("course_id",courseId);
