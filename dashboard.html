@@ -70,6 +70,16 @@ const freeCertificateCourses=new Set(["computer-fundamentals","html-css"]);
 const courseNames={"computer-fundamentals":"Computer Fundamentals","html-css":"HTML & CSS","javascript":"JavaScript","python-programming":"Python Programming","web-development":"Web Development","database-backend":"Database & Backend","artificial-intelligence":"Artificial Intelligence","cybersecurity-basics":"Cybersecurity Basics","software-engineering":"Software Engineering","creating-applications":"Creating Applications"};
 const {data:{session}}=await sb.auth.getSession();
 if(session){
+ const activitySessionKey="imran_activity_session";
+ let activitySession=sessionStorage.getItem(activitySessionKey);
+ if(!activitySession){activitySession=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2));sessionStorage.setItem(activitySessionKey,activitySession);}
+ const logStudentActivity=async(type="page_view")=>{
+  try{await sb.from("student_activity").insert({user_id:session.user.id,page_path:location.pathname,course_id:null,activity_type:type,session_id:activitySession});}
+  catch(error){console.warn("Student activity tracking unavailable",error);}
+ };
+ logStudentActivity("page_view");
+ let activityHeartbeat=setInterval(()=>{if(!document.hidden)logStudentActivity("heartbeat");},5*60*1000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)logStudentActivity("heartbeat");});
  const select=document.getElementById("certificateCourse"),status=document.getElementById("certificateStatus"),button=document.getElementById("requestCertificate");
  const testButton=document.getElementById("testCertifier");
  const monthlyButton=document.getElementById("subscribeMonthly"),monthlyStatus=document.getElementById("monthlyStatus");
