@@ -32,7 +32,12 @@ const {data:{session}}=await supabase.auth.getSession();
 if(!session){location.replace("login.html?next="+encodeURIComponent("/dashboard.html"))}
 else{
  const meta=session.user.user_metadata||{};document.getElementById("studentName").textContent=meta.full_name||session.user.email||"Student";
- document.getElementById("courses").innerHTML=courses.map(c=>'<article class="card"><div class="icon">'+c[1]+'</div><h3>'+c[2]+'</h3><p>'+c[3]+'</p><a href="course.html?course='+encodeURIComponent(c[0])+'">Open Course →</a></article>').join("");
+ const paidPrices={"javascript":5000,"python-programming":7000,"web-development":10000,"database-backend":5000,"artificial-intelligence":5000,"cybersecurity-basics":5000,"software-engineering":5000,"creating-applications":5000};
+ document.getElementById("courses").innerHTML=courses.map(c=>{
+  const price=paidPrices[c[0]];
+  const badge=price?'<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:#fff1d8;color:#8a5200;font-size:11px;font-weight:900">PREMIUM · ₦'+price.toLocaleString("en-NG")+'</span>':'<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f8ef;color:#16703a;font-size:11px;font-weight:900">FREE</span>';
+  return '<article class="card"><div class="icon">'+c[1]+'</div><h3>'+c[2]+'</h3>'+badge+'<p>'+c[3]+'</p><a href="course.html?course='+encodeURIComponent(c[0])+'">'+(price?"View Course & Pay →":"Open Free Course →")+'</a></article>';
+ }).join("");
 }
 document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.replace("login.html")});
 document.getElementById("year").textContent=new Date().getFullYear();
