@@ -22,10 +22,12 @@ try{
  else{
   const {data,error}=await supabase.functions.invoke("verify-payment",{body:{reference}});
   if(error)throw error;
-  if(!data?.success||!data.course_id)throw new Error(data?.error||"Ba a tabbatar da biyan kuɗin ba tukuna. Kada ka sake biya; tuntuɓi makaranta idan an cire kuɗi.");
+  if(!data?.success)throw new Error(data?.error||"Ba a tabbatar da biyan kuɗin ba tukuna. Kada ka sake biya; tuntuɓi makaranta idan an cire kuɗi.");
   status.textContent="Alhamdulillah! An tabbatar da biyan kuɗinka.";
   if(data.type==="certificate"&&data.certificate_id){location.replace("certificate.html?id="+encodeURIComponent(data.certificate_id));}
-  else{status.textContent+=" Ana buɗe darasinka…";location.replace("course.html?course="+encodeURIComponent(data.course_id)+"&payment=success");}
+  else if(data.type==="monthly_subscription"){status.textContent+=" An kunna Monthly Subscription ɗinka. Ana buɗe dashboard…";location.replace("dashboard.html?subscription=active");}
+  else if(data.course_id){status.textContent+=" Ana buɗe darasinka…";location.replace("course.html?course="+encodeURIComponent(data.course_id)+"&payment=success");}
+  else{throw new Error("Ba a gane nau'in biyan kuɗin ba. Tuntuɓi makaranta kafin sake biya.");}
  }
 }catch(e){fail(e.message||"An samu matsala wajen tabbatar da biyan kuɗi.");}
 </script>
