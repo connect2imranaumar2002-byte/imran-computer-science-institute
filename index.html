@@ -93,6 +93,17 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 @media(prefers-reduced-motion:reduce){.welcome-marquee span,.wa-loader,.wa:before{animation:none}}
 
 .brand .mark{width:58px;height:58px;border-radius:50%;padding:0;background:transparent;box-shadow:0 3px 14px #0004;overflow:hidden;flex:0 0 58px}.brand .mark img{width:100%;height:100%;display:block;object-fit:contain}
+
+/* Embedded administrator panel */
+.admin-entry{width:min(1160px,92%);margin:34px auto 70px;border:1px solid #eaddec;border-radius:20px;background:#fff;box-shadow:0 12px 35px #34113d10;overflow:hidden}
+.admin-entry summary{list-style:none;cursor:pointer;padding:19px 22px;background:linear-gradient(100deg,#651b7d,#842d99);color:#fff;font-weight:850;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-entry summary::-webkit-details-marker{display:none}
+.admin-entry summary:after{content:"＋";font-size:22px}
+.admin-entry[open] summary:after{content:"−"}
+.admin-entry .admin-hint{padding:10px 20px 0;color:#75697b;font-size:13px}
+.admin-entry iframe{display:block;width:100%;height:900px;border:0;background:#f7f4f8}
+@media(max-width:650px){.admin-entry iframe{height:1050px}.admin-entry{margin:22px auto 50px}}
+
 </style>
 </head>
 <body>
@@ -129,8 +140,15 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 <button class="btn darkbtn" id="registerSubmit" type="submit">Create Account & Continue →</button>
 <p style="margin-top:14px;text-align:center">Already registered? <a href="login.html" style="font-weight:800">Student Login</a></p>
 </form></div></div></section>
+
+<details class="admin-entry" id="admin-access">
+<summary>🔐 ADMIN PANEL — Buɗe akwatin mai kula da makaranta</summary>
+<p class="admin-hint">Wannan akwatin na mai kula da institute ne kawai. Shigar da admin email da password domin ganin rajistar ɗalibai.</p>
+<iframe src="admin.html" title="IMRAN Institute secure administrator panel" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</details>
+
 </main>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><strong>IMRAN COMPUTER SCIENCE INSTITUTE</strong><p>Learn. Build. Innovate.</p></div><div><strong>Quick Links</strong><p><a href="#courses">Courses</a> · <a href="#about">About</a> · <a href="#register">Rajista</a> · <a href="admin.html">Admin</a></p></div><div><strong>Contact</strong><p>07011147059<br>imranaumar342@gmail.com</p></div></div><div class="copyright">© <span id="year"></span> IMRAN COMPUTER SCIENCE INSTITUTE. All rights reserved.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footgrid"><div><strong>IMRAN COMPUTER SCIENCE INSTITUTE</strong><p>Learn. Build. Innovate.</p></div><div><strong>Quick Links</strong><p><a href="#courses">Courses</a> · <a href="#about">About</a> · <a href="#register">Rajista</a> · <a href="#admin-access">Admin Panel</a></p></div><div><strong>Contact</strong><p>07011147059<br>imranaumar342@gmail.com</p></div></div><div class="copyright">© <span id="year"></span> IMRAN COMPUTER SCIENCE INSTITUTE. All rights reserved.</div></div></footer>
 <a class="wa" href="https://wa.me/2347011147059?text=Assalamu%20alaikum" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.21c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.7-1.33-1.57-1.49-1.84-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/><path fill="currentColor" d="M16.03 3C8.85 3 3.01 8.83 3.01 16c0 2.29.6 4.52 1.75 6.48L3 29l6.69-1.75A12.98 12.98 0 0 0 16.03 29C23.2 29 29.04 23.17 29.04 16S23.2 3 16.03 3zm0 23.82c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.97 1.04 1.06-3.87-.27-.42A10.77 10.77 0 0 1 5.25 16c0-5.94 4.83-10.77 10.78-10.77S26.8 10.06 26.8 16s-4.83 10.82-10.77 10.82z"/></svg><span>Chat with us</span><i class="wa-loader"></i></a>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script type="module">
