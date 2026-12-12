@@ -12,7 +12,7 @@
 <script type="module">
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const ADMIN="connect2imranaumar2002@gmail.com";
-const sb=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const sb=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);let records=[];
 function note(id,msg){$(id).textContent=msg;$(id).classList.remove("hidden")}
 function showDashboard(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadRecords()}
