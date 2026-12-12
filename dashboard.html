@@ -110,7 +110,9 @@ if(session){
  ]);
  const done=new Map();(progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
  const issued=new Set((certs||[]).map(x=>x.course_id));
- select.innerHTML='<option value="">-- Zaɓi course --</option>'+Object.entries(courseNames).map(([id,name])=>'<option value="'+id+'" '+(done.get(id)?.size>=5&&!issued.has(id)?'':'disabled')+'>'+name+(freeCertificateCourses.has(id)?' · COURSE FREE · CERTIFICATE FREE':' · CERTIFICATE ₦2,000')+(issued.has(id)?' · CERTIFICATE ALREADY ISSUED':done.get(id)?.size>=5?' · COMPLETED · READY':' · LOCKED · COMPLETE 5 LESSONS FIRST')+'</option>').join('');
+ const eligibleCourses=Object.entries(courseNames).filter(([id])=>(done.get(id)?.size||0)>=5&&!issued.has(id));
+ select.disabled=eligibleCourses.length===0;
+ select.innerHTML='<option value="">'+(eligibleCourses.length?'-- Zaɓi course da ka kammala --':'🔒 Kammala darussa 5 domin buɗe certificate')+'</option>'+eligibleCourses.map(([id,name])=>'<option value="'+id+'">'+name+(freeCertificateCourses.has(id)?' · COURSE FREE · CERTIFICATE FREE':' · CERTIFICATE ₦2,000')+'</option>').join('');
  const list=document.getElementById("certificateList");
  list.innerHTML=certs?.length?certs.map(x=>'<div style="padding:15px 0;border-bottom:1px solid #eee"><strong>'+courseNames[x.course_id]+'</strong> · '+x.certificate_number+'<br><span style="display:inline-block;margin:6px 0;color:#16703a;font-size:12px;font-weight:800">✓ Official Institute Certificate</span><br><a href="certificate.html?id='+encodeURIComponent(x.id)+'" style="display:inline-block;margin-top:7px;padding:10px 14px;background:#681d80;color:white;border-radius:7px;text-decoration:none;font-weight:800">View / Download Official Certificate ↗</a></div>').join(''):'Ba ka da certificate tukuna. Ka kammala duk darussa 5 na course sannan ka nema.';
  function updateCertificateChoice(){
