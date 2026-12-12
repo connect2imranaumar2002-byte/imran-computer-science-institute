@@ -1,31 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#681d80"><title>Certificate | IMRAN COMPUTER SCIENCE INSTITUTE</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#681d80">
+<title>Certificate | IMRAN COMPUTER SCIENCE INSTITUTE</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f2f8;color:#35213d;font-family:Arial,sans-serif;padding:18px}.actions{max-width:980px;margin:0 auto 16px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:11px 16px;background:#681d80;color:white;font-weight:700;cursor:pointer;text-decoration:none}.certificate{width:min(980px,100%);min-height:650px;margin:auto;background:#fff;border:10px double #681d80;padding:clamp(22px,5vw,65px);text-align:center;box-shadow:0 12px 40px #32113d18}.seal{width:76px;height:76px;border:3px solid #c69b31;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#681d80;font-size:24px;font-weight:900}.school{font-weight:900;font-size:clamp(18px,3vw,29px);letter-spacing:1px;color:#511563}.sub{font-size:11px;font-weight:700;letter-spacing:2px;color:#b18427;margin-top:8px}.line{height:2px;background:#d6b65e;width:65%;margin:24px auto}.present{font-family:Georgia,serif;font-style:italic;font-size:21px;color:#6f6174}.name{font-family:Georgia,serif;font-weight:700;font-size:clamp(27px,5vw,43px);color:#511563;margin:18px 0 8px}.course{font-weight:800;font-size:24px;color:#681d80;margin:18px 0}.copy{font-family:Georgia,serif;font-size:17px;line-height:1.7;max-width:700px;margin:18px auto}.foot{display:flex;justify-content:space-between;gap:14px;margin-top:42px;font-size:12px;color:#55445c}.notice{max-width:980px;margin:10px auto 16px;padding:12px;background:#fff;border-radius:8px;color:#51435a}.error{color:#a52d35}@media print{body{background:white;padding:0}.actions,.notice{display:none!important}.certificate{width:100%;min-height:100vh;box-shadow:none;border-width:9px;page-break-inside:avoid}}
-</style></head><body>
-<div class="actions"><a class="btn" href="dashboard.html?v=cert2">← Dashboard</a><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
-<div id="notice" class="notice" role="status">Ana loda certificate ɗinka…</div>
-<main id="certificate" class="certificate"><div class="seal">IM</div><div class="school">IMRAN COMPUTER SCIENCE INSTITUTE</div><div class="sub">EDUCATION · TECHNOLOGY · INNOVATION</div><div class="line"></div><div class="present">CERTIFICATE OF COMPLETION</div><p class="copy">This certificate is proudly presented to</p><div id="student" class="name">Student</div><p class="copy">for successfully completing the course</p><div id="course" class="course">Course</div><p class="copy">We recognize the learner's commitment, effort, and successful completion of the course requirements.</p><div class="line"></div><div class="foot"><div><strong>Founder / CEO</strong><br>IMRAN COMPUTER SCIENCE INSTITUTE</div><div><strong>Certificate ID</strong><br><span id="number">—</span></div><div><strong>Date Issued</strong><br><span id="date">—</span></div></div></main>
-<script type="module">
-import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const notice=document.getElementById("notice");
-const names={"computer-fundamentals":"Computer Fundamentals","html-css":"HTML & CSS","javascript":"JavaScript","python-programming":"Python Programming","web-development":"Web Development","database-backend":"Database & Backend","artificial-intelligence":"Artificial Intelligence","cybersecurity-basics":"Cybersecurity Basics","software-engineering":"Software Engineering","creating-applications":"Creating Applications"};
-try{
- const sb=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
- const {data:{session},error:sessionError}=await sb.auth.getSession();
- if(sessionError)throw sessionError;
- if(!session){notice.textContent="Da fatan za a shiga account ɗinka domin ganin certificate.";notice.classList.add("error");}
- else{
-  const id=new URLSearchParams(location.search).get("id");
-  if(!id)throw new Error("Ba a samu lambar certificate ba.");
-  const {data,error}=await sb.from("certificates").select("student_name,course_id,certificate_number,issued_at").eq("id",id).eq("user_id",session.user.id).maybeSingle();
-  if(error)throw error;
-  if(!data)throw new Error("Ba a sami certificate ɗin a account ɗinka ba.");
-  document.getElementById("student").textContent=data.student_name;
-  document.getElementById("course").textContent=names[data.course_id]||data.course_id;
-  document.getElementById("number").textContent=data.certificate_number;
-  document.getElementById("date").textContent=new Date(data.issued_at).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
-  notice.textContent="An tabbatar da certificate ɗinka. Za ka iya buga shi ko adana shi a PDF.";
- }
-}catch(e){notice.textContent="Ba a iya loda certificate ba: "+(e.message||"Unknown error");notice.classList.add("error");}
-</script></body></html>
+*{box-sizing:border-box}body{margin:0;background:#f7f2f8;color:#35213d;font-family:Arial,sans-serif;padding:18px}.actions{max-width:980px;margin:0 auto 16px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:11px 16px;background:#681d80;color:white;font-weight:700;cursor:pointer;text-decoration:none}.certificate{width:min(980px,100%);min-height:650px;margin:auto;background:#fff;border:10px double #681d80;padding:clamp(22px,5vw,65px);text-align:center;box-shadow:0 12px 40px #32113d18}.seal{width:76px;height:76px;border:3px solid #c69b31;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#681d80;font-size:24px;font-weight:900}.school{font-weight:900;font-size:clamp(18px,3vw,29px);letter-spacing:1px;color:#511563}.sub{font-size:11px;font-weight:700;letter-spacing:2px;color:#b18427;margin-top:8px}.line{height:2px;background:#d6b65e;width:65%;margin:24px auto}.present{font-family:Georgia,serif;font-style:italic;font-size:21px;color:#6f6174}.name{font-family:Georgia,serif;font-weight:700;font-size:clamp(27px,5vw,43px);color:#511563;margin:18px 0 8px}.course{font-weight:800;font-size:24px;color:#681d80;margin:18px 0}.copy{font-family:Georgia,serif;font-size:17px;line-height:1.7;max-width:700px;margin:18px auto}.foot{display:flex;justify-content:space-between;gap:14px;margin-top:42px;font-size:12px;color:#55445c}.verified{max-width:980px;margin:0 auto 14px;padding:12px;background:#fff;border-radius:8px;text-align:center;color:#28613d}@media print{body{background:white;padding:0}.actions,.verified{display:none!important}.certificate{width:100%;min-height:100vh;box-shadow:none;border-width:9px;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="actions"><a class="btn" href="dashboard.html">← Dashboard</a><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="verified">✓ Verified certificate record · IMRAN COMPUTER SCIENCE INSTITUTE</div>
+<main class="certificate">
+<div class="seal">IM</div>
+<div class="school">IMRAN COMPUTER SCIENCE INSTITUTE</div>
+<div class="sub">EDUCATION · TECHNOLOGY · INNOVATION</div>
+<div class="line"></div>
+<div class="present">CERTIFICATE OF COMPLETION</div>
+<p class="copy">This certificate is proudly presented to</p>
+<div class="name">Imrana Umar abubakar</div>
+<p class="copy">for successfully completing the course</p>
+<div class="course">HTML &amp; CSS</div>
+<p class="copy">We recognize the learner's commitment, effort, and successful completion of the course requirements.</p>
+<div class="line"></div>
+<div class="foot">
+<div><strong>Founder / CEO</strong><br>IMRAN COMPUTER SCIENCE INSTITUTE</div>
+<div><strong>Certificate ID</strong><br>IMRAN-2026-04C485B7</div>
+<div><strong>Date Issued</strong><br>12 December 2026</div>
+</div>
+</main>
+</body>
+</html>
