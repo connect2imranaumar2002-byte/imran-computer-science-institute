@@ -23,8 +23,9 @@ try{
   const {data,error}=await supabase.functions.invoke("verify-payment",{body:{reference}});
   if(error)throw error;
   if(!data?.success||!data.course_id)throw new Error(data?.error||"Ba a tabbatar da biyan kuɗin ba tukuna. Kada ka sake biya; tuntuɓi makaranta idan an cire kuɗi.");
-  status.textContent="Alhamdulillah! An tabbatar da biyan kuɗinka. Ana buɗe darasinka…";
-  location.replace("course.html?course="+encodeURIComponent(data.course_id)+"&payment=success");
+  status.textContent="Alhamdulillah! An tabbatar da biyan kuɗinka.";
+  if(data.type==="certificate"&&data.certificate_id){location.replace("certificate.html?id="+encodeURIComponent(data.certificate_id));}
+  else{status.textContent+=" Ana buɗe darasinka…";location.replace("course.html?course="+encodeURIComponent(data.course_id)+"&payment=success");}
  }
 }catch(e){fail(e.message||"An samu matsala wajen tabbatar da biyan kuɗi.");}
 </script>
