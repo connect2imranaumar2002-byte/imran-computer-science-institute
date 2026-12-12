@@ -12,7 +12,7 @@
 <header class="nav"><div class="wrap navin"><a class="brand" href="index.html">IMRAN COMPUTER SCIENCE INSTITUTE<small>STUDENT PORTAL</small></a><button class="btn" id="logout">Log Out</button></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome, <span id="studentName">Student</span> 👋</h1><p>Choose a course and continue learning at your own pace.</p></div></section>
 <main class="wrap content"><div class="sectionhead"><div><h2>My Courses</h2><p>All currently listed institute courses are available from your student account.</p></div></div><div id="courses" class="grid"><div class="status">Loading your courses…</div></div></main>
-<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>Student Benefits</h2><p>Certificates and monthly learning access.</p></div></div><div class="feature-grid"><article class="feature-card"><div class="icon">🎓</div><span class="feature-tag">CERTIFICATE · ₦2,000</span><h3>My Certificates</h3><p>Za a buɗe damar neman certificate bayan ka kammala dukkan darussan course ɗinka. Za a haɗa tsarin tantance kammalawa da biyan kuɗin certificate.</p><label for="certificateCourse" style="display:block;font-size:13px;font-weight:800;color:#5e1a75;margin:12px 0 6px">Zaɓi course ɗin da ka kammala</label><select id="certificateCourse" style="width:100%;padding:11px;border:1px solid #e5d8e9;border-radius:8px;margin-bottom:10px"><option value="">Loading courses...</option></select><button type="button" id="requestCertificate">Pay ₦2,000 & Get Certificate</button><button type="button" id="testCertifier" style="display:block;margin-top:10px;background:#b8860b;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:850;cursor:pointer">🧪 Gwada Certifier (Test Certificate)</button><p id="certificateStatus" style="font-size:12px;margin-top:9px"></p></article><article class="feature-card"><div class="icon">💳</div><span class="feature-tag">₦3,000 / MONTH</span><h3>Monthly Subscription</h3><p>Subscription na wata-wata zai ba ka damar shiga dukkan Premium Courses yayin da rajistarka take aiki. Tsarin biyan subscription yana kan shiryawa.</p><button type="button" disabled>Coming Soon · Ana shiryawa</button></article></div></section>
+<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>Student Benefits</h2><p>Certificates and monthly learning access.</p></div></div><div class="feature-grid"><article class="feature-card"><div class="icon">🎓</div><span class="feature-tag">CERTIFICATE · ₦2,000</span><h3>My Certificates</h3><p>Za a buɗe damar neman certificate bayan ka kammala dukkan darussan course ɗinka. Za a haɗa tsarin tantance kammalawa da biyan kuɗin certificate.</p><label for="certificateCourse" style="display:block;font-size:13px;font-weight:800;color:#5e1a75;margin:12px 0 6px">Zaɓi course ɗin da ka kammala</label><select id="certificateCourse" style="width:100%;padding:11px;border:1px solid #e5d8e9;border-radius:8px;margin-bottom:10px"><option value="">Loading courses...</option></select><button type="button" id="requestCertificate">Pay ₦2,000 & Get Certificate</button><button type="button" id="testCertifier" style="display:block;margin-top:10px;background:#b8860b;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:850;cursor:pointer">🧪 Gwada Certifier (Test Certificate)</button><p id="certificateStatus" style="font-size:12px;margin-top:9px"></p></article><article class="feature-card"><div class="icon">💳</div><span class="feature-tag">₦3,000 / MONTH</span><h3>Monthly Subscription</h3><p>Bi wannan tsarin domin samun damar shiga dukkan Premium Courses. Za a cire ₦3,000 ta atomatik duk wata har sai ka dakatar da sabuntawa.</p><button type="button" id="subscribeMonthly" style="background:#681d80;color:#fff">Subscribe Now · ₦3,000 / Month</button><p id="monthlyStatus" style="font-size:12px;margin-top:10px">Ana duba matsayin subscription…</p></article></div></section>
 <section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>My Issued Certificates</h2><p>Certificates you have successfully paid for.</p></div></div><div id="certificateList" class="status">Loading certificates…</div></section>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -22,6 +22,28 @@ const {data:{session}}=await sb.auth.getSession();
 if(session){
  const select=document.getElementById("certificateCourse"),status=document.getElementById("certificateStatus"),button=document.getElementById("requestCertificate");
  const testButton=document.getElementById("testCertifier");
+ const monthlyButton=document.getElementById("subscribeMonthly"),monthlyStatus=document.getElementById("monthlyStatus");
+ if(monthlyButton&&monthlyStatus){
+  const {data:monthly}=await sb.from("monthly_subscriptions").select("status,current_period_end,cancel_at_period_end").eq("user_id",session.user.id).maybeSingle();
+  if(monthly&&monthly.current_period_end&&new Date(monthly.current_period_end)>new Date()&&["active","non_renewing"].includes(monthly.status)){
+   monthlyButton.textContent=monthly.status==="non_renewing"?"Subscription Will End · View Status":"Subscription Active ✓";
+   monthlyButton.disabled=true;monthlyButton.style.opacity=".7";
+   monthlyStatus.textContent="Damar Premium Courses ɗinka tana aiki har zuwa "+new Date(monthly.current_period_end).toLocaleDateString("en-NG")+(monthly.cancel_at_period_end?" · Ba za a sabunta ta ba.":" · Ana sabunta ta duk wata.");
+  }else if(monthly?.status==="past_due"){
+   monthlyStatus.textContent="Biyan wata-wata bai yi nasara ba. Ka sake biyan kuɗi domin dawo da damar shiga.";
+  }else{
+   monthlyStatus.textContent="Biyan ₦3,000 a wata zai buɗe dukkan Premium Courses.";
+  }
+  monthlyButton.addEventListener("click",async()=>{
+   monthlyButton.disabled=true;monthlyButton.textContent="Ana haɗawa da Paystack…";monthlyStatus.textContent="Ana shirya biyan kuɗin subscription.";
+   try{
+    const {data,error}=await sb.functions.invoke("initialize-monthly-subscription",{body:{}});
+    if(error){let message=error.message;if(error.context?.json){try{const detail=await error.context.json();message=detail.error||detail.message||message}catch{}}throw new Error(message);}
+    if(!data?.authorization_url)throw new Error(data?.error||"Ba a iya fara subscription ba.");
+    location.href=data.authorization_url;
+   }catch(e){monthlyButton.disabled=false;monthlyButton.textContent="Sake Gwada · ₦3,000 / Month";monthlyStatus.textContent=e.message||"An samu matsala wajen fara subscription.";}
+  });
+ }
  testButton.addEventListener("click",async()=>{
   testButton.disabled=true;testButton.textContent="Ana gwada Certifier…";status.textContent="Ana ƙoƙarin bayar da test certificate zuwa email ɗin account ɗinka.";
   try{
