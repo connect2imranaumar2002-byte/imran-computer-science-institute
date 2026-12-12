@@ -115,9 +115,61 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 <section class="section path"><div class="wrap"><div class="head"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>Three Steps to Progress</h2><p>Follow a clear path from beginner to technology creator.</p></div><div class="grid"><div class="card"><div class="icon">📘</div><h3>01. Learn the Fundamentals</h3><p>Start by understanding computers, the internet, and core programming concepts.</p></div><div class="card"><div class="icon">🧑‍💻</div><h3>02. Practice</h3><p>Apply what you learn through practical lessons and small projects.</p></div><div class="card"><div class="icon">🚀</div><h3>03. Build Projects</h3><p>Combine your skills to create websites, software, and solutions to real problems.</p></div></div></div></section>
 <section class="section white" id="founder"><div class="wrap"><div class="head"><div class="eyebrow">MEET OUR FOUNDER</div><h2>Founder & CEO</h2><p>Leadership committed to education and modern technology.</p></div><div class="founder"><img class="avatar" src="assets/founder-imrana.jpg" alt="Portrait of Imrana Umar Abubakar" loading="lazy"><div><h3>Imrana Umar Abubakar</h3><p><strong>CEO & Founder</strong> · Digital Empire</p><p>Imrana Umar Abubakar is a 26-year-old Nigerian technology enthusiast from Kangon Wasagu, Danko/Wasagu Local Government Area, Kebbi State. As the Founder and CEO, he is committed to making computer science and practical digital skills easier to learn.</p><div class="profile-details"><div><b>Age</b>26</div><div><b>Position</b>CEO</div><div><b>Country</b>Nigeria</div><div><b>State</b>Kebbi State</div><div><b>Local Government Area</b>Danko/Wasagu</div><div><b>Town</b>Kangon Wasagu</div><div><b>Email</b><a href="mailto:imranaumar342@gmail.com">imranaumar342@gmail.com</a></div><div><b>Contact / WhatsApp</b><a href="https://wa.me/2347011147059">07011147059</a></div></div></div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="head"><div class="eyebrow">GET IN TOUCH</div><h2>Start Your Learning Journey</h2><p>Get in touch to learn more about our courses and how to register.</p></div><div class="formwrap"><div class="contactbox"><h3>We Are Here to Help.</h3><p>Send us a message or contact us directly via WhatsApp or email.</p><div class="contactline">📱 WhatsApp: <a href="https://wa.me/2347011147059">07011147059</a></div><div class="contactline">✉️ Email: <a href="mailto:imranaumar342@gmail.com">imranaumar342@gmail.com</a></div><div class="contactline">📍 Kangon Wasagu, Danko/Wasagu, Kebbi State, Nigeria</div><a class="btn primary" style="margin-top:18px" href="https://wa.me/2347011147059?text=Assalamu%20alaikum%2C%20ina%20son%20bayani%20game%20da%20IMRAN%20COMPUTER%20SCIENCE%20INSTITUTE.">Message Us on WhatsApp ↗</a></div>
-<form class="form" id="register" name="student-registration" method="POST" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="6dcd9a59-b54d-415e-8e28-d1869e1aca91"><input type="hidden" name="subject" value="New Student Registration - IMRAN COMPUTER SCIENCE INSTITUTE"><input type="hidden" name="from_name" value="IMRAN COMPUTER SCIENCE INSTITUTE"><input type="hidden" name="redirect" value="https://connect2imranaumar2002-byte.github.io/imran-computer-science-institute/success.html"><input type="checkbox" name="botcheck" class="hidden" style="display:none"><div class="fields"><div class="field"><label for="name">Full Name *</label><input id="name" name="name" required placeholder="Enter your name"></div><div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" required placeholder="080..."></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="example@email.com"></div><div class="field"><label for="course">Course of Interest *</label><select id="course" name="course" required><option value="">Select a course</option><option>Computer Fundamentals</option><option>HTML & CSS</option><option>JavaScript</option><option>Python Programming</option><option>Web Development</option><option>Database & Backend</option><option>Artificial Intelligence</option><option>Cybersecurity Basics</option><option>Software Engineering</option></select></div><div class="field full"><label for="message">Additional Information (optional)</label><textarea id="message" name="message" placeholder="Tell us what you would like to know..."></textarea></div></div><p class="formnote">By submitting this form, you agree to be contacted about your registration and course enquiry.</p><button class="btn darkbtn" type="submit">Submit Registration →</button></form></div></div></section>
+<form class="form" id="register" novalidate>
+<div class="fields">
+<div class="field"><label for="name">Full Name *</label><input id="name" name="name" required autocomplete="name" placeholder="Enter your name"></div>
+<div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="080..."></div>
+<div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="example@email.com"></div>
+<div class="field"><label for="regPassword">Create Password *</label><input id="regPassword" name="password" type="password" minlength="6" required autocomplete="new-password" placeholder="At least 6 characters"></div>
+<div class="field"><label for="course">Course of Interest *</label><select id="course" name="course" required><option value="">Select a course</option><option>Computer Fundamentals</option><option>HTML & CSS</option><option>JavaScript</option><option>Python Programming</option><option>Web Development</option><option>Database & Backend</option><option>Artificial Intelligence</option><option>Cybersecurity Basics</option><option>Software Engineering</option></select></div>
+<div class="field full"><label for="message">Additional Information (optional)</label><textarea id="message" name="message" placeholder="Tell us what you would like to know..."></textarea></div>
+</div>
+<p class="formnote">Create your student account once. Use your email and password to log in next time.</p>
+<div id="registrationStatus" role="status" aria-live="polite" style="display:none;margin:12px 0;padding:13px;border-radius:10px;font-size:14px"></div>
+<button class="btn darkbtn" id="registerSubmit" type="submit">Create Account & Continue →</button>
+<p style="margin-top:14px;text-align:center">Already registered? <a href="login.html" style="font-weight:800">Student Login</a></p>
+</form></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footgrid"><div><strong>IMRAN COMPUTER SCIENCE INSTITUTE</strong><p>Learn. Build. Innovate.</p></div><div><strong>Quick Links</strong><p><a href="#courses">Courses</a> · <a href="#about">About</a> · <a href="#register">Rajista</a></p></div><div><strong>Contact</strong><p>07011147059<br>imranaumar342@gmail.com</p></div></div><div class="copyright">© <span id="year"></span> IMRAN COMPUTER SCIENCE INSTITUTE. All rights reserved.</div></div></footer>
 <a class="wa" href="https://wa.me/2347011147059?text=Assalamu%20alaikum" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.21c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.7-1.33-1.57-1.49-1.84-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/><path fill="currentColor" d="M16.03 3C8.85 3 3.01 8.83 3.01 16c0 2.29.6 4.52 1.75 6.48L3 29l6.69-1.75A12.98 12.98 0 0 0 16.03 29C23.2 29 29.04 23.17 29.04 16S23.2 3 16.03 3zm0 23.82c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.97 1.04 1.06-3.87-.27-.42A10.77 10.77 0 0 1 5.25 16c0-5.94 4.83-10.77 10.78-10.77S26.8 10.06 26.8 16s-4.83 10.82-10.77 10.82z"/></svg><span>Chat with us</span><i class="wa-loader"></i></a>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const authClient=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const registrationForm=document.getElementById("register");
+if(registrationForm){
+ const statusBox=document.getElementById("registrationStatus");
+ const submitButton=document.getElementById("registerSubmit");
+ const showStatus=(text,ok=false)=>{statusBox.style.display="block";statusBox.textContent=text;statusBox.style.background=ok?"#eaf8ef":"#fff0f0";statusBox.style.color=ok?"#176b37":"#a52d35";};
+ registrationForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(submitButton.disabled)return;
+  const fullName=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const email=document.getElementById("email").value.trim().toLowerCase();
+  const password=document.getElementById("regPassword").value;
+  const course=document.getElementById("course").value;
+  const extra=document.getElementById("message").value.trim();
+  if(!fullName||!phone||!email||!course||password.length<6){showStatus("Cika dukkan bayanan da ake bukata. Password ya kasance aƙalla haruffa 6.");return;}
+  submitButton.disabled=true;submitButton.textContent="Creating your account…";
+  showStatus("Ana ƙirƙirar student account ɗinka…",true);
+  try{
+   const {data,error}=await authClient.auth.signUp({email,password,options:{data:{full_name:fullName,phone,course_of_interest:course,registration_message:extra,registration_status:"accepted"},emailRedirectTo:location.origin+"/dashboard.html"}});
+   if(error){
+    const low=(error.message||"").toLowerCase();
+    if(low.includes("already")||low.includes("registered")||low.includes("exists"))throw new Error("Wannan email ɗin ya riga ya yi rajista. Ka yi amfani da Student Login.");
+    throw error;
+   }
+   if(data.session){
+    showStatus("An karɓi rajistarka! Ana kai ka Student Dashboard…",true);
+    location.replace("dashboard.html");return;
+   }
+   const {error:loginError}=await authClient.auth.signInWithPassword({email,password});
+   if(!loginError){showStatus("An karɓi rajistarka! Ana buɗe dashboard…",true);location.replace("dashboard.html");return;}
+   showStatus("An ƙirƙiri account ɗinka, amma Supabase yana jiran tabbatar da email. Domin shiga nan take, mai kula da Supabase ya kunna kashe Confirm email a Authentication → Providers → Email. Bayan an kashe shi, sabon ɗalibi zai shiga dashboard kai tsaye.",false);
+  }catch(error){showStatus(error.message||"An samu matsala. Ka sake gwadawa.");}
+  finally{submitButton.disabled=false;submitButton.textContent="Create Account & Continue →";}
+ });
+}
+</script>
 </body></html>
