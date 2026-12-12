@@ -92,7 +92,13 @@ function addPaywall(message){
    button.disabled=true;button.textContent="Opening secure payment…";status.textContent="Ana haɗawa da Paystack, ka jira kaɗan.";
    try{
     const {data,error}=await supabase.functions.invoke("initialize-payment",{body:{course_id:courseId}});
-    if(error)throw error;
+    if(error){
+     let message=error.message||"Ba a iya fara biyan kuɗi ba.";
+     if(error.context&&typeof error.context.json==="function"){
+      try{const details=await error.context.json();message=details.error||details.message||message;}catch{}
+     }
+     throw new Error(message);
+    }
     if(!data?.authorization_url)throw new Error(data?.error||"Ba a iya fara biyan kuɗi ba.");
     location.href=data.authorization_url;
    }catch(e){button.disabled=false;button.textContent="Try Payment Again";status.textContent=e.message||"An samu matsala. Ka sake gwadawa."}
