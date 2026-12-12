@@ -109,9 +109,13 @@ if(!session){
  const next=location.pathname+location.search;
  location.replace("login.html?next="+encodeURIComponent(next));
 }else if(price){
- const {data:enrollment,error}=await supabase.from("enrollments").select("status").eq("user_id",session.user.id).eq("course_id",courseId).eq("status","active").maybeSingle();
- if(error){addPaywall("Ba a iya tabbatar da damar shiga wannan kwas ba. Ka sake gwadawa bayan ɗan lokaci.");}
- else if(!enrollment){addPaywall("Wannan Premium course ne. Ka biya kuɗin kwas domin buɗe darussa da bidiyoyinsa.");}
+ const [{data:enrollment,error},{data:monthly,error:monthlyError}]=await Promise.all([
+  supabase.from("enrollments").select("status").eq("user_id",session.user.id).eq("course_id",courseId).eq("status","active").maybeSingle(),
+  supabase.from("monthly_subscriptions").select("status,current_period_end").eq("user_id",session.user.id).maybeSingle()
+ ]);
+ const monthlyAccess=!!monthly&&["active","non_renewing"].includes(monthly.status)&&!!monthly.current_period_end&&new Date(monthly.current_period_end)>new Date();
+ if(error||monthlyError){addPaywall("Ba a iya tabbatar da damar shiga wannan kwas ba. Ka sake gwadawa bayan ɗan lokaci.");}
+ else if(!enrollment&&!monthlyAccess){addPaywall("Wannan Premium course ne. Za ka iya biyan kuɗin kwas ɗaya ko ka yi Monthly Subscription na ₦3,000 domin buɗe dukkan Premium Courses.");}
 }else if(courseId&&!freeCourses.has(courseId)){
  if(lessonPanel)lessonPanel.hidden=true;
  if(videoPanel)videoPanel.hidden=true;
