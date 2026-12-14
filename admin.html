@@ -16,7 +16,15 @@
   <div class="controls">
     <button id="sendEmailTest" class="btn">Send a test email</button>
     <button id="refreshEmailLogs" class="btn secondary">Refresh message history</button>
+    <button id="refreshOutbox" class="btn secondary">Refresh queued messages</button>
   </div>
+  <div class="controls">
+    <button id="queueMotivation" class="btn">Prepare motivational messages</button>
+    <button id="queueInactive" class="btn secondary">Prepare 24-hour reminders</button>
+  </div>
+  <p class="muted">These actions only prepare messages in a paused queue. They do not email students.</p>
+  <h3>Message queue</h3>
+  <div class="tablewrap"><table style="min-width:700px"><thead><tr><th>Date</th><th>Recipient</th><th>Type</th><th>Subject</th><th>Status</th></tr></thead><tbody id="outboxRows"><tr><td colspan="5">Sign in to load the queue.</td></tr></tbody></table></div>
   <div id="emailCenterStatus" class="status">Test messages go only to the institute's test inbox: certificatesimraninstitute@gmail.com.</div>
   <h3>Recent email activity</h3>
   <div class="tablewrap">
@@ -56,6 +64,25 @@ async function refreshEmailLogs(){
  }catch(err){body.innerHTML="<tr><td colspan='6'>Could not load history.</td></tr>";$("emailCenterStatus").textContent="❌ "+(err.message||"Unable to load email history.");}
 }
 $("refreshEmailLogs").addEventListener("click",refreshEmailLogs);
+async function refreshOutbox(){
+ const body=$("outboxRows");body.innerHTML="<tr><td colspan='5'>Loading queue…</td></tr>";
+ try{
+  const data=await callEmailCenter("list_outbox"),items=data.messages||[];
+  body.innerHTML=items.length?items.map(x=>"<tr><td>"+esc(new Date(x.created_at).toLocaleString())+"</td><td>"+esc(x.recipient_email)+"</td><td>"+esc(x.message_type)+"</td><td>"+esc(x.subject)+"</td><td>"+esc(x.status)+"</td></tr>").join(""):"<tr><td colspan='5'>No queued messages.</td></tr>";
+ }catch(err){body.innerHTML="<tr><td colspan='5'>"+esc(err.message||"Could not load queue.")+"</td></tr>"}
+}
+$("refreshOutbox").addEventListener("click",refreshOutbox);
+async function prepareMessages(action,button){
+ button.disabled=true;$("emailCenterStatus").textContent="Preparing messages…";
+ try{
+  const data=await callEmailCenter(action);
+  $("emailCenterStatus").textContent="✅ Prepared "+data.queued+" message(s). They remain paused and have not been sent.";
+  await refreshOutbox();
+ }catch(err){$("emailCenterStatus").textContent="❌ "+(err.message||"Could not prepare messages.");}
+ finally{button.disabled=false}
+}
+$("queueMotivation").addEventListener("click",()=>prepareMessages("queue_motivation",$("queueMotivation")));
+$("queueInactive").addEventListener("click",()=>prepareMessages("queue_inactive_reminders",$("queueInactive")));
 $("sendEmailTest").addEventListener("click",async()=>{
  const b=$("sendEmailTest");b.disabled=true;$("emailCenterStatus").textContent="Sending a test message to certificatesimraninstitute@gmail.com…";
  try{
