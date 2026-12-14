@@ -7,9 +7,25 @@
 <main class="wrap">
 <section id="loginPanel" class="panel login"><h1>Admin sign in</h1><p class="muted">Use the authorized institute administrator account.</p><div id="loginStatus" class="status hidden"></div><form id="loginForm"><input id="email" class="field" type="email" placeholder="Admin email" autocomplete="username" required><input id="password" class="field" type="password" placeholder="Admin password" autocomplete="current-password" required><button class="btn" style="width:100%">Sign in securely</button></form><p class="muted"><small>Only the configured admin account can read student records.</small></p></section>
 <section id="dashboard" class="hidden">
-<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1 style="margin:0">Student Management</h1><p class="muted" style="margin:5px 0">Live learning activity, student profiles and certificates.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="testResend" class="btn">✉️ Test email connection</button><button id="logout" class="btn secondary">Log out</button></div></div><div id="status" class="status">Loading records…</div><div class="grid"><div class="metric"><b id="total">—</b><span>Total registered students</span></div><div class="metric"><b id="today">—</b><span>Registered today</span></div><div class="metric"><b id="courses">—</b><span>Different courses</span></div><div class="metric"><b id="onlineCount">0</b><span>Online now · last 10 minutes</span></div></div></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1 style="margin:0">Student Management</h1><p class="muted" style="margin:5px 0">Live learning activity, student profiles and certificates.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="testResend" class="btn">✉️ Email Message Center</button><button id="logout" class="btn secondary">Log out</button></div></div><div id="status" class="status">Loading records…</div><div class="grid"><div class="metric"><b id="total">—</b><span>Total registered students</span></div><div class="metric"><b id="today">—</b><span>Registered today</span></div><div class="metric"><b id="courses">—</b><span>Different courses</span></div><div class="metric"><b id="onlineCount">0</b><span>Online now · last 10 minutes</span></div></div></div>
 <div class="panel"><h2>👨‍🎓 Student accounts</h2><p class="muted">Taɓa sunan kowane ɗalibi domin buɗe cikakken bayanan account ɗinsa, courses, progress da tarihin shiga.</p><div class="controls"><input id="search" type="search" placeholder="Search name, email, phone or course"><button id="refresh" class="btn secondary">Refresh</button><button id="export" class="btn">Download CSV</button></div><div class="tablewrap"><table><thead><tr><th>Student account</th><th>7-day activity chart</th><th>Email</th><th>Phone</th><th>Registered course</th><th>Last course visited</th><th>Registration</th><th>Online status</th><th>Activity</th><th>Last seen</th><th>Visits · 7 days</th><th>Registered</th></tr></thead><tbody id="rows"></tbody></table></div><div class="muted" style="margin-top:14px"><b>Activity colours:</b> <span style="color:#159653">💚 Green = 4–7 active days</span> · <span style="color:#98651b">🟤 Brown = 1–3 active days</span> · <span style="color:#d43b45">❤️ Red = no visit in 7 days</span>. The small animated line shows daily visits over the last week.</div></div>
-<div class="panel" id="manualCertificate"><h2>🎓 Issue a student certificate</h2><p class="muted">Enter the registered student email and choose the course completed. The system checks all 5 lessons before issuing.</p><form id="manualCertForm" class="certform"><label>Student email<input id="certStudentEmail" type="email" placeholder="student@example.com" required></label><label>Completed course<select id="certCourse" required><option value="">Choose course</option><option value="computer-fundamentals">Computer Fundamentals</option><option value="html-css">HTML & CSS</option><option value="javascript">JavaScript</option><option value="python-programming">Python Programming</option><option value="web-development">Web Development</option><option value="database-backend">Database & Backend</option><option value="artificial-intelligence">Artificial Intelligence</option><option value="cybersecurity-basics">Cybersecurity Basics</option><option value="software-engineering">Software Engineering</option><option value="creating-applications">Creating Applications</option></select></label><button id="issueCertButton" class="btn">Issue certificate</button></form><div id="certSendStatus" class="status hidden" style="margin-top:14px"></div></div>
+
+<div class="panel" id="emailCenter">
+  <h2>✉️ Email Message Center</h2>
+  <p class="muted">Manage the institute email connection and review the email activity log. Student-wide sending is paused until a verified sending domain is available.</p>
+  <div class="controls">
+    <button id="sendEmailTest" class="btn">Send a test email</button>
+    <button id="refreshEmailLogs" class="btn secondary">Refresh message history</button>
+  </div>
+  <div id="emailCenterStatus" class="status">Test messages go only to the institute's test inbox: certificatesimraninstitute@gmail.com.</div>
+  <h3>Recent email activity</h3>
+  <div class="tablewrap">
+    <table style="min-width:760px">
+      <thead><tr><th>Date</th><th>Recipient</th><th>Message type</th><th>Subject</th><th>Status</th><th>Provider ID</th></tr></thead>
+      <tbody id="emailLogRows"><tr><td colspan="6">Sign in as administrator to load email history.</td></tr></tbody>
+    </table>
+  </div>
+</div>\n<div class="panel" id="manualCertificate"><h2>🎓 Issue a student certificate</h2><p class="muted">Enter the registered student email and choose the course completed. The system checks all 5 lessons before issuing.</p><form id="manualCertForm" class="certform"><label>Student email<input id="certStudentEmail" type="email" placeholder="student@example.com" required></label><label>Completed course<select id="certCourse" required><option value="">Choose course</option><option value="computer-fundamentals">Computer Fundamentals</option><option value="html-css">HTML & CSS</option><option value="javascript">JavaScript</option><option value="python-programming">Python Programming</option><option value="web-development">Web Development</option><option value="database-backend">Database & Backend</option><option value="artificial-intelligence">Artificial Intelligence</option><option value="cybersecurity-basics">Cybersecurity Basics</option><option value="software-engineering">Software Engineering</option><option value="creating-applications">Creating Applications</option></select></label><button id="issueCertButton" class="btn">Issue certificate</button></form><div id="certSendStatus" class="status hidden" style="margin-top:14px"></div></div>
 </section></main>
 <div id="studentShade" class="shade" role="dialog" aria-modal="true" aria-labelledby="pName"><div class="profile"><div class="profileTop"><div><small class="muted">STUDENT ACCOUNT · IMRAN INSTITUTE</small><h2 id="pName" style="margin:5px 0"></h2><div id="pSignal" class="signal"></div></div><button id="pClose" class="btn secondary">✕ Close</button></div><p id="pContact" class="muted"></p><div id="pStats" class="stats"></div><h3>📚 Course progress</h3><div id="pCourses"></div><h3>📈 Activity trend · last 7 days</h3><div id="pChart"></div><h3>🕘 Account history</h3><div id="pTimeline" class="timeline"></div><div class="actions"><button id="pCert" class="btn">🎓 Prepare certificate</button><button id="pMessage" class="btn secondary">✉️ Send a message</button></div><form id="pMessageForm" class="hidden"><h3>Send student message</h3><input id="pSubject" placeholder="Message subject" required><textarea id="pBody" placeholder="Write your message…" required></textarea><button class="btn">Open email to send</button><small class="muted">Your email app will open with the student's email and message ready. Press Send there.</small></form></div></div>
 <script type="module">
@@ -23,7 +39,32 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 async function checkSession(){const {data:{session}}=await sb.auth.getSession();if(!session)return;if((session.user.email||"").toLowerCase()!==ADMIN){await sb.auth.signOut();note("loginStatus","Access denied: this account is not the institute admin.");return}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");await loadRecords()}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await checkSession()}catch(err){note("loginStatus",err.message||"Sign-in failed.")}finally{b.disabled=false}});
 $("logout").addEventListener("click",async()=>{await sb.auth.signOut();location.reload()});
-$("testResend").addEventListener("click",async()=>{const b=$("testResend");b.disabled=true;const before=$("status").textContent;note("status","Sending a Resend connection test to certificatesimraninstitute@gmail.com…");try{const {data,error}=await sb.functions.invoke("resend-test-email",{body:{}});if(error){let msg=error.message;if(error.context?.json){try{const d=await error.context.json();msg=d.error||msg}catch{}}throw new Error(msg)}if(!data?.success)throw new Error(data?.error||"Test email failed.");$("status").textContent="✅ Test email accepted by Resend. Check certificatesimraninstitute@gmail.com inbox and Spam. Message ID: "+(data.id||"accepted");}catch(err){$("status").textContent="❌ Resend test failed: "+(err.message||"Unknown error");}finally{b.disabled=false}});
+$("testResend").addEventListener("click",()=>{$("emailCenter").scrollIntoView({behavior:"smooth"});refreshEmailLogs()});
+async function callEmailCenter(action){
+ const {data,error}=await sb.functions.invoke("admin-email-center",{body:{action}});
+ if(error){let msg=error.message;if(error.context?.json){try{const d=await error.context.json();msg=d.error||msg}catch{}}throw new Error(msg)}
+ if(!data?.success)throw new Error(data?.error||"Email center request failed.");
+ return data;
+}
+async function refreshEmailLogs(){
+ const body=$("emailLogRows");body.innerHTML="<tr><td colspan='6'>Loading message history…</td></tr>";
+ try{
+  const data=await callEmailCenter("list_logs");
+  const logs=data.logs||[];
+  body.innerHTML=logs.length?logs.map(x=>"<tr><td>"+esc(new Date(x.created_at).toLocaleString())+"</td><td>"+esc(x.recipient_email)+"</td><td>"+esc(x.message_type)+"</td><td>"+esc(x.subject)+"</td><td>"+esc(x.status)+"</td><td>"+esc(x.provider_message_id||"—")+"</td></tr>").join(""):"<tr><td colspan='6'>No email activity recorded yet.</td></tr>";
+  $("emailCenterStatus").textContent="Loaded "+logs.length+" recent email record(s).";
+ }catch(err){body.innerHTML="<tr><td colspan='6'>Could not load history.</td></tr>";$("emailCenterStatus").textContent="❌ "+(err.message||"Unable to load email history.");}
+}
+$("refreshEmailLogs").addEventListener("click",refreshEmailLogs);
+$("sendEmailTest").addEventListener("click",async()=>{
+ const b=$("sendEmailTest");b.disabled=true;$("emailCenterStatus").textContent="Sending a test message to certificatesimraninstitute@gmail.com…";
+ try{
+  const data=await callEmailCenter("send_test");
+  $("emailCenterStatus").textContent="✅ Resend accepted the test email. Check the test inbox and Spam. Provider ID: "+(data.provider_message_id||"accepted");
+  await refreshEmailLogs();
+ }catch(err){$("emailCenterStatus").textContent="❌ "+(err.message||"Test email failed.");await refreshEmailLogs()}
+ finally{b.disabled=false}
+});
 async function loadRecords(){
  note("status","Loading student registrations, activity and course progress…");
  const [reg,act,prog]=await Promise.all([
