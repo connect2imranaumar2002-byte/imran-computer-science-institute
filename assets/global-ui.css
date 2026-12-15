@@ -23,3 +23,20 @@ body.ici-dark a{color:#8de5d6}
 @media(prefers-reduced-motion:reduce){.ici-global-bar *{scroll-behavior:auto!important;transition:none!important}}
 
 .ici-promo{text-decoration:none;display:block}.ici-promo:hover{text-decoration:underline}
+
+/* Global controls: visible campaign banner and clean language bar */
+.ici-global-bar{position:relative;z-index:1001;background:#f8f4fb;border-bottom:1px solid #e6d9ed;color:#4b3153;font:500 13px/1.4 Inter,system-ui,sans-serif}
+.ici-ad-banner{min-height:40px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:7px 12px;background:linear-gradient(90deg,#501365,#1769aa 58%,#16834b);color:white;text-align:center}
+.ici-ad-banner span{font-size:11px;font-weight:900;letter-spacing:1px;color:#d9f7e5}
+.ici-ad-banner a{color:white;font-weight:850;text-decoration:none}
+.ici-ad-banner a:hover{text-decoration:underline}
+.ici-global-inner{width:min(1400px,94%);min-height:48px;margin:auto;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:6px 0}
+.ici-controls-spacer{margin-right:auto}
+.ici-control{display:flex;align-items:center;gap:6px}
+.ici-control label{font-weight:750}
+.ici-control select{font:inherit;border:1px solid #d9c9e1;border-radius:9px;background:#fff;color:#382642;padding:7px 10px;min-height:34px}
+.ici-global-bar select:focus-visible{outline:3px solid #20b765;outline-offset:2px}
+#ici-translate-engine,.goog-te-gadget{display:none!important}
+iframe.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate{display:none!important;visibility:hidden!important;height:0!important}
+body{top:0!important}
+@media(max-width:650px){.ici-global-inner{justify-content:space-between;gap:7px}.ici-controls-spacer{display:none}.ici-ad-banner{gap:3px;flex-direction:column;font-size:11px}.ici-ad-banner span{font-size:10px}.ici-control{font-size:12px}.ici-control select{max-width:145px;padding:6px 7px}}
