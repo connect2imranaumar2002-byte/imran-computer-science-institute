@@ -7,6 +7,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#fbf5fc,#f3e8f7);color:#392443;display:grid;place-items:center;padding:22px}.box{width:min(480px,100%);background:#fff;border:1px solid #eee1f1;border-radius:24px;padding:30px;box-shadow:0 20px 60px #4f126715}.brand{display:flex;align-items:center;gap:12px;color:#5e1a75;font-weight:900;margin-bottom:22px;text-decoration:none}.mark{width:45px;height:45px;border-radius:13px;background:#681d80;color:#fff;display:grid;place-items:center}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#8b6c95}.eyebrow{color:#76248b;font-size:11px;font-weight:900;letter-spacing:2px}h1{font-size:30px;line-height:1.15;color:#511563;margin:8px 0}p{color:#786b7e;font-size:14px;line-height:1.55}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f7eff9;padding:5px;border-radius:12px;margin:20px 0 14px;gap:4px}.tabs button{border:0;border-radius:9px;padding:11px;background:transparent;color:#6b4b75;font-weight:800;cursor:pointer}.tabs button.active{background:#681d80;color:#fff;box-shadow:0 4px 12px #681d8025}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:800;color:#5e1a75}.field input{width:100%;padding:13px 14px;border:1px solid #e6d9e9;border-radius:10px;font:inherit;outline:none}.field input:focus{border-color:#8a3ca0;box-shadow:0 0 0 3px #8a3ca018}.btn{width:100%;border:0;border-radius:10px;padding:14px;background:#681d80;color:#fff;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}.btn:disabled{opacity:.6;cursor:wait}.google{background:#fff;color:#392443;border:1px solid #ded3e2;display:flex;justify-content:center;align-items:center;gap:10px}.google-mark{font-weight:1000;font-size:19px;color:#4285f4}.divider{display:flex;align-items:center;gap:12px;color:#9a8da0;font-size:11px;font-weight:800;margin:17px 0}.divider:before,.divider:after{content:"";height:1px;background:#eee4f0;flex:1}.status{display:none;padding:12px;border-radius:10px;font-size:13px;line-height:1.5;margin:15px 0}.status.show{display:block}.status.error{background:#fff0f0;color:#a52d35}.status.ok{background:#effaf3;color:#16703a}.back{display:block;text-align:center;margin-top:20px;color:#702486;font-weight:800;font-size:13px}.fine{font-size:11px;text-align:center;margin-top:16px;color:#93869a}@media(max-width:420px){.box{padding:22px}h1{font-size:27px}}
 </style>
+  <link rel="stylesheet" href="assets/global-ui.css">
 </head>
 <body>
 <main class="box">
@@ -76,5 +77,6 @@ $("authForm").addEventListener("submit",async e=>{
 });
 
 </script>
+  <script src="assets/global-ui.js" defer></script>
 </body>
 </html>
