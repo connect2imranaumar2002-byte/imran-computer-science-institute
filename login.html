@@ -22,10 +22,9 @@
 <div class="field"><label for="password">Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required></div>
 <button class="btn" id="submitBtn" type="submit">Log In</button>
 </form>
-<div class="divider">OR CONTINUE WITH</div>
-<button class="btn google" id="googleBtn" type="button"><span class="google-mark">G</span> Continue with Google</button>
+
 <a class="back" href="index.html">← Back to institute website</a>
-<div class="fine">Your account is private. Never share your password or verification code with anyone.</div>
+<div class="fine">Your account is private. Never share your password with anyone.</div>
 </main>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -45,7 +44,7 @@ function setMode(value){
  $("nameField").hidden=mode!=="signup";
  $("fullName").required=mode==="signup";
  $("heading").textContent=mode==="login"?"Sign in to your account":"Create your student account";
- $("subheading").textContent=mode==="login"?"Continue learning with your student account.":"Register using your email address or continue with Google.";
+ $("subheading").textContent=mode==="login"?"Continue learning with your student account.":"Register using your email address and password.";
  $("password").autocomplete=mode==="login"?"current-password":"new-password";
  $("submitBtn").textContent=mode==="login"?"Log In":"Create Account";
  clearMessage();
