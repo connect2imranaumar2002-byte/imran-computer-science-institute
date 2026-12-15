@@ -116,13 +116,41 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 .hero-slider-dots button:focus-visible{outline:3px solid #ffc857;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.hero-photo .hero-slide,.hero-slider-dots button{transition:none}}
 
+
+/* Professional navigation, support access and slider controls */
+.menu-toggle{display:none;background:transparent;color:#fff;border:1px solid #ffffff65;border-radius:9px;padding:9px 12px;font-size:21px;cursor:pointer}
+.mobile-login{display:none}
+.support-float{position:fixed;left:20px;bottom:20px;z-index:25;display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:50px;background:#fff;color:#681d80;border:1px solid #e8d8ed;box-shadow:0 8px 28px #32113d25;font-size:13px;font-weight:900;letter-spacing:.5px;transition:transform .2s,box-shadow .2s}
+.support-float:hover{transform:translateY(-3px);box-shadow:0 12px 30px #32113d30}
+.support-symbol{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#681d80;color:#fff;font-size:16px}
+.hero-slider-dots button{width:9px;height:9px}
+@media(max-width:850px){
+ .menu-toggle{display:block;margin-left:auto}
+ .navin{position:relative}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;padding:14px 4%;background:#681d80;box-shadow:0 14px 22px #260d3025;flex-direction:column;align-items:stretch;gap:0}
+ .links.is-open{display:flex}
+ .links a{padding:12px 8px;border-bottom:1px solid #ffffff25}
+ .mobile-login{display:block;font-weight:850}
+ .desktop-login{display:none}
+}
+@media(max-width:560px){.support-float{left:12px;bottom:14px;padding:10px 13px;font-size:12px}.support-symbol{width:23px;height:23px}}
+
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>🎓 Education • Technology • Innovation</span><span>📞 07011147059 &nbsp; | &nbsp; ✉️ imranaumar342@gmail.com</span></div></div>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark"><img src="assets/imran-institute-logo.svg" alt="IMRAN INSTITUTE logo"></span><span>IMRAN INSTITUTE<small>COMPUTER SCIENCE</small></span></a><nav class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#founder">Founder</a><a href="#contact">Contact</a></nav><a class="btn primary" href="login.html">Student Login ↗</a></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark"><img src="assets/imran-institute-logo.svg" alt="IMRAN INSTITUTE logo"></span><span>IMRAN INSTITUTE<small>COMPUTER SCIENCE</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-links">☰</button><nav class="links" id="primary-links"><a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#founder">Founder</a><a href="#contact">Contact</a><a class="mobile-login" href="login.html">Student Login ↗</a></nav><a class="btn primary desktop-login" href="login.html">Student Login ↗</a></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">WELCOME TO THE FUTURE</div><div class="welcome-marquee" aria-label="Welcome to all new students"><span>✦ WELCOME TO IMRAN INSTITUTE — WE ARE GLAD YOU ARE HERE! ✦</span></div><h1>Learn Technology.<br><span>Build Your Future.</span></h1><p>IMRAN COMPUTER SCIENCE INSTITUTE is dedicated to teaching Computer Science, Programming, and modern technology skills through practical lessons.</p><div class="actions"><a class="btn primary" href="#courses">Explore Courses →</a><a class="btn outline" href="login.html">Student Portal ↗</a><a class="btn outline" href="#about">Learn More</a></div></div><div class="hero-card hero-visual"><div class="hero-photo"><img class="hero-slide is-active" src="file_00000000019082109a090614a38ac022.png" alt="IMRAN Institute students learning computer science" fetchpriority="high"><img class="hero-slide" src="file_00000000b22881f48b72bae906298d6b.png" alt="IMRAN Institute campus and students learning technology" loading="lazy"><div class="hero-slider-dots" aria-label="Choose hero image"><button class="is-active" type="button" aria-label="Show image 1" aria-current="true"></button><button type="button" aria-label="Show image 2" aria-current="false"></button></div><div class="photo-badge"><span>✦</span> Learn • Create • Innovate</div></div><div class="stats"><div class="stat"><b>01</b><span>Start from the basics</span></div><div class="stat"><b>∞</b><span>Room to innovate</span></div><div class="stat"><b>100%</b><span>Focused learning</span></div></div></div></div></section>
+<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">WELCOME TO THE FUTURE</div><div class="welcome-marquee" aria-label="Welcome to all new students"><span>✦ WELCOME TO IMRAN INSTITUTE — WE ARE GLAD YOU ARE HERE! ✦</span></div><h1>Learn Technology.<br><span>Build Your Future.</span></h1><p>IMRAN COMPUTER SCIENCE INSTITUTE is dedicated to teaching Computer Science, Programming, and modern technology skills through practical lessons.</p><div class="actions"><a class="btn primary" href="#courses">Explore Courses →</a><a class="btn outline" href="login.html">Student Portal ↗</a><a class="btn outline" href="#about">Learn More</a></div></div><div class="hero-card hero-visual"><div class="hero-photo" role="region" aria-label="Institute learning highlights">
+<img class="hero-slide is-active" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=82" alt="Students collaborating on computers" fetchpriority="high">
+<img class="hero-slide" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=82" alt="Technology team working together on a digital project" loading="lazy">
+<img class="hero-slide" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=82" alt="Web developer working on a computer" loading="lazy">
+<img class="hero-slide" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=82" alt="Students learning and collaborating in a modern workspace" loading="lazy">
+<img class="hero-slide" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=82&sat=-25" alt="Collaborative digital skills training" loading="lazy">
+<img class="hero-slide" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=82&sat=-20" alt="Teamwork and innovation in technology" loading="lazy">
+<div class="hero-slider-dots" aria-label="Choose a featured image">
+<button class="is-active" type="button" aria-label="Show image 1" aria-current="true"></button><button class="" type="button" aria-label="Show image 2" aria-current="false"></button><button class="" type="button" aria-label="Show image 3" aria-current="false"></button><button class="" type="button" aria-label="Show image 4" aria-current="false"></button><button class="" type="button" aria-label="Show image 5" aria-current="false"></button><button class="" type="button" aria-label="Show image 6" aria-current="false"></button>
+</div><div class="photo-badge"><span>✦</span> Learn • Create • Innovate</div></div><div class="stats"><div class="stat"><b>01</b><span>Start from the basics</span></div><div class="stat"><b>∞</b><span>Room to innovate</span></div><div class="stat"><b>100%</b><span>Focused learning</span></div></div></div></div></section>
 <section class="section white" id="about"><div class="wrap about"><div class="aboutbox"><div><div class="eyebrow">OUR MISSION</div><div class="big">01<span style="color:white">/</span>∞</div></div><div><h3>Practical Knowledge. A Brighter Future.</h3><p>We empower students to learn technology through understanding, practice, and building their own projects.</p></div></div><div class="abouttext"><div class="eyebrow">ABOUT OUR INSTITUTE</div><h2>A place to learn modern technology skills.</h2><p>Our mission is to help people interested in technology build a strong foundation in Computer Science and Programming, progressing from core concepts to practical skills.</p><p>Whether you are a beginner or looking to improve your skills, you can choose a course that matches your goals.</p><div class="ticks"><span>Structured courses</span><span>Practical learning</span><span>Learn from the basics</span><span>Encouraging innovation</span></div></div></div></section>
 <section class="section" id="courses"><div class="wrap"><div class="head"><div class="eyebrow">OUR COURSES</div><h2>Choose What You Want to Learn</h2><p>Start with the fundamentals, build your skills, and use your knowledge to create real projects.</p></div><div class="grid">
 <div class="card"><div class="icon">💻</div><h3>Computer Fundamentals</h3><p>Learn about computers, operating systems, files, the internet, and essential computer skills.</p><span class="tag">BEGINNER LEVEL →</span><a class="btn darkbtn course-link" href="course.html?course=computer-fundamentals">Explore Courses →</a></div>
@@ -161,8 +189,18 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 
 </main>
 <footer class="footer"><div class="wrap"><div class="footgrid"><div><strong>IMRAN COMPUTER SCIENCE INSTITUTE</strong><p>Learn. Build. Innovate.</p></div><div><strong>Quick Links</strong><p><a href="#courses">Courses</a> · <a href="#about">About</a> · <a href="#register">Rajista</a> · <a href="#admin-access">Admin Panel</a></p></div><div><strong>Contact</strong><p>07011147059<br>imranaumar342@gmail.com</p></div></div><div class="copyright">© <span id="year"></span> IMRAN COMPUTER SCIENCE INSTITUTE. All rights reserved.</div></div></footer>
+<a class="support-float" href="mailto:khalifamusauba@gmail.com?subject=IMRAN%20INSTITUTE%20Support%20Request&body=Assalamu%20alaikum%2C%0A%0AI%20need%20assistance%20with%3A%0A" aria-label="Email IMRAN Institute support"><span class="support-symbol" aria-hidden="true">✉</span><span>SUPPORT</span></a>
 <a class="wa" href="https://wa.me/2347011147059?text=Assalamu%20alaikum" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.21c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.7-1.33-1.57-1.49-1.84-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/><path fill="currentColor" d="M16.03 3C8.85 3 3.01 8.83 3.01 16c0 2.29.6 4.52 1.75 6.48L3 29l6.69-1.75A12.98 12.98 0 0 0 16.03 29C23.2 29 29.04 23.17 29.04 16S23.2 3 16.03 3zm0 23.82c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.97 1.04 1.06-3.87-.27-.42A10.77 10.77 0 0 1 5.25 16c0-5.94 4.83-10.77 10.78-10.77S26.8 10.06 26.8 16s-4.83 10.82-10.77 10.82z"/></svg><span>Chat with us</span><i class="wa-loader"></i></a>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(()=>{
+ const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('primary-links');
+ if(!toggle||!nav)return;
+ const close=()=>{nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');toggle.textContent='☰';};
+ toggle.addEventListener('click',()=>{const open=!nav.classList.contains('is-open');nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');toggle.textContent=open?'✕':'☰';});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+ window.addEventListener('resize',()=>{if(window.innerWidth>850)close();});
+})();</script>
 
 <script>
 (()=>{
