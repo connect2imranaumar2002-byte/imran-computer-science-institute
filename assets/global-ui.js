@@ -8,7 +8,7 @@
   ['de','Deutsch'],['ja','日本語'],['yo','Yorùbá'],['ig','Igbo']
  ];
  const bar=document.createElement('div');bar.className='ici-global-bar';bar.id='ici-global-bar';
- bar.innerHTML='<div class="ici-global-inner"><div class="ici-promo">IMRAN COMPUTER SCIENCE INSTITUTE · Learn. Build. Innovate.</div><div class="ici-control"><label for="ici-language">🌐 Language</label><select id="ici-language" aria-label="Choose website language"></select></div><div class="ici-control"><label for="ici-theme">🎨 Theme</label><select id="ici-theme" aria-label="Choose website theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div id="ici-translate-engine" hidden></div><button class="ici-ad-dismiss" type="button" aria-label="Hide announcement" title="Hide announcement">×</button></div>';
+ bar.innerHTML='<div class="ici-global-inner"><a class="ici-promo" href="index.html#courses">IMRAN INSTITUTE · Explore courses · Build your digital future →</a><div class="ici-control"><label for="ici-language">🌐 Language</label><select id="ici-language" aria-label="Choose website language"></select></div><div class="ici-control"><label for="ici-theme">🎨 Theme</label><select id="ici-theme" aria-label="Choose website theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div id="ici-translate-engine" hidden></div><button class="ici-ad-dismiss" type="button" aria-label="Hide announcement" title="Hide announcement">×</button></div>';
  const first=document.body.firstElementChild;
  document.body.insertBefore(bar,first);
  const lang=bar.querySelector('#ici-language');
