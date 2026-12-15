@@ -21,3 +21,5 @@ body.ici-dark .footer,body.ici-dark .nav,body.ici-dark .top{filter:brightness(.7
 body.ici-dark a{color:#8de5d6}
 @media(max-width:650px){.ici-global-inner{justify-content:space-between;gap:7px}.ici-promo{width:100%;margin:0}.ici-control{font-size:12px}.ici-control select,.ici-theme-btn{max-width:145px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){.ici-global-bar *{scroll-behavior:auto!important;transition:none!important}}
+
+.ici-promo{text-decoration:none;display:block}.ici-promo:hover{text-decoration:underline}
