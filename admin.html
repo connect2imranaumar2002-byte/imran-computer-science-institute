@@ -35,7 +35,8 @@ tbody tr:hover{background:#192a40}
 .track{background:#26374d}.timeline div{border-color:#2a3a51}
 .shade{background:#020817dd}
 @media(max-width:650px){.wrap{width:97%}.spark{width:88px}}
-</style></head><body>
+</style>  <link rel="stylesheet" href="assets/global-ui.css">
+</head><body>
 <header class="bar"><strong>🎓 IMRAN COMPUTER SCIENCE INSTITUTE · ADMIN</strong><a href="index.html">Visit website ↗</a></header>
 <main class="wrap">
 <section id="loginPanel" class="panel login"><h1>Admin sign in</h1><p class="muted">Use the authorized institute administrator account.</p><div id="loginStatus" class="status hidden"></div><form id="loginForm"><input id="email" class="field" type="email" placeholder="Admin email" autocomplete="username" required><input id="password" class="field" type="password" placeholder="Admin password" autocomplete="current-password" required><button class="btn" style="width:100%">Sign in securely</button></form><p class="muted"><small>Only the configured admin account can read student records.</small></p></section>
@@ -187,4 +188,5 @@ $("manualCertForm").addEventListener("submit",async e=>{
  }catch(err){out.textContent=err.message||"Could not issue certificate."}finally{b.disabled=false}
 });
 await checkSession();setInterval(()=>{if(!$("dashboard").classList.contains("hidden"))loadRecords()},60000);
-</script></body></html>
+</script>  <script src="assets/global-ui.js" defer></script>
+</body></html>
