@@ -135,6 +135,33 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 }
 @media(max-width:560px){.support-float{left:12px;bottom:14px;padding:10px 13px;font-size:12px}.support-symbol{width:23px;height:23px}}
 
+
+/* Course discovery, branded learning imagery and learner guidance */
+.photo-brand{position:absolute;top:15px;left:15px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 30px);padding:10px 13px;border:1px solid #ffffff80;border-radius:11px;background:rgba(65,16,81,.88);color:#fff;box-shadow:0 5px 18px #16051e45;backdrop-filter:blur(7px)}
+.photo-brand span{font-size:10px;font-weight:950;letter-spacing:2.4px;color:#c5f5d6}
+.photo-brand strong{font-size:clamp(10px,1.4vw,13px);line-height:1.25;letter-spacing:.65px}
+.course-discovery{max-width:760px;margin:0 auto 28px}
+.course-search-label{display:block;margin-bottom:9px;color:#541568;font-size:15px;font-weight:850}
+.course-search-box{display:flex;align-items:center;gap:11px;padding:5px 14px;border:1px solid #e6d8eb;border-radius:13px;background:#fff;box-shadow:0 8px 24px #32113d0b}
+.course-search-box>span:first-child{font-size:27px;color:#76248b}
+.course-search-box input{flex:1;min-width:0;border:0;outline:0;padding:11px 0;font:inherit;color:#34243a;background:transparent}
+.course-search-box input:focus-visible{outline:2px solid #20b765;outline-offset:3px;border-radius:4px}
+.course-search-box #courseCount{white-space:nowrap;color:#766b7a;font-size:12px;font-weight:800}
+.course-search-hint{margin:8px 2px 0;color:#817687;font-size:12px}
+.course-card-hidden{display:none!important}
+.course-empty{grid-column:1/-1;padding:30px;border:1px dashed #d9c5e0;border-radius:16px;text-align:center;color:#766b7a;background:#fcf8fd}
+.institute-benefits{background:#fbf7fc}
+.faq-list{max-width:850px;margin:auto;display:grid;gap:12px}
+.faq-item{border:1px solid #eee5f0;border-radius:14px;background:#fff;padding:0 19px;box-shadow:0 6px 18px #32113d08}
+.faq-item summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;color:#5e1a75;font-weight:850;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:2px;top:14px;font-size:23px;color:#20a85b}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{margin:0;padding:0 0 18px;color:#766b7a;font-size:14px}
+.faq-cta{max-width:850px;margin:22px auto 0;padding:20px 22px;border-radius:15px;background:#f4eafa;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.faq-cta div{display:grid;gap:3px}.faq-cta strong{color:#541568}.faq-cta span{font-size:13px;color:#766b7a}
+@media(max-width:560px){.photo-brand{top:10px;left:10px;padding:8px 10px}.course-search-box{gap:7px;padding:4px 10px}.course-search-box input{font-size:14px}.course-search-box #courseCount{font-size:10px}.faq-cta{padding:17px}.faq-cta .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -150,9 +177,13 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 <img class="hero-slide" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=82&sat=-20" alt="Teamwork and innovation in technology" loading="lazy">
 <div class="hero-slider-dots" aria-label="Choose a featured image">
 <button class="is-active" type="button" aria-label="Show image 1" aria-current="true"></button><button class="" type="button" aria-label="Show image 2" aria-current="false"></button><button class="" type="button" aria-label="Show image 3" aria-current="false"></button><button class="" type="button" aria-label="Show image 4" aria-current="false"></button><button class="" type="button" aria-label="Show image 5" aria-current="false"></button><button class="" type="button" aria-label="Show image 6" aria-current="false"></button>
-</div><div class="photo-badge"><span>✦</span> Learn • Create • Innovate</div></div><div class="stats"><div class="stat"><b>01</b><span>Start from the basics</span></div><div class="stat"><b>∞</b><span>Room to innovate</span></div><div class="stat"><b>100%</b><span>Focused learning</span></div></div></div></div></section>
+</div><div class="photo-brand" aria-label="IMRAN COMPUTER SCIENCE INSTITUTE"><span>IMRAN</span><strong>COMPUTER SCIENCE INSTITUTE</strong></div><div class="photo-badge"><span>✦</span> Learn • Create • Innovate</div></div><div class="stats"><div class="stat"><b>01</b><span>Start from the basics</span></div><div class="stat"><b>∞</b><span>Room to innovate</span></div><div class="stat"><b>100%</b><span>Focused learning</span></div></div></div></div></section>
 <section class="section white" id="about"><div class="wrap about"><div class="aboutbox"><div><div class="eyebrow">OUR MISSION</div><div class="big">01<span style="color:white">/</span>∞</div></div><div><h3>Practical Knowledge. A Brighter Future.</h3><p>We empower students to learn technology through understanding, practice, and building their own projects.</p></div></div><div class="abouttext"><div class="eyebrow">ABOUT OUR INSTITUTE</div><h2>A place to learn modern technology skills.</h2><p>Our mission is to help people interested in technology build a strong foundation in Computer Science and Programming, progressing from core concepts to practical skills.</p><p>Whether you are a beginner or looking to improve your skills, you can choose a course that matches your goals.</p><div class="ticks"><span>Structured courses</span><span>Practical learning</span><span>Learn from the basics</span><span>Encouraging innovation</span></div></div></div></section>
-<section class="section" id="courses"><div class="wrap"><div class="head"><div class="eyebrow">OUR COURSES</div><h2>Choose What You Want to Learn</h2><p>Start with the fundamentals, build your skills, and use your knowledge to create real projects.</p></div><div class="grid">
+<section class="section" id="courses"><div class="wrap"><div class="head"><div class="eyebrow">OUR COURSES</div><h2>Choose What You Want to Learn</h2><p>Start with the fundamentals, build your skills, and use your knowledge to create real projects.</p></div><div class="course-discovery">
+<label class="course-search-label" for="courseSearch">Find the right course for you</label>
+<div class="course-search-box"><span aria-hidden="true">⌕</span><input id="courseSearch" type="search" placeholder="Search courses: Python, web design, AI…" autocomplete="off"><span id="courseCount" aria-live="polite">9 courses</span></div>
+<p class="course-search-hint">Search by course name or skill. Choose a course to view its learning page.</p>
+</div><div class="grid" id="courseGrid">
 <div class="card"><div class="icon">💻</div><h3>Computer Fundamentals</h3><p>Learn about computers, operating systems, files, the internet, and essential computer skills.</p><span class="tag">BEGINNER LEVEL →</span><a class="btn darkbtn course-link" href="course.html?course=computer-fundamentals">Explore Courses →</a></div>
 <div class="card"><div class="icon">🌐</div><h3>HTML & CSS</h3><p>Learn how to build attractive, responsive websites.</p><span class="tag">WEB DESIGN →</span><a class="btn darkbtn course-link" href="course.html?course=html-css">Explore Courses →</a></div>
 <div class="card"><div class="icon">⚡</div><h3>JavaScript</h3><p>Understand programming logic and make websites interactive.</p><span class="tag">PROGRAMMING →</span><a class="btn darkbtn course-link" href="course.html?course=javascript">Explore Courses →</a></div>
@@ -163,8 +194,26 @@ body{background:#fff;color:#453b49;font-family:Inter,system-ui,-apple-system,"Se
 <div class="card"><div class="icon">🛡️</div><h3>Cybersecurity Basics</h3><p>Learn essential ways to protect data, accounts, and devices online.</p><span class="tag">DIGITAL SAFETY →</span><a class="btn darkbtn course-link" href="course.html?course=cybersecurity-basics">Explore Courses →</a></div>
 <div class="card"><div class="icon">⚙️</div><h3>Software Engineering</h3><p>Learn software design processes, problem-solving, testing, and application improvement.</p><span class="tag">SOFTWARE →</span><a class="btn darkbtn course-link" href="course.html?course=software-engineering">Explore Courses →</a></div>
 </div></div></section>
+<section class="section institute-benefits" id="why-us"><div class="wrap">
+<div class="head"><div class="eyebrow">THE IMRAN LEARNING EXPERIENCE</div><h2>Build skills you can put into practice.</h2><p>A clear, beginner-friendly approach to learning computer science and modern digital skills.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">🧭</div><h3>A Clear Starting Point</h3><p>Begin with essential concepts and progress step by step into more advanced topics.</p></article>
+<article class="card"><div class="icon">🛠️</div><h3>Learn by Doing</h3><p>Connect lessons with exercises and practical projects that help strengthen understanding.</p></article>
+<article class="card"><div class="icon">📱</div><h3>Learn Across Devices</h3><p>Explore the institute website on a phone, tablet, or computer with a responsive layout.</p></article>
+</div></div></section>
 <section class="section path"><div class="wrap"><div class="head"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>Three Steps to Progress</h2><p>Follow a clear path from beginner to technology creator.</p></div><div class="grid"><div class="card"><div class="icon">📘</div><h3>01. Learn the Fundamentals</h3><p>Start by understanding computers, the internet, and core programming concepts.</p></div><div class="card"><div class="icon">🧑‍💻</div><h3>02. Practice</h3><p>Apply what you learn through practical lessons and small projects.</p></div><div class="card"><div class="icon">🚀</div><h3>03. Build Projects</h3><p>Combine your skills to create websites, software, and solutions to real problems.</p></div></div></div></section>
 <section class="section white" id="founder"><div class="wrap"><div class="head"><div class="eyebrow">MEET OUR FOUNDER</div><h2>Founder & CEO</h2><p>Leadership committed to education and modern technology.</p></div><div class="founder"><img class="avatar" src="assets/founder-imrana.jpg" alt="Portrait of Imrana Umar Abubakar" loading="lazy"><div><h3>Imrana Umar Abubakar</h3><p><strong>CEO & Founder</strong> · Digital Empire</p><p>Imrana Umar Abubakar is a 26-year-old Nigerian technology enthusiast from Kangon Wasagu, Danko/Wasagu Local Government Area, Kebbi State. As the Founder and CEO, he is committed to making computer science and practical digital skills easier to learn.</p><div class="profile-details"><div><b>Age</b>26</div><div><b>Position</b>CEO</div><div><b>Country</b>Nigeria</div><div><b>State</b>Kebbi State</div><div><b>Local Government Area</b>Danko/Wasagu</div><div><b>Town</b>Kangon Wasagu</div><div><b>Email</b><a href="mailto:imranaumar342@gmail.com">imranaumar342@gmail.com</a></div><div><b>Contact / WhatsApp</b><a href="https://wa.me/2347011147059">07011147059</a></div></div></div></div></div></section>
+<section class="section white faq-section" id="faq"><div class="wrap">
+<div class="head"><div class="eyebrow">HELP CENTRE</div><h2>Frequently Asked Questions</h2><p>Quick answers to help you choose a course and get started.</p></div>
+<div class="faq-list">
+<details class="faq-item"><summary>Do I need previous computer experience?</summary><p>No previous experience is required for beginner courses such as Computer Fundamentals. Check each course page for its recommended starting level.</p></details>
+<details class="faq-item"><summary>How do I choose a course?</summary><p>Browse the course cards, use the course search, and open a course page to read more before registering.</p></details>
+<details class="faq-item"><summary>Can I visit the website using my phone?</summary><p>Yes. The website is designed to adapt to mobile phones, tablets, and desktop screens.</p></details>
+<details class="faq-item"><summary>How do I register or access my account?</summary><p>Use the registration form on this page to create an account. If you already registered, choose Student Login.</p></details>
+<details class="faq-item"><summary>Where can I get help?</summary><p>Use the SUPPORT button or contact the institute through the contact details shown on this website.</p></details>
+</div>
+<div class="faq-cta"><div><strong>Still have a question?</strong><span>Contact the institute and ask about your preferred course.</span></div><a class="btn primary" href="#contact">Contact Us →</a></div>
+</div></section>
 <section class="section" id="contact"><div class="wrap"><div class="head"><div class="eyebrow">GET IN TOUCH</div><h2>Start Your Learning Journey</h2><p>Get in touch to learn more about our courses and how to register.</p></div><div class="formwrap"><div class="contactbox"><h3>We Are Here to Help.</h3><p>Send us a message or contact us directly via WhatsApp or email.</p><div class="contactline">📱 WhatsApp: <a href="https://wa.me/2347011147059">07011147059</a></div><div class="contactline">✉️ Email: <a href="mailto:imranaumar342@gmail.com">imranaumar342@gmail.com</a></div><div class="contactline">📍 Kangon Wasagu, Danko/Wasagu, Kebbi State, Nigeria</div><a class="btn primary" style="margin-top:18px" href="https://wa.me/2347011147059?text=Assalamu%20alaikum%2C%20ina%20son%20bayani%20game%20da%20IMRAN%20COMPUTER%20SCIENCE%20INSTITUTE.">Message Us on WhatsApp ↗</a></div>
 <form class="form" id="register" novalidate>
 <div class="fields">
@@ -273,4 +322,33 @@ if(registrationForm){
  });
 }
 </script>
+
+<script>
+(()=> {
+ const input=document.getElementById("courseSearch");
+ const grid=document.getElementById("courseGrid");
+ const count=document.getElementById("courseCount");
+ if(!input||!grid||!count)return;
+ const cards=[...grid.querySelectorAll(":scope > .card")];
+ const empty=document.createElement("div");
+ empty.className="course-empty";
+ empty.textContent="No matching course found. Try another course name or skill.";
+ empty.hidden=true;
+ grid.appendChild(empty);
+ const update=()=>{
+  const q=input.value.trim().toLocaleLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+   const match=card.textContent.toLocaleLowerCase().includes(q);
+   card.classList.toggle("course-card-hidden",!match);
+   if(match)visible++;
+  });
+  empty.hidden=visible!==0;
+  count.textContent=visible+" "+(visible===1?"course":"courses");
+ };
+ input.addEventListener("input",update);
+ update();
+})();
+</script>
+
 </body></html>
