@@ -1,0 +1,23 @@
+/* IMRAN Institute global controls: language, theme and announcement */
+.ici-global-bar{position:relative;z-index:1000;background:#f7f4fb;border-bottom:1px solid #e9deef;color:#4b3153;font:500 13px/1.4 Inter,system-ui,sans-serif}
+.ici-global-inner{width:min(1400px,94%);min-height:48px;margin:auto;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:6px 0}
+.ici-promo{margin-right:auto;font-weight:750;color:#5f1c78;letter-spacing:.1px}
+.ici-control{display:flex;align-items:center;gap:6px}
+.ici-control label{font-weight:750}
+.ici-control select,.ici-theme-btn{font:inherit;border:1px solid #d9c9e1;border-radius:9px;background:#fff;color:#382642;padding:7px 10px;min-height:34px}
+.ici-theme-btn{cursor:pointer;font-weight:750}
+.ici-global-bar select:focus-visible,.ici-theme-btn:focus-visible{outline:3px solid #20b765;outline-offset:2px}
+.ici-ad-dismiss{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;padding:3px 8px}
+.goog-te-gadget,.goog-te-gadget span,.goog-te-gadget a{font-size:0!important}
+.goog-te-gadget select{font-size:13px!important}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
+body.ici-dark{background:#101722!important;color:#e6edf5!important;color-scheme:dark}
+body.ici-dark :is(main,section,article,aside,.card,.form,.formwrap,.founder,.admin-entry,.faq-item,.course-discovery,.course-search-box,.profile-details div,.field input,.field select,.field textarea){background-color:#182434!important;color:#e6edf5!important;border-color:#34465b!important}
+body.ici-dark :is(h1,h2,h3,h4,h5,strong,label,summary,.card h3,.head h2,.abouttext h2,.founder h3){color:#f3f6fb!important}
+body.ici-dark :is(p,li,small,.muted,.head p,.card p,.abouttext p,.formnote,.faq-item p){color:#c0ccda!important}
+body.ici-dark :is(input,select,textarea){background:#111c2a!important;color:#f3f6fb!important;border-color:#40536a!important}
+body.ici-dark .footer,body.ici-dark .nav,body.ici-dark .top{filter:brightness(.78)}
+body.ici-dark a{color:#8de5d6}
+@media(max-width:650px){.ici-global-inner{justify-content:space-between;gap:7px}.ici-promo{width:100%;margin:0}.ici-control{font-size:12px}.ici-control select,.ici-theme-btn{max-width:145px;padding:6px 7px}}
+@media(prefers-reduced-motion:reduce){.ici-global-bar *{scroll-behavior:auto!important;transition:none!important}}
