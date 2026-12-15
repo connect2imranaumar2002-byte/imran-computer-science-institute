@@ -40,3 +40,54 @@ body.ici-dark a{color:#8de5d6}
 iframe.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate{display:none!important;visibility:hidden!important;height:0!important}
 body{top:0!important}
 @media(max-width:650px){.ici-global-inner{justify-content:space-between;gap:7px}.ici-controls-spacer{display:none}.ici-ad-banner{gap:3px;flex-direction:column;font-size:11px}.ici-ad-banner span{font-size:10px}.ici-control{font-size:12px}.ici-control select{max-width:145px;padding:6px 7px}}
+
+/* IMRAN premium global visual refresh: midnight navy, emerald and restrained cyan */
+:root{--navy:#0b1f33!important;--navy2:#123653!important;--teal:#18b981!important;--gold:#e8b85b!important;--ink:#172b3d!important;--muted:#627487!important;--paper:#f4f7fa!important;--line:#e1e8ef!important}
+body{background:#f4f7fa!important;color:#172b3d!important}
+.top{background:linear-gradient(100deg,#071827,#123b50)!important;color:#e5eef5!important}
+.nav,.navin,.links{background:#0b1f33!important;color:#f7fbff!important}
+.nav{box-shadow:0 8px 24px #07182724!important}
+.brand .mark{background:#fff!important;color:#0b1f33!important}
+.links a:hover{color:#48dfb0!important}
+.btn.primary,.btn.darkbtn,.course-link{background:#0b1f33!important;color:#fff!important;border-color:#0b1f33!important}
+.btn.primary:hover,.btn.darkbtn:hover,.course-link:hover{background:#18a978!important;border-color:#18a978!important}
+.outline{border-color:#18a978!important;color:#0b1f33!important}
+.hero{background:radial-gradient(circle at 85% 15%,#1b6a70 0,transparent 34%),linear-gradient(120deg,#081b2c,#123653 68%,#0b665c)!important;color:#fff!important}
+.hero h1,.hero h1 span{color:#fff!important}
+.hero h1 span{color:#5ce0b3!important}
+.eyebrow,.head .eyebrow{color:#0a9b72!important}
+.hero .eyebrow{color:#65e4bd!important}
+.hero p{color:#d3e1ec!important}
+.welcome-marquee{background:#e7f6f0!important;color:#0b5d49!important;border-left-color:#18b981!important}
+.card,.founder,.form,.admin-entry{border-color:#e1e8ef!important;box-shadow:0 12px 34px #102b4210!important;border-radius:18px!important}
+.card h3,.founder h3,.head h2,.abouttext h2{color:#0b2942!important}
+.icon{background:#e5f6ef!important;color:#087a59!important}
+.tag,.course-link{color:#087a59!important}
+.path{background:#eaf1f6!important;color:#172b3d!important}
+.path .head h2{color:#0b2942!important}
+.path .card{background:#fff!important;border-color:#e1e8ef!important}
+.path .card h3{color:#0b2942!important}.path .card p{color:#627487!important}
+.aboutbox,.contactbox{background:linear-gradient(145deg,#0b1f33,#0e625b)!important}
+.aboutbox .big{color:#65e4bd!important}
+.profile-details div{background:#f1f6f8!important;border-color:#e1e8ef!important}
+.profile-details b{color:#0b2942!important}
+.avatar{border-color:#e8b85b!important;box-shadow:0 0 0 6px #0b1f33!important}
+.footer{background:#071827!important}
+.footer a{color:#65e4bd!important}
+.support-float{color:#0b5d49!important;border-color:#d6e8e1!important}
+.support-symbol,.wa{background:#18a978!important}
+.ici-ad-banner{background:linear-gradient(100deg,#071827,#0e5a58 58%,#117b60)!important;min-height:54px!important}
+.ici-ad-banner span{color:#baf7df!important}
+.ici-ad-banner a{color:#fff!important}
+.ici-global-bar{background:#fff!important;color:#17324a!important;border-bottom:1px solid #dfe8ee!important}
+.ici-control select{border-color:#d4e1e8!important;color:#17324a!important}
+body.ici-dark{background:#081521!important;color:#e6edf5!important}
+body.ici-dark :is(main,section,article,aside,.card,.form,.formwrap,.founder,.admin-entry,.faq-item,.course-discovery,.course-search-box,.profile-details div,.field input,.field select,.field textarea){background-color:#122536!important;color:#e6edf5!important;border-color:#294256!important}
+body.ici-dark :is(h1,h2,h3,h4,h5,strong,label,summary,.card h3,.head h2,.abouttext h2,.founder h3){color:#f3f8fc!important}
+body.ici-dark :is(p,li,small,.muted,.head p,.card p,.abouttext p,.formnote,.faq-item p){color:#c0d0dc!important}
+body.ici-dark :is(input,select,textarea){background:#0b1b29!important;color:#f3f8fc!important;border-color:#385368!important}
+body.ici-dark .footer,body.ici-dark .nav,body.ici-dark .top{filter:none!important;background:#061522!important}
+body.ici-dark a{color:#68e3bb!important}
+body>.skiptranslate,.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame{display:none!important;visibility:hidden!important;height:0!important}
+body{top:0!important}
+@media(max-width:650px){.nav{background:#0b1f33!important}.ici-ad-banner{padding:9px 12px!important}}
