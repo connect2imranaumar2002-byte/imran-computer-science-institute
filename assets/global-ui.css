@@ -41,53 +41,43 @@ iframe.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate{display:none!imp
 body{top:0!important}
 @media(max-width:650px){.ici-global-inner{justify-content:space-between;gap:7px}.ici-controls-spacer{display:none}.ici-ad-banner{gap:3px;flex-direction:column;font-size:11px}.ici-ad-banner span{font-size:10px}.ici-control{font-size:12px}.ici-control select{max-width:145px;padding:6px 7px}}
 
-/* IMRAN premium global visual refresh: midnight navy, emerald and restrained cyan */
-:root{--navy:#0b1f33!important;--navy2:#123653!important;--teal:#18b981!important;--gold:#e8b85b!important;--ink:#172b3d!important;--muted:#627487!important;--paper:#f4f7fa!important;--line:#e1e8ef!important}
-body{background:#f4f7fa!important;color:#172b3d!important}
-.top{background:linear-gradient(100deg,#071827,#123b50)!important;color:#e5eef5!important}
-.nav,.navin,.links{background:#0b1f33!important;color:#f7fbff!important}
-.nav{box-shadow:0 8px 24px #07182724!important}
-.brand .mark{background:#fff!important;color:#0b1f33!important}
-.links a:hover{color:#48dfb0!important}
-.btn.primary,.btn.darkbtn,.course-link{background:#0b1f33!important;color:#fff!important;border-color:#0b1f33!important}
-.btn.primary:hover,.btn.darkbtn:hover,.course-link:hover{background:#18a978!important;border-color:#18a978!important}
-.outline{border-color:#18a978!important;color:#0b1f33!important}
-.hero{background:radial-gradient(circle at 85% 15%,#1b6a70 0,transparent 34%),linear-gradient(120deg,#081b2c,#123653 68%,#0b665c)!important;color:#fff!important}
-.hero h1,.hero h1 span{color:#fff!important}
-.hero h1 span{color:#5ce0b3!important}
-.eyebrow,.head .eyebrow{color:#0a9b72!important}
-.hero .eyebrow{color:#65e4bd!important}
-.hero p{color:#d3e1ec!important}
-.welcome-marquee{background:#e7f6f0!important;color:#0b5d49!important;border-left-color:#18b981!important}
-.card,.founder,.form,.admin-entry{border-color:#e1e8ef!important;box-shadow:0 12px 34px #102b4210!important;border-radius:18px!important}
-.card h3,.founder h3,.head h2,.abouttext h2{color:#0b2942!important}
-.icon{background:#e5f6ef!important;color:#087a59!important}
-.tag,.course-link{color:#087a59!important}
-.path{background:#eaf1f6!important;color:#172b3d!important}
-.path .head h2{color:#0b2942!important}
-.path .card{background:#fff!important;border-color:#e1e8ef!important}
-.path .card h3{color:#0b2942!important}.path .card p{color:#627487!important}
-.aboutbox,.contactbox{background:linear-gradient(145deg,#0b1f33,#0e625b)!important}
-.aboutbox .big{color:#65e4bd!important}
-.profile-details div{background:#f1f6f8!important;border-color:#e1e8ef!important}
-.profile-details b{color:#0b2942!important}
-.avatar{border-color:#e8b85b!important;box-shadow:0 0 0 6px #0b1f33!important}
-.footer{background:#071827!important}
-.footer a{color:#65e4bd!important}
-.support-float{color:#0b5d49!important;border-color:#d6e8e1!important}
-.support-symbol,.wa{background:#18a978!important}
-.ici-ad-banner{background:linear-gradient(100deg,#071827,#0e5a58 58%,#117b60)!important;min-height:54px!important}
-.ici-ad-banner span{color:#baf7df!important}
-.ici-ad-banner a{color:#fff!important}
-.ici-global-bar{background:#fff!important;color:#17324a!important;border-bottom:1px solid #dfe8ee!important}
-.ici-control select{border-color:#d4e1e8!important;color:#17324a!important}
-body.ici-dark{background:#081521!important;color:#e6edf5!important}
-body.ici-dark :is(main,section,article,aside,.card,.form,.formwrap,.founder,.admin-entry,.faq-item,.course-discovery,.course-search-box,.profile-details div,.field input,.field select,.field textarea){background-color:#122536!important;color:#e6edf5!important;border-color:#294256!important}
-body.ici-dark :is(h1,h2,h3,h4,h5,strong,label,summary,.card h3,.head h2,.abouttext h2,.founder h3){color:#f3f8fc!important}
-body.ici-dark :is(p,li,small,.muted,.head p,.card p,.abouttext p,.formnote,.faq-item p){color:#c0d0dc!important}
-body.ici-dark :is(input,select,textarea){background:#0b1b29!important;color:#f3f8fc!important;border-color:#385368!important}
-body.ici-dark .footer,body.ici-dark .nav,body.ici-dark .top{filter:none!important;background:#061522!important}
-body.ici-dark a{color:#68e3bb!important}
-body>.skiptranslate,.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame{display:none!important;visibility:hidden!important;height:0!important}
+
+/* Accessible visual correction: preserve each component's original contrast */
+body{background:#f7f9fc;color:#243447}
+.top{background:#12324a;color:#fff}
+.nav{background:#102b40;color:#fff}
+.nav a,.nav button{color:#fff}
+.hero{background:#f2f6fa;color:#172b3b}
+.hero h1,.hero h1 span{color:#172b3b}
+.hero p{color:#46596b}
+.hero .eyebrow{color:#176b58}
+.hero .btn.primary{background:#173b55;color:#fff;border-color:#173b55}
+.hero .btn.outline{background:#fff;color:#173b55;border-color:#537184}
+.card,.founder,.form,.admin-entry{background:#fff;color:#243447}
+.card h3,.founder h3,.head h2,.abouttext h2{color:#173b55}
+.card p,.founder p,.head p,.abouttext p{color:#536579}
+.profile-details div{background:#f3f6fa;color:#26394c}
+.profile-details b{color:#173b55}
+.footer{background:#10283b;color:#fff}
+.footer a{color:#9de8cf}
+.ici-global-bar{background:#fff;color:#17324a}
+.ici-control label{color:#17324a}
+.ici-control select{background:#fff;color:#17324a;border:1px solid #cbd5df}
+.ici-ad-banner{display:flex;min-height:58px;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#12324a;color:#fff;text-align:center}
+.ici-ad-banner span{font-size:11px;font-weight:800;letter-spacing:1px;color:#a9e9d2}
+.ici-ad-banner a{display:inline-block;background:#e7b95f;color:#10283b!important;padding:9px 16px;border-radius:8px;font-weight:800;text-decoration:none}
+.ici-ad-banner a:hover{background:#f3cf83;text-decoration:none}
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,body>.skiptranslate{display:none!important}
 body{top:0!important}
-@media(max-width:650px){.nav{background:#0b1f33!important}.ici-ad-banner{padding:9px 12px!important}}
+body.ici-dark{background:#101d2b!important;color:#edf3f8!important}
+body.ici-dark .top,body.ici-dark .nav,body.ici-dark .footer{background:#071827!important;color:#fff!important}
+body.ici-dark .hero,body.ici-dark .card,body.ici-dark .founder,body.ici-dark .form,body.ici-dark .admin-entry{background:#16283a!important;color:#edf3f8!important}
+body.ici-dark .hero h1,body.ici-dark .hero h1 span,body.ici-dark .card h3,body.ici-dark .founder h3,body.ici-dark .head h2{color:#f4f8fc!important}
+body.ici-dark .hero p,body.ici-dark .card p,body.ici-dark .founder p{color:#c6d3df!important}
+body.ici-dark .profile-details div{background:#20364a!important;color:#edf3f8!important}
+body.ici-dark .profile-details b{color:#fff!important}
+body.ici-dark .ici-global-bar{background:#13273a!important;color:#fff!important}
+body.ici-dark .ici-control label{color:#fff!important}
+body.ici-dark .ici-control select{background:#1b3348!important;color:#fff!important;border-color:#486176!important}
+body.ici-dark .ici-ad-banner{background:#071827!important}
+@media(max-width:650px){.ici-ad-banner{flex-direction:column;gap:7px}.ici-ad-banner a{width:auto}}
