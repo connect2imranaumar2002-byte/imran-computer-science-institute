@@ -49,7 +49,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .sectionhead{display:block}
 }
 </style>
-  <link rel="stylesheet" href="assets/global-ui.css">
+  <link rel="stylesheet" href="assets/global-ui.css?v=3">
 </head>
 <body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="index.html">IMRAN COMPUTER SCIENCE INSTITUTE<small>STUDENT PORTAL</small></a><button class="btn" id="logout">Log Out</button></div></header>
@@ -192,5 +192,5 @@ else{
 document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.replace("login.html")});
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-  <script src="assets/global-ui.js" defer></script>
+  <script src="assets/global-ui.js?v=3" defer></script>
 </body></html>
