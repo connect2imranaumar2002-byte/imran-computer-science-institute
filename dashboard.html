@@ -210,6 +210,35 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  clear.addEventListener("click",()=>{history.length=0;log.innerHTML="";addMessage("assistant","An share tattaunawar da ta gabata. Sannu da dawowa! Me kake son tambaya?");status.textContent="An fara sabuwar tattaunawa.";});
 })();
 </script>
+
+<section class="ai-image-maker" aria-labelledby="aiImageTitle">
+ <div class="ai-image-head"><div><span>AI CREATIVE LAB</span><h4 id="aiImageTitle">🎨 Ƙirƙiri Hoto da AI</h4><p>Bayyana hoton da kake so, AI zai ƙirƙira maka shi.</p></div><b>FLUX AI</b></div>
+ <label for="aiImagePrompt">Me kake son AI ya zana?</label>
+ <textarea id="aiImagePrompt" maxlength="1200" rows="3" placeholder="Misali: Hoton zakara mai kyau a saman dutse, hasken safiya, ultra realistic, professional photography..."></textarea>
+ <div class="ai-image-actions"><span id="aiImageStatus" role="status">Ka rubuta bayanin hoton cikin Hausa ko Turanci.</span><button type="button" id="aiImageGenerate">✨ Ƙirƙiri Hoto</button></div>
+ <div class="ai-image-result" id="aiImageResult" hidden><img id="aiGeneratedImage" alt="Hoton da AI ya ƙirƙira"><a id="aiImageDownload" download="imran-ai-creation.jpg">⬇️ Sauke Hoto</a></div>
+ <small>Ka sani: ƙirƙirar hoto na amfani da AI credits na Cloudflare. Kada ka aika bayanan sirri.</small>
+</section>
+<script>
+(()=>{
+ const endpoint="https://nexora-ai-api.khalifamusauba.workers.dev/";
+ const prompt=document.getElementById("aiImagePrompt"),button=document.getElementById("aiImageGenerate"),status=document.getElementById("aiImageStatus"),result=document.getElementById("aiImageResult"),image=document.getElementById("aiGeneratedImage"),download=document.getElementById("aiImageDownload");
+ if(!prompt||!button||!status||!result||!image||!download)return;
+ button.addEventListener("click",async()=>{
+  const description=prompt.value.trim();
+  if(!description){status.textContent="Da fatan ka fara rubuta bayanin hoton.";prompt.focus();return;}
+  if(description.length>1200){status.textContent="Bayanin ya yi tsawo. Ka rage shi zuwa haruffa 1,200.";return;}
+  button.disabled=true;button.textContent="Ana ƙirƙira…";status.textContent="AI na zana hotonka. Wannan na iya ɗaukar ɗan lokaci…";result.hidden=true;
+  try{
+   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"generate_image",prompt:description})});
+   let data={};try{data=await response.json()}catch{}
+   if(!response.ok||!data.image)throw new Error(data.detail||data.error||"Ba a samu hoton ba. Ka sake gwadawa.");
+   image.src=data.image;download.href=data.image;result.hidden=false;status.textContent="An ƙirƙiri hotonka cikin nasara! Za ka iya sauke shi.";result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }catch(error){status.textContent=error.message||"An samu matsala. Ka duba intanet sannan ka sake gwadawa."}
+  finally{button.disabled=false;button.textContent="✨ Ƙirƙiri Hoto";}
+ });
+})();
+</script>
 <div class="video-grid">
 <article class="video-card"><div class="video-poster"><span>▶</span><small>AI VIDEO 01</small></div><h3>Fahimtar Fasahar AI</h3><p>Buɗe bidiyon farko domin ƙarin koyo game da fasahar zamani.</p><a class="video-fallback" href="https://www.facebook.com/share/r/1A3nMnBH55/" target="_blank" rel="noopener noreferrer">▶ KALLI BIDIYO NA 1 A FACEBOOK</a></article>
 <article class="video-card"><div class="video-poster poster-two"><span>▶</span><small>AI VIDEO 02</small></div><h3>AI da Damar Ƙirƙira</h3><p>Ci gaba da kallon bidiyo na biyu domin faɗaɗa iliminka kan AI.</p><a class="video-fallback" href="https://www.facebook.com/share/v/1EzHKaWoUN/" target="_blank" rel="noopener noreferrer">▶ KALLI BIDIYO NA 2 A FACEBOOK</a></article>
@@ -386,6 +415,26 @@ body #instituteAI .ai-chat-form button{background:linear-gradient(135deg,#13a58c
 body #instituteAI .ai-chat-foot{color:#d4e8f1!important}
 body #instituteAI .ai-chat-foot button{color:#9fe8ff!important}
 @media(max-width:620px){body #instituteAI.institute-ai{padding:15px!important;border-radius:16px!important}}
+
+/* AI image creation panel */
+body #instituteAI .ai-image-maker{margin:18px 0 8px;padding:18px;background:linear-gradient(145deg,rgba(7,27,46,.9),rgba(15,76,89,.92));border:1px solid rgba(142,230,209,.35);border-radius:17px;color:#f7fbff}
+body #instituteAI .ai-image-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}
+body #instituteAI .ai-image-head span{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#8de6d1}
+body #instituteAI .ai-image-head h4{font-size:20px;color:#fff;margin:5px 0}
+body #instituteAI .ai-image-head p{font-size:13px;color:#d4e8f1;margin:0}
+body #instituteAI .ai-image-head b{font-size:10px;background:#d9fff0;color:#086b5d;border-radius:30px;padding:7px 10px;white-space:nowrap}
+body #instituteAI .ai-image-maker label{display:block;font-size:13px;font-weight:800;color:#e7f6ff;margin:10px 0 7px}
+body #instituteAI #aiImagePrompt{display:block;width:100%;box-sizing:border-box;min-height:88px;padding:13px;border:1px solid #9fc9d7;border-radius:12px;background:#f8fcff;color:#173b55;font:inherit;resize:vertical}
+body #instituteAI #aiImagePrompt::placeholder{color:#7892a5}
+body #instituteAI .ai-image-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+body #instituteAI #aiImageStatus{font-size:12px;color:#d4e8f1;line-height:1.5}
+body #instituteAI #aiImageGenerate{min-height:46px;padding:11px 17px;border:0;border-radius:11px;background:linear-gradient(135deg,#13a58c,#2870d8);color:#fff;font-weight:900;cursor:pointer}
+body #instituteAI #aiImageGenerate:disabled{opacity:.65;cursor:wait}
+body #instituteAI .ai-image-result{margin-top:16px;padding:10px;background:rgba(2,18,32,.55);border:1px solid rgba(187,225,239,.2);border-radius:13px}
+body #instituteAI .ai-image-result img{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:9px;background:#0b1e2d}
+body #instituteAI .ai-image-result a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:10px;padding:0 16px;border-radius:10px;background:#d9fff0;color:#086b5d;text-decoration:none;font-weight:900}
+body #instituteAI .ai-image-maker>small{display:block;margin-top:12px;color:#c3dbe6;font-size:11px;line-height:1.5}
+@media(max-width:620px){body #instituteAI .ai-image-maker{padding:13px}body #instituteAI .ai-image-actions{align-items:stretch;flex-direction:column}body #instituteAI #aiImageGenerate{width:100%}}
 </style>
 
 </body></html>
