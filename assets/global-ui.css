@@ -171,3 +171,70 @@ body.ici-dark .ici-control select{background:#142638!important;color:#f4f8fc!imp
  .nav .links{background:#fff!important}
  .nav .links a{color:#183b5b!important}
 }
+
+
+/* =========================================================
+   IMRAN INSTITUTE — unified Coursera-inspired UI v9
+   Shared page polish only. Authentication, Supabase, payment,
+   certificate and course scripts remain unchanged.
+   ========================================================= */
+:root{
+ --ici-navy:#0b2540;--ici-navy-2:#123b60;--ici-blue:#1f5bd8;
+ --ici-teal:#087f78;--ici-ink:#172b4d;--ici-muted:#61758b;
+ --ici-paper:#f6f8fb;--ici-white:#fff;--ici-line:#dce4ed;
+ --ici-radius:14px;--ici-shadow:0 12px 34px rgba(11,37,64,.08);
+}
+html{background:var(--ici-paper);scroll-behavior:smooth}
+body{background:var(--ici-paper);color:var(--ici-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:where(header,.nav,.bar,.top){background:var(--ici-navy);color:#fff}
+:where(main){min-height:60vh}
+:where(h1,h2,h3,h4){color:var(--ici-navy);letter-spacing:-.025em;line-height:1.2}
+:where(p,li){line-height:1.65}
+:where(a){text-underline-offset:3px}
+:where(.btn,button[type=submit],input[type=submit],.button){
+ min-height:44px;border-radius:9px;font-weight:800;
+}
+:where(.btn.primary,.primary,button[type=submit],input[type=submit]){
+ background:var(--ici-blue);border-color:var(--ici-blue);color:#fff;
+}
+:where(.btn.primary:hover,.primary:hover,button[type=submit]:hover,input[type=submit]:hover){
+ background:#1749b4;border-color:#1749b4;
+}
+:where(.btn.outline,.outline){background:#fff;color:var(--ici-navy);border:1px solid #c8d5e2}
+:where(.panel,.box,.card,.form,.auth-card,.login-card,.status-card,.course-card,.lesson-card,.certificate-card,.metric,.stat,.faq-item){
+ border:1px solid var(--ici-line);border-radius:var(--ici-radius);box-shadow:var(--ici-shadow);
+}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea){
+ min-height:42px;border:1px solid #cbd7e3;border-radius:9px;background:#fff;color:var(--ici-ink);
+}
+:where(input,select,textarea):focus{outline:3px solid rgba(31,91,216,.15);border-color:var(--ici-blue)}
+:where(table){width:100%;border-collapse:collapse}
+:where(th){background:#edf3fa;color:var(--ici-navy);font-weight:800;text-align:left}
+:where(td,th){padding:12px 14px;border-bottom:1px solid var(--ici-line)}
+:where(.muted,.hint,.formnote,.subtitle){color:var(--ici-muted)}
+:where(.badge,.tag,.pill){border-radius:999px;font-weight:750}
+:where(.dashboard,.admin-dashboard,.workspace,.page-shell){color:var(--ici-ink)}
+:where(.sidebar,.side-nav){background:var(--ici-navy);color:#fff}
+:where(.sidebar a,.side-nav a){color:#eaf2fb}
+:where(.metric,.stat){background:#fff}
+:where(.metric strong,.metric b,.stat b){color:var(--ici-blue)}
+:where(.progress,.progress-track){background:#e7edf4;border-radius:999px;overflow:hidden}
+:where(.progress-bar,.progress-fill){background:var(--ici-blue);border-radius:999px}
+:where(.lesson,.lesson-item,.course-item){border-bottom:1px solid var(--ici-line)}
+:where(.lesson a,.lesson-item a,.course-item a){color:var(--ici-blue);font-weight:700}
+:where(.certificate,.certificate-preview){background:#fff;border:8px double #c5a45a;color:#102a43}
+:where(.success,.success-card,.payment-success){background:#ecfdf5;border:1px solid #a7e4c5;color:#14532d;border-radius:16px}
+:where(.error,.error-card,.payment-error){background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:16px}
+.ici-global-bar{background:#fff!important;color:var(--ici-ink)!important;border-bottom:1px solid var(--ici-line)!important}
+.ici-global-inner{max-width:1180px}
+.ici-control select{min-height:40px}
+@media(max-width:760px){
+ :where(.container,.wrap,.page-wrap,.workspace){max-width:100%;width:100%}
+ :where(table){display:block;max-width:100%;overflow-x:auto}
+ :where(td,th){padding:10px}
+ :where(.grid,.cards,.course-grid,.dashboard-grid){grid-template-columns:1fr}
+ :where(.panel,.box,.form,.auth-card,.login-card){border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
