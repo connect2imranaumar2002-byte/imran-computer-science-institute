@@ -73,6 +73,21 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 .status{background:#fff;border:1px solid #dce6ef;border-radius:13px;color:#526b80}
 @media(max-width:600px){.hero{padding:30px 0 25px}.content{padding-top:24px}.grid .card,.feature-card{border-radius:15px!important}}
 
+
+/* Learning overview — additive enhancement; existing dashboard sections remain unchanged */
+.learning-overview{padding:26px 0 8px}
+.overview-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+.overview-heading h2{margin:5px 0;color:#102a43;font-size:clamp(20px,3vw,26px)}
+.overview-heading p{margin:0;color:#60758a;font-size:13px}
+.overview-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:#0f766e}
+.overview-live{font-size:10px;font-weight:900;letter-spacing:.08em;color:#0f766e;background:#e5f4f2;border-radius:30px;padding:8px 11px;white-space:nowrap}
+.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.overview-card{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;background:#fff;border:1px solid #dce6ef;border-radius:16px;box-shadow:0 10px 25px #102a430a}
+.overview-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;background:#eaf2ff;border-radius:13px;font-size:21px}
+.overview-label{display:block;color:#60758a;font-size:12px;font-weight:700}
+.overview-card strong{display:block;margin-top:3px;color:#102a43;font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.learning-overview{padding-top:20px}.overview-heading{align-items:flex-start;flex-direction:column}.overview-grid{grid-template-columns:1fr;gap:10px}.overview-card{padding:14px}.overview-card strong{font-size:24px}}
+
 </style>
   <link rel="stylesheet" href="assets/global-ui.css?v=9">
 </head>
@@ -80,6 +95,14 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 <header class="nav"><div class="wrap navin"><a class="brand" href="index.html">IMRAN COMPUTER SCIENCE INSTITUTE<small>STUDENT PORTAL</small></a><button class="btn" id="logout">Log Out</button></div></header>
 
 <section class="hero"><div class="wrap"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome, <span id="studentName">Student</span> 👋</h1><p>Choose a course and continue learning at your own pace.</p></div></section>
+<section class="wrap learning-overview" aria-label="Learning overview">
+  <div class="overview-heading"><div><span class="overview-kicker">YOUR PROGRESS</span><h2>Learning Overview</h2><p>A quick look at your learning journey.</p></div><span class="overview-live">● PERSONAL DASHBOARD</span></div>
+  <div class="overview-grid">
+    <article class="overview-card"><span class="overview-icon">📘</span><div><span class="overview-label">Lessons completed</span><strong id="overviewLessons">—</strong></div></article>
+    <article class="overview-card"><span class="overview-icon">🚀</span><div><span class="overview-label">Courses with progress</span><strong id="overviewCourses">—</strong></div></article>
+    <article class="overview-card"><span class="overview-icon">🏅</span><div><span class="overview-label">Certificates earned</span><strong id="overviewCertificates">—</strong></div></article>
+  </div>
+</section>
 <section class="video-section"><div class="wrap">
 <div class="ai-banner"><span class="ai-label">DIGITAL EMPIRE · TECHNOLOGY SPOTLIGHT</span><h2 class="video-heading">🤖 FASAHA ZAMANI: ARTIFICIAL INTELLIGENCE (AI)</h2><p class="video-intro">AI na sauya yadda duniya ke aiki — daga ilimi da kasuwanci zuwa ƙirƙira da gina manhajoji. Kalli waɗannan bidiyoyi domin fahimtar damar da fasahar AI ke buɗewa, da yadda za ka fara koyon amfani da ita cikin hikima.</p><div class="ai-points"><span>💡 Sabbin dabaru</span><span>🚀 Ƙirƙira da aiki</span><span>🧠 Ilimin gobe</span></div></div>
 <div class="video-grid">
@@ -145,6 +168,11 @@ if(session){
   sb.from("certificates").select("id,course_id,certificate_number,issued_at,certifier_credential_id,certifier_status").eq("user_id",session.user.id).order("issued_at",{ascending:false})
  ]);
  const done=new Map();(progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
+ const lessonCount=(progress||[]).length;
+ const activeCourseCount=done.size;
+ document.getElementById("overviewLessons").textContent=lessonCount.toLocaleString("en-NG");
+ document.getElementById("overviewCourses").textContent=activeCourseCount.toLocaleString("en-NG");
+ document.getElementById("overviewCertificates").textContent=(certs||[]).length.toLocaleString("en-NG");
  const issued=new Set((certs||[]).map(x=>x.course_id));
  const eligibleCourses=Object.entries(courseNames).filter(([id])=>(done.get(id)?.size||0)>=5&&!issued.has(id));
  select.disabled=eligibleCourses.length===0;
