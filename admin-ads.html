@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102a43">
+<title>Advertising Admin | IMRAN COMPUTER SCIENCE INSTITUTE</title>
+<style>
+:root{--navy:#102a43;--navy2:#163e5b;--teal:#0f766e;--ink:#18354c;--muted:#64788a;--bg:#f4f7fb;--white:#fff;--line:#dce6ef;--gold:#d6a84f;--red:#b42318;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.03em}.top small{color:#d5e2ec}.wrap{max-width:1120px;margin:32px auto;padding:0 18px}.hero{margin-bottom:24px}.eyebrow{color:var(--teal);font-weight:800;font-size:12px;letter-spacing:.12em}.hero h1{margin:6px 0;font-size:clamp(27px,4vw,38px);line-height:1.2;color:var(--navy)}.muted{color:var(--muted)}.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(16,42,67,.06)}.panel{padding:22px;margin-bottom:20px}.login{max-width:540px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:700;font-size:13px}.field input,.field select,.field textarea{width:100%;min-height:46px;border:1px solid #cbd8e4;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:90px;resize:vertical}.btn{min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:800;font:inherit;cursor:pointer}.btn.secondary{background:var(--navy2)}.btn.danger{background:#fff;color:var(--red);border:1px solid #f1c6c2}.btn:disabled{opacity:.55;cursor:wait}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0}.toolbar select,.toolbar input{min-height:44px;border:1px solid #cbd8e4;border-radius:10px;padding:9px 12px;font:inherit;background:white}.toolbar input{flex:1;min-width:190px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{padding:16px;background:#fff;border:1px solid var(--line);border-radius:13px}.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}.cards{display:grid;gap:14px}.card{padding:18px}.card-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.card h3{margin:0;color:var(--navy);font-size:18px}.meta{font-size:13px;color:var(--muted);margin:5px 0}.badge{display:inline-flex;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#eef3f7;color:#526678}.badge.approved,.badge.verified{background:#e7f6ed;color:var(--green)}.badge.rejected{background:#fff0ef;color:var(--red)}.badge.pending,.badge.unpaid{background:#fff6df;color:#8a5a00}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.detail{font-size:13px;overflow-wrap:anywhere}.detail b{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.description{background:#f6f9fc;padding:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions .btn{font-size:13px}.note{font-size:12px;color:var(--muted)}.alert{padding:12px 14px;border-radius:10px;background:#edf5fb;color:#24465f;margin:12px 0}.status{min-height:24px;color:var(--muted);font-size:13px}.empty{text-align:center;padding:35px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}.card-head{display:block}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="brand">IMRAN COMPUTER SCIENCE INSTITUTE</div><small>Advertising operations · Private admin area</small></div><a href="advertise.html" style="color:white">Public advertising page ↗</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">CONTROL CENTRE</div><h1>Advertising Request Manager</h1><p class="muted">Review incoming advertiser enquiries, record decisions and verify payments only after checking the official transaction record.</p></section>
+<section class="panel login" id="loginPanel">
+<h2 style="margin:0;color:var(--navy)">Secure administrator sign-in</h2>
+<p class="muted">Enter the private admin token configured in the Cloudflare Worker. It is kept only for this browser tab session.</p>
+<div class="field"><label for="adminToken">Admin access token</label><input id="adminToken" type="password" autocomplete="current-password" placeholder="Paste your private token"></div>
+<button class="btn" id="loginBtn">Unlock admin manager</button><p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="appPanel" hidden>
+<div class="alert"><b>Important:</b> “Approved” means the enquiry passed review; it does not mean an advert is live. Mark payment as verified only after independently confirming the money arrived in the institute’s official account. Do not store card details, PINs or passwords here.</div>
+<div class="stats">
+<div class="stat"><strong id="countAll">0</strong><span>Total requests</span></div><div class="stat"><strong id="countPending">0</strong><span>Awaiting review</span></div><div class="stat"><strong id="countApproved">0</strong><span>Approved</span></div><div class="stat"><strong id="countPaid">0</strong><span>Payment verified</span></div>
+</div>
+<div class="toolbar"><input id="searchBox" type="search" placeholder="Search business, email or reference…"><select id="statusFilter" aria-label="Filter by request status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select><button class="btn secondary" id="refreshBtn">↻ Refresh</button><button class="btn danger" id="logoutBtn">Lock / Sign out</button></div>
+<div id="requestList" class="cards"><div class="empty">Loading requests…</div></div>
+<p class="status" id="appStatus" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const API="https://nexora-ai-api.khalifamusauba.workers.dev/";
+let adminToken=sessionStorage.getItem("ici_ads_admin_token")||"";
+let requests=[];
+const $=id=>document.getElementById(id);
+async function api(payload){
+ const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({error:"The server returned an invalid response."}));
+ if(!response.ok)throw new Error(data.error||"Request failed.");
+ return data;
+}
+function showLogin(message=""){
+ $("loginPanel").hidden=false;$("appPanel").hidden=true;$("loginStatus").textContent=message;
+}
+async function unlock(){
+ adminToken=$("adminToken").value.trim();
+ if(!adminToken){$("loginStatus").textContent="Enter the admin token first.";return;}
+ $("loginBtn").disabled=true;$("loginStatus").textContent="Checking secure access…";
+ try{await loadRequests();sessionStorage.setItem("ici_ads_admin_token",adminToken);$("loginPanel").hidden=true;$("appPanel").hidden=false;}
+ catch(error){adminToken="";$("loginStatus").textContent=error.message;}
+ finally{$("loginBtn").disabled=false;}
+}
+async function loadRequests(){
+ $("appStatus").textContent="Refreshing records…";
+ const data=await api({mode:"admin_list"});requests=Array.isArray(data.requests)?data.requests:[];
+ render();$("appStatus").textContent="Last updated: "+new Date().toLocaleString();
+}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ $("countAll").textContent=requests.length;
+ $("countPending").textContent=requests.filter(x=>x.status==="pending").length;
+ $("countApproved").textContent=requests.filter(x=>x.status==="approved").length;
+ $("countPaid").textContent=requests.filter(x=>x.payment_status==="verified").length;
+ const filter=$("statusFilter").value,term=$("searchBox").value.trim().toLowerCase();
+ const list=requests.filter(x=>(filter==="all"||x.status===filter)&&[x.business_name,x.contact_name,x.email,x.id].some(v=>String(v||"").toLowerCase().includes(term)));
+ if(!list.length){$("requestList").innerHTML='<div class="panel empty">No matching advertising requests.</div>';return;}
+ $("requestList").innerHTML=list.map(x=>`
+ <article class="card" data-id="${esc(x.id)}">
+  <div class="card-head"><div><h3>${esc(x.business_name)}</h3><div class="meta">Ref: ${esc(x.id)} · Received ${esc(x.created_at)}</div></div><div><span class="badge ${esc(x.status)}">${esc(x.status)}</span> <span class="badge ${esc(x.payment_status)}">${esc(x.payment_status)}</span></div></div>
+  <div class="details">
+   <div class="detail"><b>Contact person</b>${esc(x.contact_name)}</div><div class="detail"><b>Email</b><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></div>
+   <div class="detail"><b>Phone / WhatsApp</b>${esc(x.phone)}</div><div class="detail"><b>Campaign type</b>${esc(x.ad_type)}</div>
+   <div class="detail"><b>Duration</b>${esc(x.duration)}</div><div class="detail"><b>Budget</b>${esc(x.budget)}</div>
+   <div class="detail"><b>Website / Social link</b>${x.website?'<a href="'+esc(x.website)+'" target="_blank" rel="noopener noreferrer">'+esc(x.website)+'</a>':'Not provided'}</div>
+  </div>
+  <div class="description">${esc(x.description)}</div>
+  <div class="field"><label for="note-${esc(x.id)}">Internal admin note</label><textarea id="note-${esc(x.id)}" maxlength="1000" placeholder="Record review notes or agreed next steps…">${esc(x.admin_note)}</textarea></div>
+  <div class="actions">
+   <button class="btn" data-action="approved" data-id="${esc(x.id)}">Approve enquiry</button>
+   <button class="btn danger" data-action="rejected" data-id="${esc(x.id)}">Reject</button>
+   <button class="btn secondary" data-action="pending" data-id="${esc(x.id)}">Set pending</button>
+   <button class="btn secondary" data-action="save" data-id="${esc(x.id)}">Save note</button>
+   <button class="btn secondary" data-action="verified" data-id="${esc(x.id)}">${x.payment_status==="verified"?"Mark unpaid":"Verify payment"}</button>
+  </div>
+  <p class="note">Payment verification is an internal record only. Always confirm the transaction in the official bank/Paystack dashboard before using this control. Approval does not publish the advert.</p>
+ </article>`).join("");
+}
+async function updateRecord(id,action){
+ const record=requests.find(x=>x.id===id);if(!record)return;
+ let status=record.status,paymentStatus=record.payment_status;
+ if(action==="approved"||action==="rejected"||action==="pending")status=action;
+ if(action==="verified")paymentStatus=paymentStatus==="verified"?"unpaid":"verified";
+ const note=$("note-"+id)?.value||"";
+ $("appStatus").textContent="Saving update…";
+ try{await api({mode:"admin_update",id,status,paymentStatus,adminNote:note});await loadRequests();}
+ catch(error){$("appStatus").textContent=error.message;}
+}
+$("loginBtn").addEventListener("click",unlock);
+$("adminToken").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
+$("refreshBtn").addEventListener("click",()=>loadRequests().catch(e=>$("appStatus").textContent=e.message));
+$("statusFilter").addEventListener("change",render);$("searchBox").addEventListener("input",render);
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("ici_ads_admin_token");adminToken="";requests=[];$("adminToken").value="";showLogin("You have signed out.");});
+$("requestList").addEventListener("click",e=>{const button=e.target.closest("button[data-action]");if(button)updateRecord(button.dataset.id,button.dataset.action);});
+if(adminToken){$("adminToken").value=adminToken;unlock();}
+</script>
+</body></html>
