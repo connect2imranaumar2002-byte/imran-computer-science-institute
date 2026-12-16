@@ -56,7 +56,7 @@
 <section class="section" id="advertiser-form">
 <h2>Submit your advertisement request</h2>
 <p>Complete the details below. When you submit, WhatsApp will open with your enquiry prepared for our team. You can review it before sending.</p>
-<form id="adRequestForm">
+<form id="adRequestForm"><div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="fax">Leave this field empty</label><input id="fax" name="fax" tabindex="-1" autocomplete="off"></div>
 <div class="form-grid">
 <div class="field"><label for="businessName">Business / Organisation Name *</label><input id="businessName" name="businessName" maxlength="100" required autocomplete="organization" placeholder="Your business name"></div>
 <div class="field"><label for="contactName">Contact Person *</label><input id="contactName" name="contactName" maxlength="80" required autocomplete="name" placeholder="Your full name"></div>
@@ -68,8 +68,8 @@
 <div class="field"><label for="website">Website / Social Media Link</label><input id="website" name="website" type="url" maxlength="250" placeholder="https://..."></div>
 <div class="field full"><label for="description">Describe your product, service and campaign goal *</label><textarea id="description" name="description" maxlength="1200" required placeholder="What are you promoting, who is it for, and what result are you hoping to achieve?"></textarea><p class="hint">Please do not include passwords, bank PINs or other confidential information.</p></div>
 </div>
-<div class="form-actions"><button class="btn" type="submit">Send Advertising Request via WhatsApp →</button><a href="mailto:imranaumar342@gmail.com?subject=Advertising%20Enquiry" class="btn" style="background:#163e5b">Email Instead</a></div>
-<p id="formStatus" class="fine" role="status" aria-live="polite"></p>
+<div class="form-actions"><button class="btn" id="submitAdRequest" type="submit">Submit Advertising Request →</button><a href="mailto:imranaumar342@gmail.com?subject=Advertising%20Enquiry" class="btn" style="background:#163e5b">Email Instead</a></div>
+<p id="formStatus" class="fine" role="status" aria-live="polite"></p><a id="whatsappFollowup" class="btn" href="#" target="_blank" rel="noopener noreferrer" hidden style="margin-top:10px;background:#163e5b">Continue on WhatsApp (optional) →</a>
 </form>
 </section>
 <section class="section">
@@ -86,25 +86,47 @@
 </main>
 <footer class="footer">© 2026 IMRAN COMPUTER SCIENCE INSTITUTE · <a href="about.html">About</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="./">Home</a></footer>
 <script>
-document.getElementById("adRequestForm").addEventListener("submit",function(event){
+const AD_API = "https://nexora-ai-api.khalifamusauba.workers.dev/";
+document.getElementById("adRequestForm").addEventListener("submit", async function(event){
  event.preventDefault();
  const form=event.currentTarget;
  if(!form.reportValidity())return;
  const value=id=>document.getElementById(id).value.trim();
- const fields=[
-  ["Business / Organisation",value("businessName")],
-  ["Contact person",value("contactName")],
-  ["Email",value("email")],
-  ["Phone / WhatsApp",value("phone")],
-  ["Ad type",value("adType")],
-  ["Duration",value("duration")],
-  ["Estimated budget",value("budget")],
-  ["Website / social link",value("website")||"Not provided"],
-  ["Campaign details",value("description")]
- ];
- const message="ADVERTISING REQUEST — IMRAN COMPUTER SCIENCE INSTITUTE\n\n"+fields.map(([label,val])=>label+": "+val).join("\n\n");
- document.getElementById("formStatus").textContent="WhatsApp is opening. Please review the message and press Send to submit your request.";
- window.open("https://wa.me/2347011147059?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+ const status=document.getElementById("formStatus");
+ const button=document.getElementById("submitAdRequest");
+ const followup=document.getElementById("whatsappFollowup");
+ followup.hidden=true;
+ button.disabled=true;
+ button.textContent="Submitting securely…";
+ status.textContent="Ana aika buƙatarka zuwa tsarinmu mai tsaro. Ka jira kaɗan.";
+ const payload={
+  mode:"ad_request",
+  businessName:value("businessName"),
+  contactName:value("contactName"),
+  email:value("email"),
+  phone:value("phone"),
+  adType:value("adType"),
+  duration:value("duration"),
+  budget:value("budget"),
+  website:value("website"),
+  description:value("description"),
+  fax:value("fax")
+ };
+ try{
+  const response=await fetch(AD_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw new Error(data.error||"An samu matsala wajen aika buƙatar.");
+  status.textContent="An karɓi buƙatarka cikin nasara. Lambar buƙatarka: "+data.id+". Ƙungiyarmu za ta duba ta kuma ta tuntube ka.";
+  const summary="Salam. Na aika da advertising request zuwa IMRAN COMPUTER SCIENCE INSTITUTE. Reference: "+data.id+". Business: "+payload.businessName+". Email: "+payload.email+". Ina son karin bayani kan mataki na gaba.";
+  followup.href="https://wa.me/2347011147059?text="+encodeURIComponent(summary);
+  followup.hidden=false;
+  form.reset();
+ }catch(error){
+  status.textContent=error.message||"Ba a iya aika buƙatar ba. Ka sake gwadawa ko ka yi amfani da Email Instead.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Submit Advertising Request →";
+ }
 });
 </script>
 </body></html>
