@@ -276,6 +276,70 @@ body.ici-dark .aboutbox,body.ici-dark .contactbox,body.ici-dark .path{background
 }
 
 
+
+
+/* =========================================================
+   IMRAN INSTITUTE — Coursera-inspired refinement (v9)
+   Visual-only improvements; existing content and app logic stay intact.
+   ========================================================= */
+:root{
+ --ici-navy:#0b2540;--ici-blue:#1f5bd8;--ici-teal:#087f78;
+ --ici-paper:#f6f8fb;--ici-line:#dce4ed;--ici-ink:#172b4d;
+}
+body{background:#f6f8fb;color:#172b4d}
+.top{background:#0b2540}
+.site-announcement{background:#edf4ff;color:#17365d;border-bottom-color:#d8e5f5}
+.site-announcement .wrap{min-height:44px}
+.nav{background:#fff!important;color:#102a43!important;border-bottom:1px solid #e4eaf1;box-shadow:0 3px 16px rgba(15,35,60,.06)}
+.nav .brand{color:#102a43!important}
+.nav .brand small{color:#63758b!important}
+.nav .links a{color:#344b65!important}
+.nav .links a:hover{color:#1f5bd8!important}
+.nav .desktop-login{background:#1f5bd8!important;border-color:#1f5bd8!important;color:#fff!important}
+.nav .menu-toggle{display:none;color:#102a43!important;background:#fff!important;border:1px solid #cbd7e4!important;box-shadow:none}
+.hero{background:linear-gradient(115deg,#f7f9fc 0%,#eef4fb 58%,#edf8f6 100%);padding-top:72px;padding-bottom:72px}
+.hero h1{color:#102a43;font-size:clamp(39px,5vw,62px);letter-spacing:-2px}
+.hero h1 span{color:#1f5bd8}
+.hero p{color:#52657a;font-size:16px;line-height:1.75}
+.welcome-marquee{max-width:100%;white-space:normal;padding:11px 14px;background:#fff;border:1px solid #dce6f0;border-left:4px solid #087f78;border-radius:10px}
+.welcome-marquee span{display:block;padding:0;white-space:normal;animation:none;transform:none;line-height:1.5}
+.hero-card{border:1px solid #e0e7ef;border-radius:20px;box-shadow:0 18px 48px rgba(16,42,67,.11)}
+.hero-photo{border-radius:14px}
+.btn{border-radius:9px}
+.btn.primary,.btn.primary:hover{background:#1f5bd8;border-color:#1f5bd8}
+.btn.outline{border-color:#c6d2df;color:#17365d}
+.section{background:#f6f8fb}
+.section.white{background:#fff}
+.head h2{color:#102a43}
+.card{border:1px solid #e1e8f0;border-radius:14px;box-shadow:0 5px 20px rgba(16,42,67,.045)}
+.card:hover{box-shadow:0 13px 30px rgba(16,42,67,.09)}
+.icon{background:#edf4ff;color:#1f5bd8}
+.path{background:#0b2540}
+.footer{background:#081d32}
+@media(max-width:760px){
+ .nav{background:#fff!important}
+ .navin{min-height:72px;gap:10px}
+ .nav .menu-toggle{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;padding:0;font-size:22px;line-height:1}
+ .nav .links{background:#fff;border:1px solid #e1e8f0;border-radius:0 0 14px 14px}
+ .nav .links a{color:#17365d!important}
+ .hero{padding:42px 0 48px}
+ .hero-grid{gap:24px}
+ .hero h1{font-size:clamp(36px,9vw,46px);letter-spacing:-1.5px}
+ .hero p{font-size:14px}
+ .welcome-marquee{margin-top:14px}
+ .hero-photo{height:225px}
+ .actions .btn{min-height:44px}
+}
+@media(max-width:420px){
+ .brand{gap:9px;font-size:13px}
+ .brand .mark{width:46px;height:46px;flex-basis:46px}
+ .brand small{font-size:8px;letter-spacing:1.5px}
+ .site-announcement p{max-width:100%;font-size:11px}
+ .hero h1{font-size:36px}
+ .actions{gap:8px}
+ .actions .btn{width:100%}
+}
+
 </style>
   <link rel="stylesheet" href="assets/global-ui.css?v=8">
 </head>
