@@ -92,8 +92,9 @@ function initStudio(){
  const canvas=new fabric.Canvas("designCanvas",{backgroundColor:"#ffffff",preserveObjectStacking:true,selection:true});
  let zoom=.5,history=[],historyIndex=-1,restoring=false,drawMode=false;
  const status=(message)=>$("status").textContent=message;
- const fitCanvas=()=>{const stage=$("stage"),maxW=Math.max(240,stage.clientWidth-42),maxH=Math.max(260,stage.clientHeight-42);zoom=Math.min(maxW/canvas.getWidth(),maxH/canvas.getHeight(),.8);zoom=Math.max(.18,zoom);canvas.setZoom(zoom);canvas.setWidth(canvas.getWidth());canvas.setHeight(canvas.getHeight());$("zoomLabel").textContent=Math.round(zoom*100)+"%";canvas.requestRenderAll();};
- const setZoom=value=>{zoom=Math.max(.12,Math.min(1.1,value));canvas.setZoom(zoom);canvas.setWidth(canvas.getWidth());canvas.setHeight(canvas.getHeight());$("zoomLabel").textContent=Math.round(zoom*100)+"%";canvas.requestRenderAll();};
+ const applyZoom=()=>{canvas.setZoom(zoom);canvas.setDimensions({width:Math.round(canvas.getWidth()*zoom),height:Math.round(canvas.getHeight()*zoom)},{cssOnly:true});$("zoomLabel").textContent=Math.round(zoom*100)+"%";canvas.requestRenderAll();};
+ const fitCanvas=()=>{const stage=$("stage"),maxW=Math.max(240,stage.clientWidth-42),maxH=Math.max(260,stage.clientHeight-42);zoom=Math.max(.12,Math.min(maxW/canvas.getWidth(),maxH/canvas.getHeight(),.8));applyZoom();};
+ const setZoom=value=>{zoom=Math.max(.12,Math.min(1.1,value));applyZoom();};
  const saveHistory=()=>{if(restoring)return;const json=JSON.stringify(canvas.toJSON());if(historyIndex>=0&&history[historyIndex]===json)return;history=history.slice(0,historyIndex+1);history.push(json);if(history.length>35)history.shift();historyIndex=history.length-1;updateHistoryButtons();};
  const updateHistoryButtons=()=>{$("undo").disabled=historyIndex<=0;$("redo").disabled=historyIndex>=history.length-1;};
  const restoreHistory=async index=>{if(index<0||index>=history.length)return;restoring=true;await new Promise(resolve=>canvas.loadFromJSON(JSON.parse(history[index]),resolve));historyIndex=index;restoring=false;canvas.requestRenderAll();updateHistoryButtons();refreshInspector();};
@@ -130,7 +131,7 @@ function initStudio(){
  $("zoomIn").onclick=()=>setZoom(zoom+.08);$("zoomOut").onclick=()=>setZoom(zoom-.08);
  $("saveProject").onclick=()=>{try{localStorage.setItem("ici-creative-studio-project",JSON.stringify({version:1,canvas:canvas.toJSON(),width:canvas.getWidth(),height:canvas.getHeight()}));status("Design saved on this device. Use the same browser to reopen it.");}catch{status("Could not save. Your browser storage may be full.");}};
  const loadSaved=()=>{try{const raw=localStorage.getItem("ici-creative-studio-project");if(!raw)return;const saved=JSON.parse(raw);if(saved?.canvas){canvas.setDimensions({width:saved.width||1080,height:saved.height||1080});canvas.loadFromJSON(saved.canvas,()=>{canvas.requestRenderAll();saveHistory();fitCanvas();status("Your saved design has been restored.");});}}catch{status("Could not open the saved design.");}};
- $("downloadPng").onclick=()=>{const old=canvas.getZoom();canvas.discardActiveObject();canvas.setZoom(1);canvas.requestRenderAll();const url=canvas.toDataURL({format:"png",multiplier:1,enableRetinaScaling:false});const a=document.createElement("a");a.href=url;a.download="imran-creative-design.png";a.click();canvas.setZoom(old);canvas.requestRenderAll();status("PNG download started.");};
+ $("downloadPng").onclick=()=>{const oldZoom=zoom;canvas.discardActiveObject();zoom=1;applyZoom();canvas.requestRenderAll();const url=canvas.toDataURL({format:"png",multiplier:1,enableRetinaScaling:false});const a=document.createElement("a");a.href=url;a.download="imran-creative-design.png";a.click();zoom=oldZoom;applyZoom();status("PNG download started.");};
  const templates={
   promo:{bg:"#102a43",accent:"#20c5a1",title:"BIG OFFER",sub:"Quality you can trust. Value you deserve.",foot:"SHOP TODAY"},
   event:{bg:"#271b52",accent:"#ff8ba7",title:"YOU ARE INVITED",sub:"A special event. Great people. Unforgettable moments.",foot:"SAVE THE DATE"},
