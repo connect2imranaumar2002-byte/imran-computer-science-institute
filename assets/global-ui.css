@@ -81,3 +81,85 @@ body.ici-dark .ici-control label{color:#fff!important}
 body.ici-dark .ici-control select{background:#1b3348!important;color:#fff!important;border-color:#486176!important}
 body.ici-dark .ici-ad-banner{background:#071827!important}
 @media(max-width:650px){.ici-ad-banner{flex-direction:column;gap:7px}.ici-ad-banner a{width:auto}}
+
+
+/* =========================================================
+   IMRAN INSTITUTE — unified professional design system v8
+   Shared visual layer; keeps existing page logic and forms.
+   ========================================================= */
+:root{
+  --ici-navy:#102a43;--ici-navy-deep:#071a2d;--ici-blue:#2563eb;
+  --ici-teal:#0f766e;--ici-mint:#a7f3d0;--ici-gold:#e8b85b;
+  --ici-ink:#183247;--ici-muted:#5b6f82;--ici-line:#dce6ef;
+  --ici-paper:#f4f7fb;--ici-surface:#fff;--ici-radius:16px;
+  --ici-shadow:0 14px 38px rgba(16,42,67,.09);
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--ici-ink)}
+:where(button,input,select,textarea){font:inherit}
+:where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:3px}
+:where(.nav,.bar,.top){background:var(--ici-navy)!important;color:#f7fbff!important}
+:where(.nav,.bar,.top) a,:where(.nav,.bar,.top) button{color:inherit}
+:where(.panel,.box,.card,.form,.founder,.faq-item,.admin-entry,.course-search-box){
+  border-color:var(--ici-line);border-radius:var(--ici-radius);
+}
+:where(.panel,.box,.form,.founder,.faq-item,.course-search-box){
+  box-shadow:0 8px 26px rgba(16,42,67,.055);
+}
+:where(h1,h2,h3,h4){letter-spacing:-.025em}
+:where(.btn,button[type=submit],input[type=submit]){
+  border-radius:10px;font-weight:800;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+:where(.btn,button[type=submit],input[type=submit]):hover{transform:translateY(-1px)}
+:where(input,select,textarea){
+  border-radius:9px;max-width:100%;
+}
+:where(.panel,.box,.card,.form,.founder,.faq-item){overflow-wrap:anywhere}
+:where(.muted,.hint,.formnote){color:var(--ici-muted)}
+/* Student and administrator workspaces */
+:where(.dashboard,.admin-dashboard,.workspace){color:var(--ici-ink)}
+:where(.metric,.stat,.profile-details div){
+  border:1px solid var(--ici-line);border-radius:12px;
+}
+:where(.metric,.stat){background:#f7faff}
+:where(.metric strong,.metric b,.stat b){color:var(--ici-blue)}
+/* Login, registration, verification and payment states */
+:where(.box,.auth-card,.login-card,.status-card){
+  border:1px solid var(--ici-line);box-shadow:var(--ici-shadow);
+}
+:where(.field input,.field select,.field textarea,input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea){
+  border-color:#cbd8e5;
+}
+:where(.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus){
+  border-color:var(--ici-blue);box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+/* Global language and theme controls */
+.ici-global-bar{background:#fff!important;color:var(--ici-ink)!important;border-bottom:1px solid var(--ici-line)!important}
+.ici-global-inner{width:min(1180px,92%)!important;min-height:50px}
+.ici-control label{color:var(--ici-ink)!important;font-weight:800}
+.ici-control select{border:1px solid #cbd8e5!important;border-radius:9px!important;background:#fff!important;color:var(--ici-ink)!important;min-height:38px}
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,body>.skiptranslate{display:none!important;visibility:hidden!important;height:0!important}
+body{top:0!important}
+/* Dark mode contrast */
+body.ici-dark{background:#0b1724!important;color:#e7eef6!important}
+body.ici-dark :where(.panel,.box,.card,.form,.founder,.faq-item,.course-search-box,.metric,.stat){
+  background:#142638!important;color:#e7eef6!important;border-color:#30485d!important;
+}
+body.ici-dark :where(h1,h2,h3,h4,strong,label,summary){color:#f4f8fc!important}
+body.ici-dark :where(p,li,small,.muted,.hint,.formnote){color:#c2cfdb!important}
+body.ici-dark :where(input,select,textarea){background:#0e1d2b!important;color:#f4f8fc!important;border-color:#40586d!important}
+body.ici-dark .ici-global-bar{background:#102438!important;color:#f4f8fc!important;border-color:#30485d!important}
+body.ici-dark .ici-control label{color:#f4f8fc!important}
+body.ici-dark .ici-control select{background:#142638!important;color:#f4f8fc!important;border-color:#40586d!important}
+@media(max-width:700px){
+  .ici-global-inner{width:94%!important;justify-content:space-between!important;gap:8px!important}
+  .ici-control{gap:5px}
+  .ici-control label{font-size:11px}
+  .ici-control select{max-width:138px;min-height:36px;padding:6px 8px}
+  :where(.panel,.box,.form,.founder){padding:clamp(16px,4vw,24px)!important}
+  :where(.grid,.cards,.course-grid){grid-template-columns:1fr!important}
+  :where(.navin,.nav .wrap,.bar){gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
