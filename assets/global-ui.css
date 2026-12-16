@@ -163,3 +163,11 @@ body.ici-dark .ici-control select{background:#142638!important;color:#f4f8fc!imp
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Mobile navigation contrast fix: keep the hamburger visible on white. */
+@media(max-width:760px){
+ .nav .menu-toggle{color:#102a43!important;background:#fff!important;border:1px solid #cbd8e5!important}
+ .nav .links{background:#fff!important}
+ .nav .links a{color:#183b5b!important}
+}
