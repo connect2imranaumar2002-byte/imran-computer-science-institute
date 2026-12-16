@@ -440,6 +440,11 @@ body{background:#fffdfb;color:#34251f}
 </details>
 
 </main>
+<section id="sponsored-placements" class="wrap" aria-label="Sponsored advertisements" hidden style="margin:26px auto;padding:20px;border:1px solid #dce5ef;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(16,42,67,.06)">
+ <div style="font-size:10px;font-weight:900;letter-spacing:1.5px;color:#0f766e">SPONSORED</div>
+ <h2 style="margin:4px 0 14px;color:#172033;font-size:22px">Featured partners</h2>
+ <div id="sponsored-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px"></div>
+</section>
 <footer class="footer"><div class="wrap"><div class="footgrid"><div><strong>IMRAN COMPUTER SCIENCE INSTITUTE</strong><p>Learn. Build. Innovate.</p></div><div><strong>Quick Links</strong><p><a href="#courses">Courses</a> · <a href="#about">About</a> · <a href="#register">Rajista</a> · <a href="#admin-access">Admin Panel</a></p></div><div><strong>Contact</strong><p>07011147059<br>imranaumar342@gmail.com</p></div></div><div class="floating-contact-dock" role="group" aria-label="Contact and support options">
 <a class="support-float" href="mailto:khalifamusauba@gmail.com?subject=IMRAN%20INSTITUTE%20Support%20Request&body=Assalamu%20alaikum%2C%0A%0AI%20need%20assistance%20with%3A%0A" aria-label="Email IMRAN Institute support"><span class="support-symbol" aria-hidden="true">✉</span><span>SUPPORT</span></a>
 <a class="wa" href="https://wa.me/2347011147059?text=Assalamu%20alaikum" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.21c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.7-1.33-1.57-1.49-1.84-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/><path fill="currentColor" d="M16.03 3C8.85 3 3.01 8.83 3.01 16c0 2.29.6 4.52 1.75 6.48L3 29l6.69-1.75A12.98 12.98 0 0 0 16.03 29C23.2 29 29.04 23.17 29.04 16S23.2 3 16.03 3zm0 23.82c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.97 1.04 1.06-3.87-.27-.42A10.77 10.77 0 0 1 5.25 16c0-5.94 4.83-10.77 10.78-10.77S26.8 10.06 26.8 16s-4.83 10.82-10.77 10.82z"/></svg><span>Chat with us</span><i class="wa-loader"></i></a>
@@ -556,5 +561,13 @@ if(registrationForm){
 })();
 </script>
 
-  <script src="assets/global-ui.js?v=9" defer></script>
+  <script>
+(()=>{const API="https://nexora-ai-api.khalifamusauba.workers.dev/";const box=document.getElementById("sponsored-placements"),list=document.getElementById("sponsored-list");if(!box||!list)return;
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+(async()=>{try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"public_ads"})});if(!r.ok)return;const d=await r.json();const ads=Array.isArray(d.ads)?d.ads:[];if(!ads.length)return;
+list.innerHTML=ads.map(a=>{const image=String(a.banner_image_url||"");const dest=String(a.click_url||"");if(!/^https:\/\//i.test(image)||!/^https:\/\//i.test(dest))return "";return '<article style="overflow:hidden;border:1px solid #dce5ef;border-radius:14px;background:#f8fbff"><a href="'+esc(dest)+'" target="_blank" rel="sponsored noopener noreferrer" aria-label="Visit sponsored partner '+esc(a.business_name)+'"><img src="'+esc(image)+'" alt="Sponsored promotion from '+esc(a.business_name)+'" loading="lazy" style="display:block;width:100%;max-height:260px;object-fit:contain;background:#eef3f8"><div style="padding:12px 14px"><span style="font-size:10px;font-weight:900;letter-spacing:1px;color:#0f766e">SPONSORED</span><strong style="display:block;color:#102a43;margin-top:3px">'+esc(a.business_name)+'</strong><span style="font-size:12px;color:#64788a">Learn more ↗</span></div></a></article>';}).join("");
+if(list.children.length)box.hidden=false;
+}catch(e){console.info("Sponsored placements are temporarily unavailable.");}})();})();
+</script>
+<script src="assets/global-ui.js?v=9" defer></script>
 </body></html>
