@@ -181,12 +181,13 @@ if(session){
  ]);
  const overviewDetails=document.getElementById("overviewDetails");
  const overviewIds=["overviewLessons","overviewCourses","overviewCertificates"];
+ const done=new Map();
  if(progressError||certError){
   overviewIds.forEach(id=>document.getElementById(id).textContent="—");
   overviewDetails.innerHTML='<p class="overview-empty">Ba a iya ɗauko bayanan ci gaban karatu a yanzu ba. Ka sake buɗe dashboard ko ka gwada daga baya.</p>';
   console.error("Dashboard overview query failed",{progressError,certError});
  }else{
-  const done=new Map();(progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
+  (progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
   const lessonCount=(progress||[]).length;
   const activeCourseCount=done.size;
   document.getElementById("overviewLessons").textContent=lessonCount.toLocaleString("en-NG");
