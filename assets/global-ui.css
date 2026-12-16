@@ -88,8 +88,8 @@ body.ici-dark .ici-ad-banner{background:#071827!important}
    Shared visual layer; keeps existing page logic and forms.
    ========================================================= */
 :root{
-  --ici-navy:#102a43;--ici-navy-deep:#071a2d;--ici-blue:#2563eb;
-  --ici-teal:#0f766e;--ici-mint:#a7f3d0;--ici-gold:#e8b85b;
+  --ici-navy:#172033;--ici-navy-deep:#071a2d;--ici-blue:#2563eb;
+  --ici-teal:#13a89e;--ici-mint:#a7f3d0;--ici-gold:#e8b85b;
   --ici-ink:#183247;--ici-muted:#5b6f82;--ici-line:#dce6ef;
   --ici-paper:#f4f7fb;--ici-surface:#fff;--ici-radius:16px;
   --ici-shadow:0 14px 38px rgba(16,42,67,.09);
@@ -167,7 +167,7 @@ body.ici-dark .ici-control select{background:#142638!important;color:#f4f8fc!imp
 
 /* Mobile navigation contrast fix: keep the hamburger visible on white. */
 @media(max-width:760px){
- .nav .menu-toggle{color:#102a43!important;background:#fff!important;border:1px solid #cbd8e5!important}
+ .nav .menu-toggle{color:#172033!important;background:#fff!important;border:1px solid #cbd8e5!important}
  .nav .links{background:#fff!important}
  .nav .links a{color:#183b5b!important}
 }
@@ -179,8 +179,8 @@ body.ici-dark .ici-control select{background:#142638!important;color:#f4f8fc!imp
    certificate and course scripts remain unchanged.
    ========================================================= */
 :root{
- --ici-navy:#0b2540;--ici-navy-2:#123b60;--ici-blue:#1f5bd8;
- --ici-teal:#087f78;--ici-ink:#172b4d;--ici-muted:#61758b;
+ --ici-navy:#111827;--ici-navy-2:#29265f;--ici-blue:#6558f5;
+ --ici-teal:#13a89e;--ici-ink:#172b4d;--ici-muted:#61758b;
  --ici-paper:#f6f8fb;--ici-white:#fff;--ici-line:#dce4ed;
  --ici-radius:14px;--ici-shadow:0 12px 34px rgba(11,37,64,.08);
 }
@@ -209,7 +209,7 @@ body{background:var(--ici-paper);color:var(--ici-ink);font-family:Inter,ui-sans-
 }
 :where(input,select,textarea):focus{outline:3px solid rgba(31,91,216,.15);border-color:var(--ici-blue)}
 :where(table){width:100%;border-collapse:collapse}
-:where(th){background:#edf3fa;color:var(--ici-navy);font-weight:800;text-align:left}
+:where(th){background:#f0edff;color:var(--ici-navy);font-weight:800;text-align:left}
 :where(td,th){padding:12px 14px;border-bottom:1px solid var(--ici-line)}
 :where(.muted,.hint,.formnote,.subtitle){color:var(--ici-muted)}
 :where(.badge,.tag,.pill){border-radius:999px;font-weight:750}
@@ -218,11 +218,11 @@ body{background:var(--ici-paper);color:var(--ici-ink);font-family:Inter,ui-sans-
 :where(.sidebar a,.side-nav a){color:#eaf2fb}
 :where(.metric,.stat){background:#fff}
 :where(.metric strong,.metric b,.stat b){color:var(--ici-blue)}
-:where(.progress,.progress-track){background:#e7edf4;border-radius:999px;overflow:hidden}
+:where(.progress,.progress-track){background:#e9eaf2;border-radius:999px;overflow:hidden}
 :where(.progress-bar,.progress-fill){background:var(--ici-blue);border-radius:999px}
 :where(.lesson,.lesson-item,.course-item){border-bottom:1px solid var(--ici-line)}
 :where(.lesson a,.lesson-item a,.course-item a){color:var(--ici-blue);font-weight:700}
-:where(.certificate,.certificate-preview){background:#fff;border:8px double #c5a45a;color:#102a43}
+:where(.certificate,.certificate-preview){background:#fff;border:8px double #c5a45a;color:#172033}
 :where(.success,.success-card,.payment-success){background:#ecfdf5;border:1px solid #a7e4c5;color:#14532d;border-radius:16px}
 :where(.error,.error-card,.payment-error){background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:16px}
 .ici-global-bar{background:#fff!important;color:var(--ici-ink)!important;border-bottom:1px solid var(--ici-line)!important}
