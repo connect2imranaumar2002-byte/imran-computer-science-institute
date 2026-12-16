@@ -240,42 +240,44 @@ body{background:var(--ici-paper);color:var(--ici-ink);font-family:Inter,ui-sans-
 }
 
 
-/* IMRAN INSTITUTE — white, warm brown, green and red palette */
+
+/* IMRAN INSTITUTE — modern unified navy, emerald, white and gold palette */
 :root{
- --ici-navy:#493126;
- --ici-navy-2:#654536;
- --ici-blue:#247a45;
- --ici-teal:#328653;
- --ici-ink:#34251f;
- --ici-muted:#76665e;
- --ici-paper:#fffdfb;
+ --ici-navy:#102a43;
+ --ici-navy-2:#163e5b;
+ --ici-blue:#1d4ed8;
+ --ici-teal:#0f766e;
+ --ici-ink:#18354c;
+ --ici-muted:#64788a;
+ --ici-paper:#f4f7fb;
  --ici-white:#ffffff;
- --ici-line:#eadfd8;
- --ici-shadow:0 12px 32px rgba(73,49,38,.08);
+ --ici-line:#dce6ef;
+ --ici-gold:#d6a84f;
+ --ici-shadow:0 12px 32px rgba(16,42,67,.08);
 }
-html,body{background:#fffdfb;color:#34251f}
-:where(header,.nav,.bar,.top){background:#493126;color:#fff}
-:where(h1,h2,h3,h4){color:#493126}
+html,body{background:#f4f7fb;color:#18354c}
+:where(header,.nav,.bar,.top){background:#102a43;color:#fff}
+:where(h1,h2,h3,h4){color:#102a43}
 :where(.btn.primary,.primary,button[type=submit],input[type=submit]){
- background:#247a45;border-color:#247a45;color:#fff
+ background:#0f766e;border-color:#0f766e;color:#fff
 }
 :where(.btn.primary:hover,.primary:hover,button[type=submit]:hover,input[type=submit]:hover){
- background:#1c6338;border-color:#1c6338
+ background:#0b625c;border-color:#0b625c
 }
-:where(.btn.outline,.outline){background:#fff;color:#493126;border-color:#d9c6ba}
+:where(.btn.outline,.outline){background:#fff;color:#102a43;border-color:#cbd8e4}
 :where(.panel,.box,.card,.form,.auth-card,.login-card,.status-card,.course-card,.lesson-card,.certificate-card,.metric,.stat,.faq-item){
- border-color:#eadfd8;box-shadow:0 10px 28px rgba(73,49,38,.07)
+ border-color:#dce6ef;box-shadow:0 10px 28px rgba(16,42,67,.07)
 }
 :where(input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea){
- border-color:#ddcec4;color:#34251f
+ border-color:#cbd8e4;color:#18354c
 }
-:where(input,select,textarea):focus{outline-color:rgba(36,122,69,.16);border-color:#247a45}
-:where(th){background:#f7eee8;color:#493126}
-:where(.muted,.hint,.formnote,.subtitle){color:#76665e}
-:where(.sidebar,.side-nav){background:#493126;color:#fff}
-:where(.metric strong,.metric b,.stat b){color:#247a45}
-:where(.progress-bar,.progress-fill){background:#247a45}
-:where(.lesson a,.lesson-item a,.course-item a){color:#247a45}
+:where(input,select,textarea):focus{outline-color:rgba(15,118,110,.16);border-color:#0f766e}
+:where(th){background:#edf3f8;color:#102a43}
+:where(.muted,.hint,.formnote,.subtitle){color:#64788a}
+:where(.sidebar,.side-nav){background:#102a43;color:#fff}
+:where(.metric strong,.metric b,.stat b){color:#0f766e}
+:where(.progress-bar,.progress-fill){background:#0f766e}
+:where(.lesson a,.lesson-item a,.course-item a){color:#0f766e}
 :where(.error,.error-card,.payment-error){background:#fff1f0;border-color:#f3c5c1;color:#a52b27}
-:where(.badge,.tag,.pill){background:#f8eee8;color:#654536}
-.ici-global-bar{background:#fff!important;color:#34251f!important}
+:where(.badge,.tag,.pill){background:#eaf2f7;color:#163e5b}
+.ici-global-bar{background:#fff!important;color:#18354c!important}
