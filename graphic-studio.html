@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><meta name="robots" content="noindex,follow">
+<title>Creative Studio | IMRAN COMPUTER SCIENCE INSTITUTE</title>
+<link rel="stylesheet" href="assets/global-ui.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cs-ink:#142b43;--cs-navy:#102a43;--cs-blue:#315be8;--cs-teal:#0f8b80;--cs-gold:#d7ad61;--cs-line:#dfe7f0;--cs-muted:#6b7f92;--cs-bg:#edf2f8}
+*{box-sizing:border-box}body{margin:0;background:var(--cs-bg);color:var(--cs-ink);font-family:"DM Sans",system-ui,sans-serif}
+.cs-top{position:sticky;top:0;z-index:20;background:rgba(9,28,47,.96);backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid #294760}
+.cs-topin{width:min(1500px,96%);min-height:66px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cs-brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.02em;font-size:14px}.cs-brand small{display:block;color:#9fc5d7;font-size:9px;letter-spacing:.18em;margin-top:3px}
+.cs-topactions{display:flex;gap:8px;align-items:center}.cs-btn{border:1px solid var(--cs-line);border-radius:10px;padding:10px 13px;background:#fff;color:var(--cs-ink);font:700 12px "DM Sans",sans-serif;cursor:pointer;min-height:40px;transition:.18s}.cs-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #102a4318}.cs-btn.primary{background:linear-gradient(135deg,var(--cs-blue),#2445bb);border-color:transparent;color:#fff}.cs-btn.teal{background:var(--cs-teal);color:#fff;border-color:var(--cs-teal)}.cs-btn.dark{background:#183b56;color:#fff;border-color:#31556e}.cs-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.cs-shell{width:min(1500px,96%);margin:22px auto 50px}.cs-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 18px}.cs-kicker{color:var(--cs-teal);font-size:10px;font-weight:900;letter-spacing:.2em}.cs-heading h1{font-size:clamp(25px,3.5vw,36px);letter-spacing:-.045em;margin:5px 0;color:var(--cs-navy)}.cs-heading p{margin:0;color:var(--cs-muted);font-size:13px}
+.cs-app{display:grid;grid-template-columns:220px minmax(300px,1fr) 230px;gap:14px;align-items:stretch}
+.cs-panel{background:#fff;border:1px solid var(--cs-line);border-radius:16px;box-shadow:0 12px 34px #102a4309;min-width:0}
+.cs-side{padding:15px}.cs-panel-title{font-size:10px;font-weight:900;letter-spacing:.16em;color:#6a7e91;margin:2px 0 12px}.cs-toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cs-tool{min-height:66px;border:1px solid #e4ebf2;border-radius:11px;background:#f9fbfd;color:#23425e;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font:700 11px "DM Sans",sans-serif;cursor:pointer}.cs-tool span{font-size:21px}.cs-tool:hover,.cs-tool:focus-visible{border-color:#9bb4ee;background:#f0f4ff;color:#244ac2}.cs-divider{height:1px;background:#edf1f5;margin:16px 0}.cs-side label{display:block;font-size:11px;font-weight:800;color:#526a80;margin:10px 0 6px}.cs-side input[type=color]{width:100%;height:39px;border:1px solid var(--cs-line);border-radius:9px;padding:4px;background:#fff}.cs-side select,.cs-side input[type=number],.cs-side input[type=text]{width:100%;min-height:39px;border:1px solid #d8e2ec;border-radius:9px;padding:8px 10px;color:var(--cs-ink);background:#fff;font:500 12px "DM Sans",sans-serif}
+.cs-main{padding:14px;display:flex;flex-direction:column;min-width:0}.cs-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cs-toolbar-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cs-toolbar .cs-btn{padding:8px 10px;min-height:36px;font-size:11px}.cs-stage{flex:1;min-height:540px;display:grid;place-items:center;overflow:auto;border-radius:12px;padding:22px;background-color:#e8edf4;background-image:linear-gradient(45deg,#dce4ed 25%,transparent 25%),linear-gradient(-45deg,#dce4ed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce4ed 75%),linear-gradient(-45deg,transparent 75%,#dce4ed 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+#designCanvas{display:block;max-width:none;box-shadow:0 18px 45px #102a4330;border-radius:2px}
+.cs-hint{font-size:10px;color:#718397;text-align:center;margin:10px 0 0;line-height:1.5}
+.cs-right .cs-side{padding:16px}.cs-empty{padding:13px;border:1px dashed #ccd8e4;border-radius:10px;color:#8191a1;font-size:11px;line-height:1.6;background:#fafcfe}.cs-inspector{display:none}.cs-inspector.active{display:block}.cs-minirow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cs-actionrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.cs-actionrow .cs-btn{flex:1;min-width:70px;padding:8px 7px;font-size:10px}
+.cs-status{min-height:18px;margin:10px 0 0;color:var(--cs-teal);font-size:11px;font-weight:700}.cs-template-list{display:grid;gap:7px}.cs-template{display:flex;align-items:center;gap:10px;text-align:left;padding:9px;border:1px solid #e4ebf2;border-radius:10px;background:#fff;color:#2b4760;font:700 11px "DM Sans",sans-serif;cursor:pointer}.cs-template:hover{border-color:#9bb4ee;background:#f7f9ff}.cs-swatch{width:32px;height:32px;border-radius:8px;flex:0 0 32px}
+.cs-mobilebar{display:none}.cs-footer{color:#8291a1;text-align:center;font-size:11px;padding:22px}
+@media(max-width:1050px){.cs-app{grid-template-columns:190px minmax(280px,1fr)}.cs-right{grid-column:1/-1}.cs-right .cs-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cs-right .cs-panel-title{grid-column:1/-1}.cs-right .cs-empty{grid-column:1/-1}}
+@media(max-width:700px){.cs-topin{width:94%;min-height:58px}.cs-brand{font-size:11px}.cs-topactions .cs-btn{padding:8px 9px;font-size:10px}.cs-shell{width:94%;margin:17px auto 30px}.cs-heading{display:block}.cs-heading p{margin-top:5px}.cs-app{grid-template-columns:1fr;gap:10px}.cs-left .cs-side{padding:12px}.cs-toolgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.cs-tool{min-height:57px;font-size:9px}.cs-tool span{font-size:18px}.cs-left .cs-divider,.cs-left .cs-panel-title.templates-title,.cs-template-list{display:none}.cs-left .cs-panel-title{margin-bottom:9px}.cs-main{padding:9px}.cs-stage{min-height:380px;padding:12px}.cs-right .cs-side{display:block;padding:13px}.cs-right .cs-panel-title{margin-bottom:10px}.cs-right .cs-empty{display:block}.cs-toolbar .cs-btn{font-size:10px;padding:7px 8px}.cs-toolbar-group{gap:4px}}
+@media(max-width:390px){.cs-toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-stage{min-height:320px}.cs-topactions .cs-btn{font-size:9px;padding:7px}}
+body.ici-dark{background:#0b1724!important;color:#e7eef6!important}body.ici-dark .cs-panel{background:#142638!important;border-color:#30485d!important}body.ici-dark .cs-heading h1,body.ici-dark .cs-panel-title,body.ici-dark .cs-side label{color:#edf5fb!important}body.ici-dark .cs-heading p,body.ici-dark .cs-hint{color:#b9c8d6!important}body.ici-dark .cs-tool,body.ici-dark .cs-template,body.ici-dark .cs-side select,body.ici-dark .cs-side input{background:#1a3044!important;color:#edf5fb!important;border-color:#40586d!important}body.ici-dark .cs-empty{background:#1a3044!important;color:#c4d2df!important;border-color:#40586d!important}
+</style>
+</head>
+<body>
+<header class="cs-top"><div class="cs-topin"><a class="cs-brand" href="dashboard.html">IMRAN COMPUTER SCIENCE INSTITUTE<small>CREATIVE STUDIO · STUDENT WORKSPACE</small></a><div class="cs-topactions"><a class="cs-btn dark" href="dashboard.html">← Dashboard</a><button class="cs-btn primary" id="saveProject">Save design</button><button class="cs-btn teal" id="downloadPng">Download PNG ↓</button></div></div></header>
+<main class="cs-shell">
+ <div class="cs-heading"><div><span class="cs-kicker">CREATE · DESIGN · INSPIRE</span><h1>Creative Studio</h1><p>Design professional flyers, posters, social posts and simple brand graphics.</p></div></div>
+ <div class="cs-app">
+  <aside class="cs-panel cs-left"><div class="cs-side">
+   <div class="cs-panel-title">ADD ELEMENTS</div>
+   <div class="cs-toolgrid">
+    <button class="cs-tool" id="addText"><span>🔤</span>Add text</button>
+    <button class="cs-tool" id="uploadImage"><span>🖼️</span>Upload image</button>
+    <button class="cs-tool" id="addRect"><span>▰</span>Rectangle</button>
+    <button class="cs-tool" id="addCircle"><span>◯</span>Circle</button>
+    <button class="cs-tool" id="addTriangle"><span>△</span>Triangle</button>
+    <button class="cs-tool" id="drawToggle"><span>✏️</span>Draw</button>
+   </div>
+   <input id="imageFile" type="file" accept="image/*" hidden>
+   <div class="cs-divider"></div>
+   <div class="cs-panel-title">CANVAS BACKGROUND</div>
+   <label for="bgColor">Background color</label><input id="bgColor" type="color" value="#ffffff">
+   <label for="canvasPreset">Canvas size</label><select id="canvasPreset"><option value="square">Square post · 1080 × 1080</option><option value="portrait">Portrait · 1080 × 1350</option><option value="story">Story · 1080 × 1920</option><option value="landscape">Landscape · 1200 × 675</option><option value="a4">A4 poster · 1240 × 1754</option></select>
+   <div class="cs-divider"></div>
+   <div class="cs-panel-title templates-title">START WITH A TEMPLATE</div>
+   <div class="cs-template-list">
+    <button class="cs-template" data-template="promo"><span class="cs-swatch" style="background:linear-gradient(135deg,#102a43,#0f8b80)"></span>Modern promotion</button>
+    <button class="cs-template" data-template="event"><span class="cs-swatch" style="background:linear-gradient(135deg,#271b52,#d95d88)"></span>Event announcement</button>
+    <button class="cs-template" data-template="minimal"><span class="cs-swatch" style="background:linear-gradient(135deg,#f4ead8,#c38c45)"></span>Minimal business</button>
+   </div>
+  </div></aside>
+  <section class="cs-panel cs-main">
+   <div class="cs-toolbar"><div class="cs-toolbar-group"><button class="cs-btn" id="undo" title="Undo">↶ Undo</button><button class="cs-btn" id="redo" title="Redo">↷ Redo</button><button class="cs-btn" id="duplicate">Duplicate</button><button class="cs-btn" id="delete">Delete</button></div><div class="cs-toolbar-group"><button class="cs-btn" id="zoomOut">−</button><span id="zoomLabel" style="font-size:11px;font-weight:800;color:#60758a;min-width:38px;text-align:center">50%</span><button class="cs-btn" id="zoomIn">+</button></div></div>
+   <div class="cs-stage" id="stage"><canvas id="designCanvas" width="1080" height="1080"></canvas></div>
+   <p class="cs-hint">Tip: select an object to move or resize it. Double-click text to edit. Use Delete to remove the selected object.</p>
+  </section>
+  <aside class="cs-panel cs-right"><div class="cs-side">
+   <div class="cs-panel-title">DESIGN PROPERTIES</div>
+   <div class="cs-empty" id="selectionEmpty">Select an element on your design to edit its properties. You can change its color, text, size and position.</div>
+   <div class="cs-inspector" id="inspector">
+    <label for="objectColor">Color / fill</label><input id="objectColor" type="color" value="#102a43">
+    <div id="textOptions"><label for="fontFamily">Font family</label><select id="fontFamily"><option value="DM Sans">DM Sans</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Playfair Display">Playfair Display</option><option value="Impact">Impact</option></select><div class="cs-minirow"><div><label for="fontSize">Font size</label><input id="fontSize" type="number" min="8" max="240" value="64"></div><div><label for="fontWeight">Weight</label><select id="fontWeight"><option value="400">Regular</option><option value="600">Semi-bold</option><option value="700" selected>Bold</option><option value="800">Extra-bold</option></select></div></div><label for="textContent">Edit text</label><input id="textContent" type="text" placeholder="Type your text"></div>
+    <div class="cs-minirow"><div><label for="objectOpacity">Opacity</label><input id="objectOpacity" type="number" min="10" max="100" value="100"></div><div><label for="objectAngle">Rotation °</label><input id="objectAngle" type="number" min="-360" max="360" value="0"></div></div>
+    <div class="cs-actionrow"><button class="cs-btn" id="sendBack">Send back</button><button class="cs-btn" id="bringFront">Bring front</button></div>
+   </div>
+   <div class="cs-status" id="status" role="status" aria-live="polite">Your design is ready.</div>
+  </div></aside>
+ </div>
+</main>
+<div class="cs-footer">IMRAN COMPUTER SCIENCE INSTITUTE · Create something remarkable.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js" defer></script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const supabase=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const {data:{session}}=await supabase.auth.getSession();
+if(!session){location.replace("login.html?next="+encodeURIComponent("/graphic-studio.html"));}
+else{
+ const waitForFabric=()=>new Promise((resolve,reject)=>{let tries=0;const timer=setInterval(()=>{if(window.fabric){clearInterval(timer);resolve();}else if(++tries>80){clearInterval(timer);reject(new Error("Design tools could not load. Check your internet connection and reload."));}},100);});
+ try{await waitForFabric();initStudio();}catch(error){document.getElementById("status").textContent=error.message;}
+}
+function initStudio(){
+ const $=id=>document.getElementById(id);
+ const canvas=new fabric.Canvas("designCanvas",{backgroundColor:"#ffffff",preserveObjectStacking:true,selection:true});
+ let zoom=.5,history=[],historyIndex=-1,restoring=false,drawMode=false;
+ const status=(message)=>$("status").textContent=message;
+ const fitCanvas=()=>{const stage=$("stage"),maxW=Math.max(240,stage.clientWidth-42),maxH=Math.max(260,stage.clientHeight-42);zoom=Math.min(maxW/canvas.getWidth(),maxH/canvas.getHeight(),.8);zoom=Math.max(.18,zoom);canvas.setZoom(zoom);canvas.setWidth(canvas.getWidth());canvas.setHeight(canvas.getHeight());$("zoomLabel").textContent=Math.round(zoom*100)+"%";canvas.requestRenderAll();};
+ const setZoom=value=>{zoom=Math.max(.12,Math.min(1.1,value));canvas.setZoom(zoom);canvas.setWidth(canvas.getWidth());canvas.setHeight(canvas.getHeight());$("zoomLabel").textContent=Math.round(zoom*100)+"%";canvas.requestRenderAll();};
+ const saveHistory=()=>{if(restoring)return;const json=JSON.stringify(canvas.toJSON());if(historyIndex>=0&&history[historyIndex]===json)return;history=history.slice(0,historyIndex+1);history.push(json);if(history.length>35)history.shift();historyIndex=history.length-1;updateHistoryButtons();};
+ const updateHistoryButtons=()=>{$("undo").disabled=historyIndex<=0;$("redo").disabled=historyIndex>=history.length-1;};
+ const restoreHistory=async index=>{if(index<0||index>=history.length)return;restoring=true;await new Promise(resolve=>canvas.loadFromJSON(JSON.parse(history[index]),resolve));historyIndex=index;restoring=false;canvas.requestRenderAll();updateHistoryButtons();refreshInspector();};
+ const add=(object)=>{canvas.add(object);canvas.setActiveObject(object);canvas.requestRenderAll();saveHistory();refreshInspector();};
+ const selected=()=>canvas.getActiveObject();
+ const textObj=()=>{const o=selected();return o&&(o.type==="textbox"||o.type==="i-text"||o.type==="text");};
+ const refreshInspector=()=>{const o=selected(),active=!!o;$("selectionEmpty").style.display=active?"none":"block";$("inspector").classList.toggle("active",active);if(!active)return;const fill=typeof o.fill==="string"?o.fill:"#102a43";try{$("objectColor").value=fill.length===7?fill:"#102a43";}catch{$("objectColor").value="#102a43";}$("objectOpacity").value=Math.round((o.opacity??1)*100);$("objectAngle").value=Math.round(o.angle||0);$("textOptions").style.display=textObj()?"block":"none";if(textObj()){$("fontFamily").value=o.fontFamily||"DM Sans";$("fontSize").value=o.fontSize||64;$("fontWeight").value=String(o.fontWeight||400);$("textContent").value=o.text||"";}};
+ const updateSelected=(props)=>{const o=selected();if(!o)return;o.set(props);o.setCoords();canvas.requestRenderAll();saveHistory();refreshInspector();};
+ const addText=()=>add(new fabric.Textbox("Your headline",{left:canvas.getWidth()*.12,top:canvas.getHeight()*.2,width:canvas.getWidth()*.76,fontFamily:"DM Sans",fontSize:64,fontWeight:700,fill:"#102a43",textAlign:"center",editable:true,lineHeight:1.15}));
+ $("addText").onclick=addText;
+ $("uploadImage").onclick=()=>$("imageFile").click();
+ $("imageFile").onchange=e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){status("Please choose an image file.");return;}if(file.size>8*1024*1024){status("Choose an image smaller than 8 MB.");e.target.value="";return;}const reader=new FileReader();reader.onload=()=>fabric.Image.fromURL(reader.result,img=>{const max=canvas.getWidth()*.72;const scale=Math.min(max/img.width,max/img.height,1);img.set({left:(canvas.getWidth()-img.width*scale)/2,top:(canvas.getHeight()-img.height*scale)/2,scaleX:scale,scaleY:scale,cornerColor:"#315be8",transparentCorners:false});add(img);status("Image added to your design.");},{crossOrigin:"anonymous"});reader.readAsDataURL(file);e.target.value="";};
+ $("addRect").onclick=()=>add(new fabric.Rect({left:canvas.getWidth()*.2,top:canvas.getHeight()*.25,width:canvas.getWidth()*.6,height:canvas.getHeight()*.3,fill:"#0f8b80",rx:18,ry:18}));
+ $("addCircle").onclick=()=>add(new fabric.Circle({left:canvas.getWidth()*.34,top:canvas.getHeight()*.3,radius:canvas.getWidth()*.16,fill:"#d7ad61"}));
+ $("addTriangle").onclick=()=>add(new fabric.Triangle({left:canvas.getWidth()*.35,top:canvas.getHeight()*.28,width:canvas.getWidth()*.3,height:canvas.getHeight()*.3,fill:"#315be8"}));
+ $("drawToggle").onclick=()=>{drawMode=!drawMode;canvas.isDrawingMode=drawMode;if(drawMode){canvas.freeDrawingBrush.width=8;canvas.freeDrawingBrush.color="#315be8";$("drawToggle").style.background="#e8efff";}else{$("drawToggle").style.background="";}status(drawMode?"Drawing mode is on. Draw on the canvas.":"Drawing mode is off.");};
+ canvas.on("selection:created",refreshInspector);canvas.on("selection:updated",refreshInspector);canvas.on("selection:cleared",refreshInspector);
+ canvas.on("object:modified",()=>{saveHistory();refreshInspector();});canvas.on("path:created",saveHistory);
+ canvas.on("mouse:dblclick",opt=>{const target=opt.target;if(target&&textObj()){target.enterEditing?.();target.selectAll?.();}});
+ $("objectColor").oninput=e=>updateSelected({fill:e.target.value});
+ $("fontFamily").onchange=e=>updateSelected({fontFamily:e.target.value});
+ $("fontSize").onchange=e=>updateSelected({fontSize:Math.max(8,Math.min(240,Number(e.target.value)||64))});
+ $("fontWeight").onchange=e=>updateSelected({fontWeight:Number(e.target.value)});
+ $("textContent").onchange=e=>updateSelected({text:e.target.value});
+ $("objectOpacity").onchange=e=>updateSelected({opacity:Math.max(.1,Math.min(1,(Number(e.target.value)||100)/100))});
+ $("objectAngle").onchange=e=>updateSelected({angle:Math.max(-360,Math.min(360,Number(e.target.value)||0))});
+ $("bgColor").oninput=e=>{canvas.setBackgroundColor(e.target.value,canvas.renderAll.bind(canvas));saveHistory();};
+ $("canvasPreset").onchange=e=>{const presets={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],landscape:[1200,675],a4:[1240,1754]};const [w,h]=presets[e.target.value];canvas.setDimensions({width:w,height:h});fitCanvas();saveHistory();status("Canvas size updated.");};
+ $("delete").onclick=()=>{const o=selected();if(!o){status("Select an element first.");return;}canvas.remove(o);canvas.discardActiveObject();canvas.requestRenderAll();saveHistory();refreshInspector();status("Selected element deleted.");};
+ $("duplicate").onclick=()=>{const o=selected();if(!o){status("Select an element to duplicate.");return;}o.clone(clone=>{clone.set({left:(o.left||0)+24,top:(o.top||0)+24});add(clone);status("Element duplicated.");});};
+ $("bringFront").onclick=()=>{const o=selected();if(o){canvas.bringToFront(o);canvas.requestRenderAll();saveHistory();}};
+ $("sendBack").onclick=()=>{const o=selected();if(o){canvas.sendToBack(o);canvas.requestRenderAll();saveHistory();}};
+ $("undo").onclick=()=>restoreHistory(historyIndex-1);$("redo").onclick=()=>restoreHistory(historyIndex+1);
+ $("zoomIn").onclick=()=>setZoom(zoom+.08);$("zoomOut").onclick=()=>setZoom(zoom-.08);
+ $("saveProject").onclick=()=>{try{localStorage.setItem("ici-creative-studio-project",JSON.stringify({version:1,canvas:canvas.toJSON(),width:canvas.getWidth(),height:canvas.getHeight()}));status("Design saved on this device. Use the same browser to reopen it.");}catch{status("Could not save. Your browser storage may be full.");}};
+ const loadSaved=()=>{try{const raw=localStorage.getItem("ici-creative-studio-project");if(!raw)return;const saved=JSON.parse(raw);if(saved?.canvas){canvas.setDimensions({width:saved.width||1080,height:saved.height||1080});canvas.loadFromJSON(saved.canvas,()=>{canvas.requestRenderAll();saveHistory();fitCanvas();status("Your saved design has been restored.");});}}catch{status("Could not open the saved design.");}};
+ $("downloadPng").onclick=()=>{const old=canvas.getZoom();canvas.discardActiveObject();canvas.setZoom(1);canvas.requestRenderAll();const url=canvas.toDataURL({format:"png",multiplier:1,enableRetinaScaling:false});const a=document.createElement("a");a.href=url;a.download="imran-creative-design.png";a.click();canvas.setZoom(old);canvas.requestRenderAll();status("PNG download started.");};
+ const templates={
+  promo:{bg:"#102a43",accent:"#20c5a1",title:"BIG OFFER",sub:"Quality you can trust. Value you deserve.",foot:"SHOP TODAY"},
+  event:{bg:"#271b52",accent:"#ff8ba7",title:"YOU ARE INVITED",sub:"A special event. Great people. Unforgettable moments.",foot:"SAVE THE DATE"},
+  minimal:{bg:"#f4ead8",accent:"#b57c37",title:"YOUR BRAND",sub:"Simple ideas. Beautifully presented.",foot:"DISCOVER MORE"}
+ };
+ document.querySelectorAll("[data-template]").forEach(button=>button.onclick=()=>{const t=templates[button.dataset.template];canvas.clear();canvas.setBackgroundColor(t.bg,canvas.renderAll.bind(canvas));canvas.add(new fabric.Rect({left:canvas.getWidth()*.08,top:canvas.getHeight()*.08,width:canvas.getWidth()*.84,height:canvas.getHeight()*.84,fill:"transparent",stroke:t.accent,strokeWidth:7,rx:20,ry:20,selectable:true}));canvas.add(new fabric.Textbox(t.title,{left:canvas.getWidth()*.12,top:canvas.getHeight()*.32,width:canvas.getWidth()*.76,fontFamily:"Playfair Display",fontSize:Math.round(canvas.getWidth()*.09),fontWeight:800,textAlign:"center",fill:"#ffffff",lineHeight:1.1}));canvas.add(new fabric.Textbox(t.sub,{left:canvas.getWidth()*.17,top:canvas.getHeight()*.49,width:canvas.getWidth()*.66,fontFamily:"DM Sans",fontSize:Math.round(canvas.getWidth()*.033),textAlign:"center",fill:"#ffffff",lineHeight:1.4}));canvas.add(new fabric.Textbox(t.foot,{left:canvas.getWidth()*.2,top:canvas.getHeight()*.72,width:canvas.getWidth()*.6,fontFamily:"DM Sans",fontSize:Math.round(canvas.getWidth()*.04),fontWeight:800,textAlign:"center",fill:t.accent}));canvas.requestRenderAll();canvas.setActiveObject(canvas.item(canvas.size()-1));saveHistory();refreshInspector();status("Template loaded. Select the text to customize it.");});
+ document.addEventListener("keydown",e=>{if((e.key==="Delete"||e.key==="Backspace")&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)&&!canvas.getActiveObject()?.isEditing){$("delete").click();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();$("saveProject").click();}});
+ const initial=()=>{canvas.setBackgroundColor("#ffffff",canvas.renderAll.bind(canvas));add(new fabric.Textbox("Create something remarkable",{left:100,top:440,width:880,fontFamily:"DM Sans",fontSize:66,fontWeight:700,textAlign:"center",fill:"#102a43"}));saveHistory();fitCanvas();};
+ const resizeObserver=new ResizeObserver(()=>fitCanvas());resizeObserver.observe($("stage"));
+ loadSaved();if(!localStorage.getItem("ici-creative-studio-project"))initial();else setTimeout(fitCanvas,200);
+}
+</script>
+<script src="assets/global-ui.js?v=7" defer></script>
+</body></html>
