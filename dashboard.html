@@ -74,7 +74,7 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 @media(max-width:600px){.hero{padding:30px 0 25px}.content{padding-top:24px}.grid .card,.feature-card{border-radius:15px!important}}
 
 </style>
-  <link rel="stylesheet" href="assets/global-ui.css?v=8">
+  <link rel="stylesheet" href="assets/global-ui.css?v=9">
 </head>
 <body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="index.html">IMRAN COMPUTER SCIENCE INSTITUTE<small>STUDENT PORTAL</small></a><button class="btn" id="logout">Log Out</button></div></header>
@@ -217,5 +217,5 @@ else{
 document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.replace("login.html")});
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-  <script src="assets/global-ui.js?v=8" defer></script>
+  <script src="assets/global-ui.js?v=9" defer></script>
 </body></html>
