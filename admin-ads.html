@@ -77,6 +77,7 @@ function render(){
    <div class="detail"><b>Website / Social link</b>${x.website?'<a href="'+esc(x.website)+'" target="_blank" rel="noopener noreferrer">'+esc(x.website)+'</a>':'Not provided'}</div>
   </div>
   <div class="description">${esc(x.description)}</div>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0"><div class="stat"><strong>${Number(x.impressions||0).toLocaleString()}</strong><span>Unique daily impressions</span></div><div class="stat"><strong>${Number(x.clicks||0).toLocaleString()}</strong><span>Unique daily clicks</span></div><div class="stat"><strong>${(Number(x.impressions||0)>0?(100*Number(x.clicks||0)/Number(x.impressions||0)):0).toFixed(1)}%</strong><span>CTR</span></div></div>
   <div class="field"><label for="note-${esc(x.id)}">Internal admin note</label><textarea id="note-${esc(x.id)}" maxlength="1000" placeholder="Record review notes or agreed next steps…">${esc(x.admin_note)}</textarea></div>
   <div class="details">
    <div class="field"><label for="image-${esc(x.id)}">Banner image URL (HTTPS)</label><input id="image-${esc(x.id)}" type="url" value="${esc(x.banner_image_url||"")}" placeholder="https://.../banner.jpg"></div>
