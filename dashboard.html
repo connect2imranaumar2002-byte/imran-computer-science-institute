@@ -87,6 +87,17 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 .overview-label{display:block;color:#60758a;font-size:12px;font-weight:700}
 .overview-card strong{display:block;margin-top:3px;color:#102a43;font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.learning-overview{padding-top:20px}.overview-heading{align-items:flex-start;flex-direction:column}.overview-grid{grid-template-columns:1fr;gap:10px}.overview-card{padding:14px}.overview-card strong{font-size:24px}}
+.overview-details{margin-top:14px;padding:18px;background:#fff;border:1px solid #dce6ef;border-radius:16px}
+.overview-details h3{margin:0 0 12px;color:#163e5b;font-size:15px}
+.overview-course{padding:12px 0;border-top:1px solid #edf1f5}
+.overview-course:first-of-type{border-top:0}
+.overview-course-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#29465e;font-size:13px;font-weight:750}
+.overview-course-top small{color:#60758a;font-weight:700;white-space:nowrap}
+.overview-track{height:8px;margin-top:8px;border-radius:20px;background:#eaf0f5;overflow:hidden}
+.overview-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#1d4ed8,#0f766e)}
+.overview-empty{margin:0;color:#60758a;font-size:13px;line-height:1.6}
+@media(max-width:620px){.overview-details{padding:14px}.overview-course-top{align-items:flex-start;flex-direction:column;gap:4px}}
+
 
 </style>
   <link rel="stylesheet" href="assets/global-ui.css?v=9">
@@ -102,6 +113,7 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
     <article class="overview-card"><span class="overview-icon">🚀</span><div><span class="overview-label">Courses with progress</span><strong id="overviewCourses">—</strong></div></article>
     <article class="overview-card"><span class="overview-icon">🏅</span><div><span class="overview-label">Certificates earned</span><strong id="overviewCertificates">—</strong></div></article>
   </div>
+  <div id="overviewDetails" class="overview-details" aria-live="polite"><p>Loading your course progress…</p></div>
 </section>
 <section class="video-section"><div class="wrap">
 <div class="ai-banner"><span class="ai-label">DIGITAL EMPIRE · TECHNOLOGY SPOTLIGHT</span><h2 class="video-heading">🤖 FASAHA ZAMANI: ARTIFICIAL INTELLIGENCE (AI)</h2><p class="video-intro">AI na sauya yadda duniya ke aiki — daga ilimi da kasuwanci zuwa ƙirƙira da gina manhajoji. Kalli waɗannan bidiyoyi domin fahimtar damar da fasahar AI ke buɗewa, da yadda za ka fara koyon amfani da ita cikin hikima.</p><div class="ai-points"><span>💡 Sabbin dabaru</span><span>🚀 Ƙirƙira da aiki</span><span>🧠 Ilimin gobe</span></div></div>
@@ -163,16 +175,26 @@ if(session){
    status.innerHTML="An aika test certificate zuwa <strong>"+data.recipient_email+"</strong>. Status: <strong>"+(data.status||"issued")+"</strong><br>Credential ID: "+data.credential_id;
   }catch(e){testButton.disabled=false;testButton.textContent="Sake Gwada Certifier";status.textContent=e.message||"An samu matsala wajen gwada Certifier.";}
  });
- const [{data:progress},{data:certs}] = await Promise.all([
+ const [{data:progress,error:progressError},{data:certs,error:certError}] = await Promise.all([
   sb.from("lesson_progress").select("course_id,lesson_index,completed").eq("user_id",session.user.id).eq("completed",true),
   sb.from("certificates").select("id,course_id,certificate_number,issued_at,certifier_credential_id,certifier_status").eq("user_id",session.user.id).order("issued_at",{ascending:false})
  ]);
- const done=new Map();(progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
- const lessonCount=(progress||[]).length;
- const activeCourseCount=done.size;
- document.getElementById("overviewLessons").textContent=lessonCount.toLocaleString("en-NG");
- document.getElementById("overviewCourses").textContent=activeCourseCount.toLocaleString("en-NG");
- document.getElementById("overviewCertificates").textContent=(certs||[]).length.toLocaleString("en-NG");
+ const overviewDetails=document.getElementById("overviewDetails");
+ const overviewIds=["overviewLessons","overviewCourses","overviewCertificates"];
+ if(progressError||certError){
+  overviewIds.forEach(id=>document.getElementById(id).textContent="—");
+  overviewDetails.innerHTML='<p class="overview-empty">Ba a iya ɗauko bayanan ci gaban karatu a yanzu ba. Ka sake buɗe dashboard ko ka gwada daga baya.</p>';
+  console.error("Dashboard overview query failed",{progressError,certError});
+ }else{
+  const done=new Map();(progress||[]).forEach(x=>{if(!done.has(x.course_id))done.set(x.course_id,new Set());done.get(x.course_id).add(x.lesson_index)});
+  const lessonCount=(progress||[]).length;
+  const activeCourseCount=done.size;
+  document.getElementById("overviewLessons").textContent=lessonCount.toLocaleString("en-NG");
+  document.getElementById("overviewCourses").textContent=activeCourseCount.toLocaleString("en-NG");
+  document.getElementById("overviewCertificates").textContent=(certs||[]).length.toLocaleString("en-NG");
+  const courseProgress=[...done.entries()].sort((a,b)=>b[1].size-a[1].size);
+  overviewDetails.innerHTML='<h3>Course Progress</h3>'+(courseProgress.length?courseProgress.map(([id,lessons])=>{const count=lessons.size;const percent=Math.min(100,Math.round(count/5*100));const name=courseNames[id]||id;const state=count>=5?'Course requirements completed':'In progress';return '<div class="overview-course"><div class="overview-course-top"><span>'+name+'</span><small>'+count+' / 5 lessons · '+state+'</small></div><div class="overview-track" role="progressbar" aria-label="'+name+' progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="'+Math.min(count,5)+'"><div class="overview-fill" style="width:'+percent+'%"></div></div></div>';}).join(''):'<p class="overview-empty">Ba ka fara kammala darasi ba tukuna. Buɗe course daga ƙasa, sannan ka danna “Mark as completed” bayan ka gama kowane darasi domin a riƙa nuna ci gabanka a nan.</p>');
+ }
  const issued=new Set((certs||[]).map(x=>x.course_id));
  const eligibleCourses=Object.entries(courseNames).filter(([id])=>(done.get(id)?.size||0)>=5&&!issued.has(id));
  select.disabled=eligibleCourses.length===0;
