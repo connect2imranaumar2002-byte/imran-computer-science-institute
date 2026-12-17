@@ -264,24 +264,6 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  setMode("chat");
 })();
 </script>
- const endpoint="https://nexora-ai-api.khalifamusauba.workers.dev/";
- const prompt=document.getElementById("aiImagePrompt"),button=document.getElementById("aiImageGenerate"),status=document.getElementById("aiImageStatus"),result=document.getElementById("aiImageResult"),image=document.getElementById("aiGeneratedImage"),download=document.getElementById("aiImageDownload");
- if(!prompt||!button||!status||!result||!image||!download)return;
- button.addEventListener("click",async()=>{
-  const description=prompt.value.trim();
-  if(!description){status.textContent="Da fatan ka fara rubuta bayanin hoton.";prompt.focus();return;}
-  if(description.length>1200){status.textContent="Bayanin ya yi tsawo. Ka rage shi zuwa haruffa 1,200.";return;}
-  button.disabled=true;button.textContent="Ana ƙirƙira…";status.textContent="AI na zana hotonka. Wannan na iya ɗaukar ɗan lokaci…";result.hidden=true;
-  try{
-   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"generate_image",prompt:description})});
-   let data={};try{data=await response.json()}catch{}
-   if(!response.ok||!data.image)throw new Error(data.detail||data.error||"Ba a samu hoton ba. Ka sake gwadawa.");
-   image.src=data.image;download.href=data.image;result.hidden=false;status.textContent="An ƙirƙiri hotonka cikin nasara! Za ka iya sauke shi.";result.scrollIntoView({behavior:"smooth",block:"nearest"});
-  }catch(error){status.textContent=error.message||"An samu matsala. Ka duba intanet sannan ka sake gwadawa."}
-  finally{button.disabled=false;button.textContent="✨ Ƙirƙiri Hoto";}
- });
-})();
-</script>
 <div class="video-grid">
 <article class="video-card"><div class="video-poster"><span>▶</span><small>AI VIDEO 01</small></div><h3>Fahimtar Fasahar AI</h3><p>Buɗe bidiyon farko domin ƙarin koyo game da fasahar zamani.</p><a class="video-fallback" href="https://www.facebook.com/share/r/1A3nMnBH55/" target="_blank" rel="noopener noreferrer">▶ KALLI BIDIYO NA 1 A FACEBOOK</a></article>
 <article class="video-card"><div class="video-poster poster-two"><span>▶</span><small>AI VIDEO 02</small></div><h3>AI da Damar Ƙirƙira</h3><p>Ci gaba da kallon bidiyo na biyu domin faɗaɗa iliminka kan AI.</p><a class="video-fallback" href="https://www.facebook.com/share/v/1EzHKaWoUN/" target="_blank" rel="noopener noreferrer">▶ KALLI BIDIYO NA 2 A FACEBOOK</a></article>
