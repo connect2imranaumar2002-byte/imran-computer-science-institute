@@ -219,7 +219,7 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  let mode="auto";const history=[];
  const detectIntent=prompt=>{
   const p=prompt.toLocaleLowerCase();
-  const imageIntent=/(ƙirƙir|kirkir|zana|zanamin|zanamin|hoton|hoto|zane|poster|flyer|logo|thumbnail|wallpaper|illustration|generate\\s+(an?\\s+)?image|create\\s+(an?\\s+)?image|make\\s+(me\\s+)?(an?\\s+)?(image|picture)|draw\\s+(me\\s+)?(an?\\s+)?(image|picture)|design\\s+(a\\s+)?(logo|poster|flyer|banner))/i;
+  const imageIntent=/(ƙirƙir|kirkir|zana|zanamin|zanamin|hoton|hoto|zane|poster|flyer|logo|thumbnail|wallpaper|illustration|generate\s+(an?\s+)?image|create\s+(an?\s+)?image|make\s+(me\s+)?(an?\s+)?(image|picture)|draw\s+(me\s+)?(an?\s+)?(image|picture)|design\s+(a\s+)?(logo|poster|flyer|banner))/i;
   return imageIntent.test(prompt)?"image":"chat";
  };
  const addMessage=(role,text)=>{
