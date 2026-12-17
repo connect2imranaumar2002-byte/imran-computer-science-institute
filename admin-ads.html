@@ -78,8 +78,9 @@ function render(){
   </div>
   <div class="description">${esc(x.description)}</div>
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0"><div class="stat"><strong>${Number(x.impressions||0).toLocaleString()}</strong><span>Unique daily impressions</span></div><div class="stat"><strong>${Number(x.clicks||0).toLocaleString()}</strong><span>Unique daily clicks</span></div><div class="stat"><strong>${(Number(x.impressions||0)>0?(100*Number(x.clicks||0)/Number(x.impressions||0)):0).toFixed(1)}%</strong><span>CTR</span></div></div>
-  <div class="field"><label for="note-${esc(x.id)}">Advertiser-visible admin note & payment instructions</label><textarea id="note-${esc(x.id)}" maxlength="1000" placeholder="Enter the approved price and payment instructions. This note is visible to this advertiser.">${esc(x.admin_note)}</textarea><button type="button" class="btn secondary" style="margin-top:7px" data-action="bank-note" data-id="${esc(x.id)}">＋ Insert OPay bank instructions</button><span class="note">This note is shown only in this advertiser’s signed-in dashboard. Add the exact approved price before saving.</span></div>
+  <div class="field"><label for="note-${esc(x.id)}">Advertiser-visible admin note & payment instructions</label><textarea id="note-${esc(x.id)}" maxlength="1000" placeholder="Enter the approved price and payment instructions. This note is visible to this advertiser.">${esc(x.admin_note)}</textarea><button type="button" class="btn secondary" style="margin-top:7px" data-action="bank-note" data-id="${esc(x.id)}">＋ Insert OPay bank instructions</button><span class="note">This note is shown only in this advertiser’s signed-in dashboard. Enter the exact campaign price in NGN. The advertiser will see a secure Paystack payment button only after approval and price are saved.</span></div>
   <div class="details">
+   <div class="field"><label for="amount-${esc(x.id)}">Approved price (NGN)</label><input id="amount-${esc(x.id)}" type="number" min="100" step="1" value="${esc(x.payment_amount??"")}" placeholder="e.g. 5000"></div>
    <div class="field"><label for="image-${esc(x.id)}">Banner image URL (HTTPS)</label><input id="image-${esc(x.id)}" type="url" value="${esc(x.banner_image_url||"")}" placeholder="https://.../banner.jpg"></div>
    <div class="field"><label for="click-${esc(x.id)}">Advertiser destination URL (HTTPS)</label><input id="click-${esc(x.id)}" type="url" value="${esc(x.click_url||x.website||"")}" placeholder="https://..."></div>
    <div class="field"><label for="start-${esc(x.id)}">Campaign starts (local time)</label><input id="start-${esc(x.id)}" type="datetime-local" value="${esc((x.starts_at||"").replace(" ","T").slice(0,16))}"></div>
@@ -120,9 +121,10 @@ async function updateRecord(id,action){
  const clickUrl=$("click-"+id)?.value.trim()||"";
  const startsAt=$("start-"+id)?.value||"";
  const endsAt=$("end-"+id)?.value||"";
+ const paymentAmount=$("amount-"+id)?.value.trim()||"";
  const statusBox=$("appStatus");statusBox.classList.add("toast");statusBox.textContent="⏳ Saving… please wait.";
  try{
-  await api({mode:"admin_update",id,status,paymentStatus,adminNote:note,bannerImageUrl,clickUrl,startsAt,endsAt});
+  await api({mode:"admin_update",id,status,paymentStatus,adminNote:note,bannerImageUrl,clickUrl,startsAt,endsAt,paymentAmount});
   const data=await api({mode:"admin_list"});requests=Array.isArray(data.requests)?data.requests:[];render();
   statusBox.textContent=action==="campaign"?"✅ Successfully saved banner, destination and campaign schedule.":"✅ Successfully saved.";
  }catch(error){statusBox.textContent="❌ Save failed: "+error.message;}
