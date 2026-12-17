@@ -54,25 +54,11 @@
 <div class="notice"><strong>Important:</strong> Sending a request does not mean your advert is approved or published. Do not send money to an unverified account. We will confirm the agreed price and official payment instructions directly with you before payment.</div>
 </section>
 <section class="section" id="advertiser-form">
-<h2>Submit your advertisement request</h2>
-<p>Complete the details below. You may include a secure link to your banner image and the page visitors should open when they select it.</p>
-<form id="adRequestForm"><div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="fax">Leave this field empty</label><input id="fax" name="fax" tabindex="-1" autocomplete="off"></div>
-<div class="form-grid">
-<div class="field"><label for="businessName">Business / Organisation Name *</label><input id="businessName" name="businessName" maxlength="100" required autocomplete="organization" placeholder="Your business name"></div>
-<div class="field"><label for="contactName">Contact Person *</label><input id="contactName" name="contactName" maxlength="80" required autocomplete="name" placeholder="Your full name"></div>
-<div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" maxlength="120" required autocomplete="email" placeholder="name@example.com"></div>
-<div class="field"><label for="phone">WhatsApp / Phone Number *</label><input id="phone" name="phone" type="tel" maxlength="30" required autocomplete="tel" placeholder="+234..."></div>
-<div class="field"><label for="adType">Advertising Type *</label><select id="adType" name="adType" required><option value="">Choose an option</option><option>Banner Advertisement</option><option>Featured Promotion</option><option>Sponsored Article</option><option>Learning Partnership</option><option>Custom Campaign</option></select></div>
-<div class="field"><label for="duration">Preferred Duration *</label><select id="duration" name="duration" required><option value="">Choose duration</option><option>1 week</option><option>2 weeks</option><option>1 month</option><option>3 months</option><option>To be discussed</option></select></div>
-<div class="field"><label for="budget">Estimated Budget (₦) *</label><select id="budget" name="budget" required><option value="">Choose a budget range</option><option>Below ₦5,000</option><option>₦5,000 – ₦10,000</option><option>₦10,000 – ₦25,000</option><option>₦25,000 – ₦50,000</option><option>Above ₦50,000</option><option>Open to quotation</option></select></div>
-<div class="field"><label for="website">Website / Social Media Link</label><input id="website" name="website" type="url" maxlength="250" placeholder="https://..."></div>
-<div class="field"><label for="bannerImageUrl">Banner Image URL (optional)</label><input id="bannerImageUrl" name="bannerImageUrl" type="url" maxlength="1000" placeholder="HTTPS link to your banner image"></div>
-<div class="field"><label for="clickUrl">Ad Destination URL (optional)</label><input id="clickUrl" name="clickUrl" type="url" maxlength="1000" placeholder="https://..."></div>
-<div class="field full"><label for="description">Describe your product, service and campaign goal *</label><textarea id="description" name="description" maxlength="1200" required placeholder="What are you promoting, who is it for, and what result are you hoping to achieve?"></textarea><p class="hint">Please do not include passwords, bank PINs or other confidential information.</p></div>
-</div>
-<div class="form-actions"><button class="btn" id="submitAdRequest" type="submit">Submit Advertising Request →</button><a href="mailto:imranaumar342@gmail.com?subject=Advertising%20Enquiry" class="btn" style="background:#163e5b">Email Instead</a></div>
-<p id="formStatus" class="fine" role="status" aria-live="polite"></p><a id="whatsappFollowup" class="btn" href="#" target="_blank" rel="noopener noreferrer" hidden style="margin-top:10px;background:#163e5b">Continue on WhatsApp (optional) →</a>
-</form>
+<h2>Submit your advert and track its approval</h2>
+<p>To submit a campaign and later check whether it has been approved, view the agreed price and follow payment instructions, use our separate Advertiser Portal. This is different from student registration; you do not need a student account.</p>
+<div class="notice"><strong>How it works:</strong><br>1. Create a free advertiser account or log in.<br>2. Submit your campaign from your advertiser dashboard.<br>3. Return to the same dashboard anytime to check Pending, Approved or Rejected status and payment status.<br>4. If approved, follow the payment instructions shown by our team. Do not pay before approval and confirmation of official payment details.</div>
+<div class="form-actions"><a class="btn" href="./advertiser.html">Open Advertiser Portal →</a><a class="btn" style="background:#163e5b" href="https://wa.me/2347011147059?text=Hello%2C%20I%20need%20help%20with%20my%20advertising%20request.">Ask us on WhatsApp</a></div>
+<p class="fine">Already submitted an advert using the old public form? Contact our team with the business name and email you used so we can help you check its status.</p>
 </section>
 <section class="section">
 <h2>Our advertising standards</h2>
@@ -87,50 +73,5 @@
 </section>
 </main>
 <footer class="footer">© 2026 IMRAN COMPUTER SCIENCE INSTITUTE · <a href="about.html">About</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="./">Home</a></footer>
-<script>
-const AD_API = "https://nexora-ai-api.khalifamusauba.workers.dev/";
-document.getElementById("adRequestForm").addEventListener("submit", async function(event){
- event.preventDefault();
- const form=event.currentTarget;
- if(!form.reportValidity())return;
- const value=id=>document.getElementById(id).value.trim();
- const status=document.getElementById("formStatus");
- const button=document.getElementById("submitAdRequest");
- const followup=document.getElementById("whatsappFollowup");
- followup.hidden=true;
- button.disabled=true;
- button.textContent="Submitting securely…";
- status.textContent="Ana aika buƙatarka zuwa tsarinmu mai tsaro. Ka jira kaɗan.";
- const payload={
-  mode:"ad_request",
-  businessName:value("businessName"),
-  contactName:value("contactName"),
-  email:value("email"),
-  phone:value("phone"),
-  adType:value("adType"),
-  duration:value("duration"),
-  budget:value("budget"),
-  website:value("website"),
-  bannerImageUrl:value("bannerImageUrl"),
-  clickUrl:value("clickUrl"),
-  description:value("description"),
-  fax:value("fax")
- };
- try{
-  const response=await fetch(AD_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  const data=await response.json();
-  if(!response.ok||!data.ok)throw new Error(data.error||"An samu matsala wajen aika buƙatar.");
-  status.textContent="An karɓi buƙatarka cikin nasara. Lambar buƙatarka: "+data.id+". Ƙungiyarmu za ta duba ta kuma ta tuntube ka.";
-  const summary="Salam. Na aika da advertising request zuwa IMRAN COMPUTER SCIENCE INSTITUTE. Reference: "+data.id+". Business: "+payload.businessName+". Email: "+payload.email+". Ina son karin bayani kan mataki na gaba.";
-  followup.href="https://wa.me/2347011147059?text="+encodeURIComponent(summary);
-  followup.hidden=false;
-  form.reset();
- }catch(error){
-  status.textContent=error.message||"Ba a iya aika buƙatar ba. Ka sake gwadawa ko ka yi amfani da Email Instead.";
- }finally{
-  button.disabled=false;
-  button.textContent="Submit Advertising Request →";
- }
-});
-</script>
+
 </body></html>
