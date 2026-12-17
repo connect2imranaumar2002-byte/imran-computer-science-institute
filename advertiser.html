@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><meta name="description" content="Advertiser account portal for IMRAN COMPUTER SCIENCE INSTITUTE.">
+<title>Advertiser Portal | IMRAN COMPUTER SCIENCE INSTITUTE</title>
+<style>
+:root{--navy:#102a43;--navy2:#163e5b;--teal:#0f766e;--ink:#18354c;--muted:#64788a;--bg:#f4f7fb;--white:#fff;--line:#dce6ef;--gold:#d6a84f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}a{color:inherit}.top{background:var(--navy);color:#fff;padding:15px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.3px}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#c7d7e5}.top a{color:#fff;text-decoration:none;font-weight:700}.wrap{width:min(1050px,94%);margin:auto}.hero{padding:38px 0 24px}.eyebrow{color:var(--teal);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.12;color:var(--navy);margin:8px 0}.hero p{color:var(--muted);max-width:720px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:55px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 10px 30px #102a430b}.card h2{margin:0 0 8px;color:var(--navy);font-size:21px}.muted{color:var(--muted);font-size:13px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}.field textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--teal);color:#fff;font-weight:850;cursor:pointer}.btn.secondary{background:var(--navy2)}.btn:disabled{opacity:.6;cursor:wait}.switch{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.switch button{border:1px solid var(--line);background:#f7fafc;color:var(--navy);padding:9px 13px;border-radius:8px;font-weight:800;cursor:pointer}.switch button.active{background:var(--navy);color:#fff}.notice{padding:12px;border-radius:10px;background:#eef7f6;color:#145b55;font-size:13px;margin:12px 0}.error{background:#fff0ef;color:#a12d27}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:#f4f7fb;border:1px solid var(--line);padding:13px;border-radius:12px}.stat b{display:block;font-size:22px;color:var(--navy)}.ad{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fff}.adhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;background:#eef2f6}.pending{color:#8a5a00;background:#fff6df}.approved{color:#14644e;background:#e5f6ef}.rejected{color:#a12d27;background:#fff0ef}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">IMRAN COMPUTER SCIENCE INSTITUTE<small>ADVERTISER SERVICES</small></div><a href="./advertise.html">← Advertising information</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">PARTNER WITH US</div><h1>Advertiser Portal</h1><p>Create your advertiser account, submit campaigns and monitor approval, payment and campaign performance from one secure place.</p></section>
+<section id="authArea" class="grid">
+<div class="card"><h2>Access your account</h2><p class="muted">Use your email and password to sign in or create a new advertiser account.</p>
+<div class="switch"><button id="loginTab" class="active" type="button">LOGIN</button><button id="signupTab" type="button">CREATE ACCOUNT</button></div>
+<form id="authForm"><div id="nameField" class="field hidden"><label>FULL NAME</label><input id="fullName" autocomplete="name"></div><div class="field"><label>EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" required></div><div class="field"><label>PASSWORD</label><input id="password" type="password" minlength="8" autocomplete="current-password" required></div><button class="btn" id="authSubmit" type="submit">LOGIN</button></form>
+<div id="authMessage" class="notice hidden" role="status"></div><p class="muted">Use at least 8 characters for your password. If email confirmation is enabled, confirm your email before signing in.</p>
+</div>
+<div class="card"><h2>Advertiser benefits</h2><p>✓ Submit and manage your own advertising requests.</p><p>✓ Check approval and payment status.</p><p>✓ View campaign dates, impressions and clicks.</p><p>✓ Keep your campaigns organised in one account.</p><div class="notice">Creating an account is free. A campaign is not published until it is approved, payment is verified and its schedule is active.</div></div>
+</section>
+<section id="portalArea" class="hidden">
+<div class="card"><div class="adhead"><div><div class="eyebrow">YOUR ACCOUNT</div><h2 id="welcome">Advertiser Dashboard</h2><p class="muted" id="accountEmail"></p></div><button id="logout" class="btn secondary" type="button">LOG OUT</button></div>
+<div class="stats"><div class="stat"><span class="muted">Campaign requests</span><b id="totalAds">0</b></div><div class="stat"><span class="muted">Impressions</span><b id="totalViews">0</b></div><div class="stat"><span class="muted">Clicks</span><b id="totalClicks">0</b></div></div>
+</div>
+<div class="grid" style="padding-top:18px">
+<div class="card"><h2>Submit an advertisement</h2><p class="muted">Send your campaign for review. Our team will contact you if more information is needed.</p>
+<form id="adForm" class="formgrid">
+<div class="field"><label>BUSINESS / BRAND NAME *</label><input id="businessName" required maxlength="100"></div>
+<div class="field"><label>CONTACT PERSON *</label><input id="contactName" required maxlength="80"></div>
+<div class="field"><label>PHONE / WHATSAPP *</label><input id="phone" required maxlength="30"></div>
+<div class="field"><label>AD TYPE *</label><select id="adType" required><option value="">Choose type</option><option>Banner Advertisement</option><option>Featured Promotion</option><option>Sponsored Article</option><option>Learning Partnership</option><option>Custom Campaign</option></select></div>
+<div class="field"><label>DURATION *</label><select id="duration" required><option value="">Choose duration</option><option>1 week</option><option>2 weeks</option><option>1 month</option><option>3 months</option><option>To be discussed</option></select></div>
+<div class="field"><label>BUDGET *</label><select id="budget" required><option value="">Choose budget</option><option>Below ₦5,000</option><option>₦5,000 – ₦10,000</option><option>₦10,000 – ₦25,000</option><option>₦25,000 – ₦50,000</option><option>Above ₦50,000</option><option>Open to quotation</option></select></div>
+<div class="field"><label>WEBSITE (OPTIONAL)</label><input id="website" type="url" placeholder="https://"></div>
+<div class="field"><label>BANNER IMAGE URL (OPTIONAL)</label><input id="bannerImageUrl" type="url" placeholder="https://"></div>
+<div class="field wide"><label>AD DESTINATION URL (OPTIONAL)</label><input id="clickUrl" type="url" placeholder="https://"></div>
+<div class="field wide"><label>CAMPAIGN DETAILS *</label><textarea id="description" required maxlength="1200" placeholder="Describe your product, service and advertising goals."></textarea></div>
+<div class="wide"><button class="btn" id="adSubmit" type="submit">SUBMIT CAMPAIGN REQUEST</button></div>
+</form><div id="adMessage" class="notice hidden" role="status"></div>
+</div>
+<div class="card"><h2>Your campaigns</h2><p class="muted">Only campaigns submitted through this signed-in account appear here.</p><button class="btn secondary" id="refreshAds" type="button">REFRESH</button><div id="adList" style="margin-top:12px"><p class="muted">Loading your campaigns…</p></div></div>
+</div>
+</section>
+</main>
+<footer>© IMRAN COMPUTER SCIENCE INSTITUTE · Advertiser Services</footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const API="https://nexora-ai-api.khalifamusauba.workers.dev/";
+const $=id=>document.getElementById(id);
+let mode="login";
+function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error");if(error)el.classList.add("error")}
+function showAuth(){ $("authArea").classList.remove("hidden");$("portalArea").classList.add("hidden")}
+function showPortal(user){$("authArea").classList.add("hidden");$("portalArea").classList.remove("hidden");$("welcome").textContent="Welcome, "+(user.user_metadata?.full_name||"Advertiser");$("accountEmail").textContent=user.email||"";loadAds()}
+function setMode(next){mode=next;$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("nameField").classList.toggle("hidden",mode!=="signup");$("authSubmit").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";$("password").autocomplete=mode==="login"?"current-password":"new-password";$("authMessage").classList.add("hidden")}
+$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("authSubmit");button.disabled=true;try{const email=$("email").value.trim(),password=$("password").value;let result;if(mode==="signup"){const full_name=$("fullName").value.trim();if(!full_name)throw new Error("Please enter your full name.");result=await sb.auth.signUp({email,password,options:{data:{full_name}}});if(result.error)throw result.error;if(!result.data.session){message("authMessage","Account created. Check your email to confirm your address, then return to log in.");setMode("login");return}}else{result=await sb.auth.signInWithPassword({email,password});if(result.error)throw result.error}showPortal(result.data.user)}catch(err){message("authMessage",err.message||"Unable to access your account.",true)}finally{button.disabled=false}});
+$("logout").onclick=async()=>{await sb.auth.signOut();showAuth()};
+async function api(payload){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error("Your session has expired. Please log in again.");const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({...payload,accessToken:session.access_token})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Request failed.");return data}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadAds(){const list=$("adList");list.textContent="Loading…";try{const data=await api({mode:"advertiser_list"});const ads=data.ads||[];$("totalAds").textContent=ads.length;$("totalViews").textContent=ads.reduce((n,a)=>n+Number(a.impressions||0),0);$("totalClicks").textContent=ads.reduce((n,a)=>n+Number(a.clicks||0),0);if(!ads.length){list.innerHTML='<p class="muted">You have not submitted any campaigns yet.</p>';return}list.innerHTML=ads.map(a=>{const status=String(a.status||"pending").toLowerCase();const payment=String(a.payment_status||"unpaid").toLowerCase();return '<article class="ad"><div class="adhead"><strong>'+safe(a.business_name)+'</strong><span class="pill '+safe(status)+'">'+safe(status.toUpperCase())+'</span></div><p class="muted">'+safe(a.ad_type)+' · '+safe(a.duration)+'</p><p>Payment: <b>'+safe(payment.toUpperCase())+'</b></p><p class="muted">Impressions: '+Number(a.impressions||0)+' · Clicks: '+Number(a.clicks||0)+'</p><p class="muted">Schedule: '+safe(a.starts_at||"Not scheduled")+' → '+safe(a.ends_at||"Not scheduled")+'</p>'+(a.admin_note?'<p class="muted">Admin note: '+safe(a.admin_note)+'</p>':'')+'</article>'}).join("")}catch(err){list.textContent=err.message}}
+$("refreshAds").onclick=loadAds;
+$("adForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("adSubmit");button.disabled=true;try{const payload={mode:"ad_request",businessName:$("businessName").value.trim(),contactName:$("contactName").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),adType:$("adType").value,duration:$("duration").value,budget:$("budget").value,website:$("website").value.trim(),bannerImageUrl:$("bannerImageUrl").value.trim(),clickUrl:$("clickUrl").value.trim(),description:$("description").value.trim()};const data=await api(payload);message("adMessage","Campaign request submitted successfully. Reference: "+data.id);$("adForm").reset();await loadAds()}catch(err){message("adMessage",err.message,true)}finally{button.disabled=false}});
+const {data:{session}}=await sb.auth.getSession();if(session)showPortal(session.user);else showAuth();
+</script>
+</body></html>
