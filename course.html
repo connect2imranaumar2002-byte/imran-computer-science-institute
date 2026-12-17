@@ -298,7 +298,7 @@ if(!session){
 .interactive-quiz{margin-top:14px;padding:15px;border:1px solid #d9c9e1;border-radius:13px;background:#fff}
 .interactive-quiz h4{margin:0 0 8px;color:#5e1a75}
 .iq-question{padding:12px 0;border-top:1px solid #eee5f0}
-.iq-question p{font-weight:800;color:#493750;margin:0 0 8px}
+.iq-progress{font-size:13px;font-weight:800;color:#681d80;margin:4px 0 8px}.iq-navigation{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.iq-nav-btn{border:1px solid #681d80;border-radius:9px;padding:10px 15px;background:#fff;color:#681d80;font-weight:850;cursor:pointer}.iq-nav-btn:disabled{opacity:.45;cursor:not-allowed}.iq-question p{font-weight:800;color:#493750;margin:0 0 8px}
 .iq-option{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid #eee5f0;border-radius:9px;cursor:pointer;font-size:14px}
 .iq-option:has(input:checked){background:#f7eff9;border-color:#8a3ca0}
 .iq-submit,.lesson-complete-btn,.final-submit{border:0;border-radius:9px;padding:11px 15px;background:#681d80;color:#fff;font-weight:850;cursor:pointer;margin-top:10px}
@@ -349,33 +349,52 @@ const quizText = value => courseId === "computer-fundamentals" ? (quizEnglish[va
  const createQuiz=(host,questions,prefix,passCount)=>{
   const box=document.createElement("section");box.className="interactive-quiz";
   const heading=document.createElement("h4");heading.textContent=prefix==="final"?"🧠 Course Final Examination":"📝 Lesson Quiz";box.append(heading);
+  const progress=document.createElement("p");progress.className="iq-progress";progress.setAttribute("aria-live","polite");box.append(progress);
   const form=document.createElement("form");
+  const groups=[];
   questions.forEach((q,i)=>{
    const group=document.createElement("fieldset");group.className="iq-question";group.style.border="0";group.style.padding="12px 0";group.style.margin="0";
    const legend=document.createElement("p");legend.textContent=(i+1)+". "+q.question;group.append(legend);
-   makeOptions(q.answer,(q.lessonIndex||0)*7+(q.j||i)).forEach((option,k)=>{
+   makeOptions(q.answer,(q.lessonIndex||0)*7+(q.j||i)).forEach(option=>{
     const label=document.createElement("label");label.className="iq-option";
     const input=document.createElement("input");input.type="radio";input.name=prefix+"-"+i;input.value=option;input.required=true;
     const span=document.createElement("span");span.textContent=option;label.append(input,span);group.append(label);
-   });form.append(group);
+   });form.append(group);groups.push(group);
   });
-  const submit=document.createElement("button");submit.type="submit";submit.className=prefix==="final"?"final-submit":"iq-submit";submit.textContent="Submit answers";
+  const nav=document.createElement("div");nav.className="iq-navigation";
+  const previous=document.createElement("button");previous.type="button";previous.className="iq-nav-btn iq-prev";previous.textContent="Previous";
+  const next=document.createElement("button");next.type="button";next.className="iq-nav-btn iq-next";next.textContent="Next";
+  const submit=document.createElement("button");submit.type="submit";submit.className=prefix==="final"?"final-submit":"iq-submit";submit.textContent="Submit answers";submit.hidden=true;
+  nav.append(previous,next,submit);
   const result=document.createElement("div");result.className=prefix==="final"?"final-result":"iq-result";result.hidden=true;
-  form.append(submit);box.append(form,result);host.append(box);
-  let countdown=null;
+  form.append(nav);box.append(form,result);host.append(box);
+  let current=0,countdown=null;
+  const showQuestion=()=>{
+   groups.forEach((g,i)=>g.hidden=i!==current);
+   progress.textContent="Question "+(current+1)+" of "+questions.length;
+   previous.disabled=current===0;next.hidden=current===questions.length-1;submit.hidden=current!==questions.length-1;
+  };
+  previous.addEventListener("click",()=>{if(current>0){current--;showQuestion();}});
+  next.addEventListener("click",()=>{
+   const selected=form.querySelector('input[name="'+prefix+"-"+current+'"]:checked');
+   if(!selected){groups[current].querySelector("input").focus();return;}
+   if(current<questions.length-1){current++;showQuestion();}
+  });
+  showQuestion();
   if(prefix==="final"){
-   const clock=document.createElement("p");clock.className="iq-result";clock.textContent="⏱ Time remaining: 10:00";box.insertBefore(clock,form);
+   const clock=document.createElement("p");clock.className="iq-result";clock.textContent="⏱ Time remaining: 10:00";box.insertBefore(clock,progress);
    let remaining=600;
-   countdown=setInterval(()=>{remaining--;clock.textContent="⏱ Time remaining: "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0){clearInterval(countdown);form.querySelectorAll("input").forEach(x=>x.disabled=true);submit.disabled=true;result.hidden=false;result.className="final-result fail";result.textContent="Time is up. Reopen the exam to try again."; }},1000);
+   countdown=setInterval(()=>{remaining--;clock.textContent="⏱ Time remaining: "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0){clearInterval(countdown);form.querySelectorAll("input,button").forEach(x=>x.disabled=true);result.hidden=false;result.className="final-result fail";result.textContent="Time is up. Reopen the exam to try again."; }},1000);
   }
   form.addEventListener("submit",e=>{
    e.preventDefault();if(countdown)clearInterval(countdown);let score=0;
    questions.forEach((q,i)=>{const chosen=form.querySelector('input[name="'+prefix+"-"+i+'"]:checked');if(chosen&&chosen.value===q.answer)score++;});
    const passed=score>=passCount;result.hidden=false;result.className=(prefix==="final"?"final-result":"iq-result")+(passed?" pass":" fail");
    result.textContent="Score: "+score+"/"+questions.length+". "+(passed?"Well done! You passed this quiz.":"You did not reach the required score. Review the lesson and try again.");
+   form.querySelectorAll("input,button").forEach(x=>x.disabled=true);
    if(prefix==="final"){
     saved.finalPassed=passed;localStorage.setItem(storageKey,JSON.stringify(saved));
-    if(passed){result.textContent+=" An kammala gwajin ƙarshe na wannan course.";document.getElementById("finalExamStatus").textContent="✓ Final examination passed.";}
+    if(passed){result.textContent+=" You have completed the final examination for this course.";document.getElementById("finalExamStatus").textContent="✓ Final examination passed.";}
    }else{
     saved["lessonQuiz"+questions[0].lessonIndex]=passed;localStorage.setItem(storageKey,JSON.stringify(saved));
     const completeBtn=host.parentElement.querySelector(".lesson-complete-btn");
@@ -383,7 +402,7 @@ const quizText = value => courseId === "computer-fundamentals" ? (quizEnglish[va
    }
   });
   return box;
- };
+ }
  const {data:progress}=await sb.from("lesson_progress").select("lesson_index,completed").eq("user_id",session.user.id).eq("course_id",courseId);
  const done=new Set((progress||[]).filter(x=>x.completed).map(x=>x.lesson_index));
  lessonEls.forEach((lesson,index)=>{
