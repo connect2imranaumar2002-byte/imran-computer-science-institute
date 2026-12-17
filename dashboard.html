@@ -170,12 +170,13 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 <section class="institute-ai unified-ai" id="instituteAI" aria-labelledby="unifiedAITitle">
  <div class="institute-ai-head"><div><span class="institute-ai-kicker">IMRAN COMPUTER SCIENCE INSTITUTE</span><h3 id="unifiedAITitle">🤖 IMRAN AI — Mataimaki Guda</h3><p>Wuri guda ɗaya don tambayoyi, rubutu da ƙirƙirar hotuna.</p></div><span class="ai-online"><i></i> AI ONLINE</span></div>
  <div class="unified-ai-modes" role="group" aria-label="Zaɓi aikin AI">
-  <button type="button" class="unified-ai-mode active" data-mode="chat" aria-pressed="true">💬 Rubutu & Tambayoyi</button>
+  <button type="button" class="unified-ai-mode active" data-mode="auto" aria-pressed="true">✨ Auto — AI ta zaɓa</button>
+  <button type="button" class="unified-ai-mode" data-mode="chat" aria-pressed="false">💬 Rubutu & Tambayoyi</button>
   <button type="button" class="unified-ai-mode" data-mode="image" aria-pressed="false">🎨 Ƙirƙirar Hoto</button>
  </div>
- <div class="unified-ai-description" id="unifiedAIDescription">Yi tambaya, neman bayani, fassara ko taimakon rubutu cikin Hausa ko Turanci.</div>
+ <div class="unified-ai-description" id="unifiedAIDescription">Rubuta abin da kake so kawai. IMRAN AI za ta gane ko kana neman amsa/rubutu ko ƙirƙirar hoto.</div>
  <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions">
-  <div class="ai-message ai-message-bot"><span class="ai-avatar">🤖</span><div class="ai-bubble"><strong>Assalamu alaikum! 👋</strong><p>Ni ne IMRAN AI. Zan iya amsa tambayoyi, taimaka maka wajen rubutu, ko ƙirƙirar hoto. Zaɓi abin da kake so a sama.</p></div></div>
+  <div class="ai-message ai-message-bot"><span class="ai-avatar">🤖</span><div class="ai-bubble"><strong>Assalamu alaikum! 👋</strong><p>Ni ne IMRAN AI. Ka rubuta bukatarka kawai; zan gane ko kana son bayani, rubutu ko ƙirƙirar hoto.</p></div></div>
  </div>
  <div class="unified-ai-image-result" id="unifiedAIImageResult" hidden>
   <img id="unifiedAIGeneratedImage" alt="Hoton da IMRAN AI ya ƙirƙira">
@@ -215,7 +216,12 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  const imageDownload=document.getElementById("unifiedAIImageDownload");
  const modeButtons=[...document.querySelectorAll(".unified-ai-mode")];
  if(!form||!input||!log||!send)return;
- let mode="chat";const history=[];
+ let mode="auto";const history=[];
+ const detectIntent=prompt=>{
+  const p=prompt.toLocaleLowerCase();
+  const imageIntent=/(ƙirƙir|kirkir|zana|zanamin|zanamin|hoton|hoto|zane|poster|flyer|logo|thumbnail|wallpaper|illustration|generate\\s+(an?\\s+)?image|create\\s+(an?\\s+)?image|make\\s+(me\\s+)?(an?\\s+)?(image|picture)|draw\\s+(me\\s+)?(an?\\s+)?(image|picture)|design\\s+(a\\s+)?(logo|poster|flyer|banner))/i;
+  return imageIntent.test(prompt)?"image":"chat";
+ };
  const addMessage=(role,text)=>{
   const row=document.createElement("div");row.className="ai-message "+(role==="user"?"ai-message-user":"ai-message-bot");
   if(role!=="user"){const avatar=document.createElement("span");avatar.className="ai-avatar";avatar.textContent="🤖";row.appendChild(avatar);}
@@ -226,16 +232,17 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  const setMode=next=>{
   mode=next;modeButtons.forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
   imageResult.hidden=true;
-  if(mode==="image"){description.textContent="Bayyana hoton da kake son a ƙirƙira. Za ka iya rubuta umarnin cikin Hausa ko Turanci.";input.placeholder="Misali: Hoton birni na zamani da dare, fitilu masu kyau, ultra realistic...";
-   input.maxLength=1200;send.textContent="✨ Ƙirƙiri Hoto";status.textContent="Rubuta cikakken bayanin hoton da kake so.";}
-  else{description.textContent="Yi tambaya, neman bayani, fassara ko taimakon rubutu cikin Hausa ko Turanci.";input.placeholder="Rubuta tambayarka a nan...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="Ana iya amfani da Hausa ko Turanci.";}
+  if(mode==="image"){description.textContent="Yanayin ƙirƙirar hoto: bayyana hoton da kake son IMRAN AI ta ƙirƙira.";input.placeholder="Misali: Ƙirƙiri hoton birni na zamani da dare...";input.maxLength=1200;send.textContent="✨ Ƙirƙiri Hoto";status.textContent="An zaɓi ƙirƙirar hoto kai tsaye.";}
+  else if(mode==="chat"){description.textContent="Yanayin rubutu: tambayoyi, bayani, fassara da taimakon rubutu.";input.placeholder="Rubuta tambayarka a nan...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="An zaɓi yanayin rubutu kai tsaye.";}
+  else{description.textContent="Rubuta bukatarka kawai. IMRAN AI za ta gane ko kana neman amsa/rubutu ko ƙirƙirar hoto.";input.placeholder="Misali: Ka bayyana min AI, ko ƙirƙiri hoto na mota a bakin teku...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="Auto yana kunne: AI za ta zaɓi aikin da ya dace.";}
   input.focus();
  };
  modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
  form.addEventListener("submit",async event=>{
   event.preventDefault();const prompt=input.value.trim();if(!prompt)return;
   const max=mode==="image"?1200:2000;if(prompt.length>max){status.textContent="Rubutun ya yi tsawo. Ka rage shi zuwa haruffa "+max+".";return;}
-  const activeMode=mode;addMessage("user",prompt);input.value="";input.style.height="auto";
+  const activeMode=mode==="auto"?detectIntent(prompt):mode;addMessage("user",prompt);input.value="";input.style.height="auto";
+  if(mode==="auto")status.textContent=activeMode==="image"?"An gane cewa kana son hoto. Ana fara ƙirƙirawa…":"An gane cewa kana neman amsa ko rubutu. Ana shiryawa…";
   send.disabled=true;input.disabled=true;modeButtons.forEach(b=>b.disabled=true);
   if(activeMode==="image"){
    send.textContent="Ana ƙirƙira…";status.textContent="IMRAN AI na ƙirƙirar hotonka. Wannan na iya ɗaukar ɗan lokaci…";
@@ -261,7 +268,7 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  });
  input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit();}});
  clear.addEventListener("click",()=>{history.length=0;log.innerHTML="";imageResult.hidden=true;addMessage("assistant","An share tattaunawar da ta gabata. Sannu da dawowa! Ni ne IMRAN AI.");status.textContent="An fara sabuwar tattaunawa.";});
- setMode("chat");
+ setMode("auto");
 })();
 </script>
 <div class="video-grid">
