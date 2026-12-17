@@ -26,6 +26,7 @@
 <div class="card"><div class="adhead"><div><div class="eyebrow">YOUR ACCOUNT</div><h2 id="welcome">Advertiser Dashboard</h2><p class="muted" id="accountEmail"></p></div><button id="logout" class="btn secondary" type="button">LOG OUT</button></div>
 <div class="stats"><div class="stat"><span class="muted">Campaign requests</span><b id="totalAds">0</b></div><div class="stat"><span class="muted">Impressions</span><b id="totalViews">0</b></div><div class="stat"><span class="muted">Clicks</span><b id="totalClicks">0</b></div></div>
 </div>
+<div id="paymentMessage" class="notice hidden" role="status" aria-live="polite"></div>
 <div class="grid" style="padding-top:18px">
 <div class="card"><h2>Submit an advertisement</h2><p class="muted">Send your campaign for review. Our team will contact you if more information is needed.</p>
 <form id="adForm" class="formgrid">
@@ -62,9 +63,23 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();const butto
 $("logout").onclick=async()=>{await sb.auth.signOut();showAuth()};
 async function api(payload){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error("Your session has expired. Please log in again.");const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({...payload,accessToken:session.access_token})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Request failed.");return data}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadAds(){const list=$("adList");list.textContent="Loading…";try{const data=await api({mode:"advertiser_list"});const ads=data.ads||[];$("totalAds").textContent=ads.length;$("totalViews").textContent=ads.reduce((n,a)=>n+Number(a.impressions||0),0);$("totalClicks").textContent=ads.reduce((n,a)=>n+Number(a.clicks||0),0);if(!ads.length){list.innerHTML='<p class="muted">You have not submitted any campaigns yet.</p>';return}list.innerHTML=ads.map(a=>{const status=String(a.status||"pending").toLowerCase();const payment=String(a.payment_status||"unpaid").toLowerCase();return '<article class="ad"><div class="adhead"><strong>'+safe(a.business_name)+'</strong><span class="pill '+safe(status)+'">'+safe(status.toUpperCase())+'</span></div><p class="muted">'+safe(a.ad_type)+' · '+safe(a.duration)+'</p><p>Payment: <b>'+safe(payment.toUpperCase())+'</b></p><p class="muted">Impressions: '+Number(a.impressions||0)+' · Clicks: '+Number(a.clicks||0)+'</p><p class="muted">Schedule: '+safe(a.starts_at||"Not scheduled")+' → '+safe(a.ends_at||"Not scheduled")+'</p>'+(a.admin_note?'<p class="muted">Admin note: '+safe(a.admin_note)+'</p>':'')+'</article>'}).join("")}catch(err){list.textContent=err.message}}
+async function loadAds(){const list=$("adList");list.textContent="Loading…";try{const data=await api({mode:"advertiser_list"});const ads=data.ads||[];$("totalAds").textContent=ads.length;$("totalViews").textContent=ads.reduce((n,a)=>n+Number(a.impressions||0),0);$("totalClicks").textContent=ads.reduce((n,a)=>n+Number(a.clicks||0),0);if(!ads.length){list.innerHTML='<p class="muted">You have not submitted any campaigns yet.</p>';return}list.innerHTML=ads.map(a=>{const status=String(a.status||"pending").toLowerCase();const payment=String(a.payment_status||"unpaid").toLowerCase();return '<article class="ad"><div class="adhead"><strong>'+safe(a.business_name)+'</strong><span class="pill '+safe(status)+'">'+safe(status.toUpperCase())+'</span></div><p class="muted">'+safe(a.ad_type)+' · '+safe(a.duration)+'</p><p>Payment: <b>'+safe(payment.toUpperCase())+'</b></p>'+(Number(a.payment_amount)>=100?'<p>Amount due: <b>₦'+Number(a.payment_amount).toLocaleString()+'</b></p>':'')+(status==='approved'&&payment!=='verified'&&Number(a.payment_amount)>=100?'<button class="btn" data-pay-id="'+safe(a.id)+'">PAY NOW · ₦'+Number(a.payment_amount).toLocaleString()+'</button>':'')+'<p class="muted">Impressions: '+Number(a.impressions||0)+' · Clicks: '+Number(a.clicks||0)+'</p><p class="muted">Schedule: '+safe(a.starts_at||"Not scheduled")+' → '+safe(a.ends_at||"Not scheduled")+'</p>'+(a.admin_note?'<p class="muted">Admin note: '+safe(a.admin_note)+'</p>':'')+'</article>'}).join("")}catch(err){list.textContent=err.message}}
 $("refreshAds").onclick=loadAds;
+async function startPayment(id,button){button.disabled=true;try{const data=await api({mode:"advertiser_initialize_payment",adId:id});window.location.href=data.authorization_url;}catch(err){message("paymentMessage",err.message,true);button.disabled=false}}
+$("adList").addEventListener("click",e=>{const button=e.target.closest("button[data-pay-id]");if(button)startPayment(button.dataset.payId,button)});
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("adSubmit");button.disabled=true;try{const payload={mode:"advertiser_ad_request",businessName:$("businessName").value.trim(),contactName:$("contactName").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),adType:$("adType").value,duration:$("duration").value,budget:$("budget").value,website:$("website").value.trim(),bannerImageUrl:$("bannerImageUrl").value.trim(),clickUrl:$("clickUrl").value.trim(),description:$("description").value.trim()};const data=await api(payload);message("adMessage","Campaign request submitted successfully. Reference: "+data.id);$("adForm").reset();await loadAds()}catch(err){message("adMessage",err.message,true)}finally{button.disabled=false}});
-const {data:{session}}=await sb.auth.getSession();if(session)showPortal(session.user);else showAuth();
+const {data:{session}}=await sb.auth.getSession();
+const paymentParams=new URLSearchParams(window.location.search);
+if(session){
+ showPortal(session.user);
+ if(paymentParams.get("payment")==="verify"){
+  const reference=paymentParams.get("reference")||"";
+  message("paymentMessage","Checking your Paystack payment securely…");
+  try{const result=await api({mode:"advertiser_verify_payment",reference});message("paymentMessage",result.message||"Payment status checked.");}
+  catch(err){message("paymentMessage",err.message,true);}
+  window.history.replaceState({},document.title,window.location.pathname);
+  await loadAds();
+ }
+}else showAuth();
 </script>
 </body></html>
