@@ -319,12 +319,25 @@ const {data:{session}}=await sb.auth.getSession();
 const courseId=new URLSearchParams(location.search).get("course");
 const lessonEls=[...document.querySelectorAll("#lessons .lesson")];
 if(session&&courseId&&lessonEls.length){
+ const quizEnglish = {
+"Menene input?":"What is input?","Bayanan da ake shigarwa cikin na'ura.":"Data entered into a computer.",
+"Menene output?":"What is output?","Sakamakon da computer ta fitar bayan sarrafawa.":"The result produced by a computer after processing.",
+"Shin Windows hardware ne?":"Is Windows hardware?","A'a, software ne (operating system).":"No. It is software (an operating system).",
+"Menene aikin CPU?":"What is the function of the CPU?","Yana aiwatar da umarnin kwamfuta da sarrafa bayanai.":"It executes computer instructions and processes data.",
+"Menene babban aikin OS?":"What is the main function of an operating system?","Sarrafa hardware da software tare da ba mai amfani damar amfani da na'ura.":"To manage hardware and software and allow users to use the device.",
+"Ka kawo misalan OS guda biyu.":"Name two examples of operating systems.","Android da Windows (ko wasu OS masu inganci).":"Android and Windows (or other operating systems).",
+"Menene bambancin file da folder?":"What is the difference between a file and a folder?","File yana ɗauke da bayanai; folder yana tsara files da folders.":"A file stores data; a folder organizes files and folders.",
+"Me ya sa ake yin backup?":"Why do we create backups?","Domin a iya dawo da bayanai idan na'ura ta lalace ko aka rasa file.":"To recover data if a device fails or a file is lost.",
+"Shin alamar HTTPS tana tabbatar da website gaskiya ne?":"Does HTTPS guarantee that a website is legitimate?","A'a. Tana nuna haɗin sadarwa an ɓoye shi; sai ka bincika domain da amincin shafin.":"No. It indicates an encrypted connection; you must still check the domain and trustworthiness of the site.",
+"Menene MFA?":"What is MFA?","Kariyar shiga account da ke buƙatar ƙarin tabbaci bayan password.":"Account protection that requires an additional verification step after the password."
+};
+const quizText = value => courseId === "computer-fundamentals" ? (quizEnglish[value] || value) : value;
  const storageKey="imran-learning-v1:"+session.user.id+":"+courseId;
  let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch{}
  const pool=[];
  lessonEls.forEach((el,lessonIndex)=>{
   const details=[...el.querySelectorAll(".quiz-box details")];
-  const questions=details.map((d,j)=>({question:d.querySelector("summary")?.textContent.replace(/^\s*\d+\.\s*/,"").trim()||"Tambaya",answer:d.querySelector("p")?.textContent.replace(/^\s*Amsa:\s*/,"").trim()||""})).filter(q=>q.answer);
+  const questions=details.map((d,j)=>({question:quizText(d.querySelector("summary")?.textContent.replace(/^\s*\d+\.\s*/,"").trim()||"Question"),answer:quizText(d.querySelector("p")?.textContent.replace(/^\s*Amsa:\s*/,"").trim()||"")})).filter(q=>q.answer);
   questions.forEach((q,j)=>pool.push({...q,lessonIndex,j}));
  });
  const makeOptions=(correct,seed)=>{
@@ -335,7 +348,7 @@ if(session&&courseId&&lessonEls.length){
  };
  const createQuiz=(host,questions,prefix,passCount)=>{
   const box=document.createElement("section");box.className="interactive-quiz";
-  const heading=document.createElement("h4");heading.textContent=prefix==="final"?"🧠 Gwajin Ƙarshe na Course":"📝 Gwajin Darasi";box.append(heading);
+  const heading=document.createElement("h4");heading.textContent=prefix==="final"?"🧠 Course Final Examination":"📝 Lesson Quiz";box.append(heading);
   const form=document.createElement("form");
   questions.forEach((q,i)=>{
    const group=document.createElement("fieldset");group.className="iq-question";group.style.border="0";group.style.padding="12px 0";group.style.margin="0";
@@ -346,27 +359,27 @@ if(session&&courseId&&lessonEls.length){
     const span=document.createElement("span");span.textContent=option;label.append(input,span);group.append(label);
    });form.append(group);
   });
-  const submit=document.createElement("button");submit.type="submit";submit.className=prefix==="final"?"final-submit":"iq-submit";submit.textContent="Duba sakamakon";
+  const submit=document.createElement("button");submit.type="submit";submit.className=prefix==="final"?"final-submit":"iq-submit";submit.textContent="Submit answers";
   const result=document.createElement("div");result.className=prefix==="final"?"final-result":"iq-result";result.hidden=true;
   form.append(submit);box.append(form,result);host.append(box);
   let countdown=null;
   if(prefix==="final"){
-   const clock=document.createElement("p");clock.className="iq-result";clock.textContent="⏱ Lokaci: minti 10:00";box.insertBefore(clock,form);
+   const clock=document.createElement("p");clock.className="iq-result";clock.textContent="⏱ Time remaining: 10:00";box.insertBefore(clock,form);
    let remaining=600;
-   countdown=setInterval(()=>{remaining--;clock.textContent="⏱ Lokaci: "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0){clearInterval(countdown);form.querySelectorAll("input").forEach(x=>x.disabled=true);submit.disabled=true;result.hidden=false;result.className="final-result fail";result.textContent="Lokaci ya ƙare. Ka sake buɗe gwajin domin sake gwadawa."; }},1000);
+   countdown=setInterval(()=>{remaining--;clock.textContent="⏱ Time remaining: "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0){clearInterval(countdown);form.querySelectorAll("input").forEach(x=>x.disabled=true);submit.disabled=true;result.hidden=false;result.className="final-result fail";result.textContent="Time is up. Reopen the exam to try again."; }},1000);
   }
   form.addEventListener("submit",e=>{
    e.preventDefault();if(countdown)clearInterval(countdown);let score=0;
    questions.forEach((q,i)=>{const chosen=form.querySelector('input[name="'+prefix+"-"+i+'"]:checked');if(chosen&&chosen.value===q.answer)score++;});
    const passed=score>=passCount;result.hidden=false;result.className=(prefix==="final"?"final-result":"iq-result")+(passed?" pass":" fail");
-   result.textContent="Sakamako: "+score+"/"+questions.length+". "+(passed?"Madalla! Ka ci wannan gwajin.":"Ba ka kai makin da ake buƙata ba. Ka sake duba darasin sannan ka sake gwadawa.");
+   result.textContent="Score: "+score+"/"+questions.length+". "+(passed?"Well done! You passed this quiz.":"You did not reach the required score. Review the lesson and try again.");
    if(prefix==="final"){
     saved.finalPassed=passed;localStorage.setItem(storageKey,JSON.stringify(saved));
-    if(passed){result.textContent+=" An kammala gwajin ƙarshe na wannan course.";document.getElementById("finalExamStatus").textContent="✓ An ci gwajin ƙarshe.";}
+    if(passed){result.textContent+=" An kammala gwajin ƙarshe na wannan course.";document.getElementById("finalExamStatus").textContent="✓ Final examination passed.";}
    }else{
     saved["lessonQuiz"+questions[0].lessonIndex]=passed;localStorage.setItem(storageKey,JSON.stringify(saved));
     const completeBtn=host.parentElement.querySelector(".lesson-complete-btn");
-    if(completeBtn){completeBtn.disabled=!passed;completeBtn.textContent=passed?"✓ Quiz passed — Mark lesson complete":"Kammala quiz kafin ka kammala darasi";}
+    if(completeBtn){completeBtn.disabled=!passed;completeBtn.textContent=passed?"✓ Quiz passed — Mark lesson complete":"Pass the quiz before completing this lesson";}
    }
   });
   return box;
@@ -376,13 +389,13 @@ if(session&&courseId&&lessonEls.length){
  lessonEls.forEach((lesson,index)=>{
   const body=lesson.querySelector(".lesson-body");if(!body)return;
   const oldDetails=[...body.querySelectorAll(".quiz-box details")];
-  const questions=oldDetails.map((d,j)=>({question:d.querySelector("summary")?.textContent.replace(/^\s*\d+\.\s*/,"").trim()||"Tambaya",answer:d.querySelector("p")?.textContent.replace(/^\s*Amsa:\s*/,"").trim()||"",lessonIndex:index,j})).filter(q=>q.answer);
+  const questions=oldDetails.map((d,j)=>({question:quizText(d.querySelector("summary")?.textContent.replace(/^\s*\d+\.\s*/,"").trim()||"Question"),answer:quizText(d.querySelector("p")?.textContent.replace(/^\s*Amsa:\s*/,"").trim()||""),lessonIndex:index,j})).filter(q=>q.answer);
   const quizHost=body.querySelector(".quiz-box");
   if(quizHost){quizHost.innerHTML="";if(questions.length)createQuiz(quizHost,questions,"lesson",questions.length);}
   const oldComplete=body.querySelector("button[style*='margin-top']");
   if(oldComplete)oldComplete.remove();
   const complete=document.createElement("button");complete.type="button";complete.className="lesson-complete-btn";
-  complete.textContent=done.has(index)?"✓ An kammala darasi":"Kammala quiz kafin ka kammala darasi";
+  complete.textContent=done.has(index)?"✓ Lesson completed":"Pass the quiz before completing this lesson";
   complete.disabled=done.has(index)||saved["lessonQuiz"+index]!==true;
   if(done.has(index))complete.classList.add("done");
   complete.addEventListener("click",async()=>{
@@ -390,7 +403,7 @@ if(session&&courseId&&lessonEls.length){
    complete.disabled=true;complete.textContent="Ana adanawa…";
    const {error}=await sb.from("lesson_progress").upsert({user_id:session.user.id,course_id:courseId,lesson_index:index,completed:true,updated_at:new Date().toISOString()},{onConflict:"user_id,course_id,lesson_index"});
    if(error){complete.disabled=false;complete.textContent="Sake gwadawa";alert("Ba a iya adana ci gaba ba: "+error.message);return;}
-   done.add(index);complete.textContent="✓ An kammala darasi";complete.classList.add("done");refreshFinal();
+   done.add(index);complete.textContent="✓ Lesson completed";complete.classList.add("done");refreshFinal();
   });
   body.append(complete);
  });
@@ -399,9 +412,9 @@ if(session&&courseId&&lessonEls.length){
  document.querySelector("main.content")?.append(finalHost);
  function refreshFinal(){
   const status=document.getElementById("finalExamStatus"),target=document.getElementById("finalExamQuestions");
-  if(done.size<lessonEls.length){status.textContent="Ci gaba: "+done.size+"/"+lessonEls.length+" darussa sun kammala. Ka ci quiz na kowane darasi kafin ka danna kammala.";target.innerHTML="";return;}
-  if(saved.finalPassed){status.textContent="✓ An ci gwajin ƙarshe a wannan na'ura.";target.innerHTML="";return;}
-  status.textContent="An buɗe gwajin ƙarshe. Amsa tambayoyi 10, kana buƙatar 8 daidai.";
+  if(done.size<lessonEls.length){status.textContent="Progress: "+done.size+"/"+lessonEls.length+" lessons completed. Pass each lesson quiz before marking it complete.";target.innerHTML="";return;}
+  if(saved.finalPassed){status.textContent="✓ Final examination passed on this device.";target.innerHTML="";return;}
+  status.textContent="The final examination is now unlocked. Answer 10 questions; you need at least 8 correct.";
   const shuffled=[...pool];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}const finalQuestions=shuffled.slice(0,10);
   if(finalQuestions.length)createQuiz(target,finalQuestions,"final",Math.ceil(finalQuestions.length*.8));
  }
