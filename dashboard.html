@@ -167,60 +167,103 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 </section>
 <section class="video-section"><div class="wrap">
 <div class="ai-banner"><span class="ai-label">DIGITAL EMPIRE · TECHNOLOGY SPOTLIGHT</span><h2 class="video-heading">🤖 FASAHA ZAMANI: ARTIFICIAL INTELLIGENCE (AI)</h2><p class="video-intro">AI na sauya yadda duniya ke aiki — daga ilimi da kasuwanci zuwa ƙirƙira da gina manhajoji. Kalli waɗannan bidiyoyi domin fahimtar damar da fasahar AI ke buɗewa, da yadda za ka fara koyon amfani da ita cikin hikima.</p><div class="ai-points"><span>💡 Sabbin dabaru</span><span>🚀 Ƙirƙira da aiki</span><span>🧠 Ilimin gobe</span></div></div>
-<div class="institute-ai" id="instituteAI">
- <div class="institute-ai-head"><div><span class="institute-ai-kicker">IMRAN COMPUTER SCIENCE INSTITUTE</span><h3>💬 Tambayi AI Assistant</h3><p>Yi tambaya a nan take — ba sai ka fita daga wannan shafin ba.</p></div><span class="ai-online"><i></i> AI ASSISTANT</span></div>
- <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions">
-  <div class="ai-message ai-message-bot"><span class="ai-avatar">🤖</span><div class="ai-bubble"><strong>Assalamu alaikum! 👋</strong><p>Ni ne AI Assistant na IMRAN COMPUTER SCIENCE INSTITUTE. Zan taimaka maka da tambayoyi kan Computer Science, AI, programming, website, manhajoji da sauran ilimi. Me kake son sani?</p></div></div>
+<section class="institute-ai unified-ai" id="instituteAI" aria-labelledby="unifiedAITitle">
+ <div class="institute-ai-head"><div><span class="institute-ai-kicker">IMRAN COMPUTER SCIENCE INSTITUTE</span><h3 id="unifiedAITitle">🤖 IMRAN AI — Mataimaki Guda</h3><p>Wuri guda ɗaya don tambayoyi, rubutu da ƙirƙirar hotuna.</p></div><span class="ai-online"><i></i> AI ONLINE</span></div>
+ <div class="unified-ai-modes" role="group" aria-label="Zaɓi aikin AI">
+  <button type="button" class="unified-ai-mode active" data-mode="chat" aria-pressed="true">💬 Rubutu & Tambayoyi</button>
+  <button type="button" class="unified-ai-mode" data-mode="image" aria-pressed="false">🎨 Ƙirƙirar Hoto</button>
  </div>
- <form class="ai-chat-form" id="aiChatForm"><label class="sr-only" for="aiChatInput">Rubuta tambayarka</label><textarea id="aiChatInput" rows="2" maxlength="2000" placeholder="Rubuta tambayarka a nan..." required></textarea><button type="submit" id="aiChatSend">Aika ➤</button></form>
- <div class="ai-chat-foot"><span id="aiChatStatus">Ana iya tambaya da Hausa ko Turanci.</span><button type="button" id="aiChatClear">Share tattaunawa</button></div>
-</div>
+ <div class="unified-ai-description" id="unifiedAIDescription">Yi tambaya, neman bayani, fassara ko taimakon rubutu cikin Hausa ko Turanci.</div>
+ <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions">
+  <div class="ai-message ai-message-bot"><span class="ai-avatar">🤖</span><div class="ai-bubble"><strong>Assalamu alaikum! 👋</strong><p>Ni ne IMRAN AI. Zan iya amsa tambayoyi, taimaka maka wajen rubutu, ko ƙirƙirar hoto. Zaɓi abin da kake so a sama.</p></div></div>
+ </div>
+ <div class="unified-ai-image-result" id="unifiedAIImageResult" hidden>
+  <img id="unifiedAIGeneratedImage" alt="Hoton da IMRAN AI ya ƙirƙira">
+  <a id="unifiedAIImageDownload" download="imran-ai-creation.png">⬇️ Sauke Hoton da aka ƙirƙira</a>
+ </div>
+ <form class="ai-chat-form unified-ai-form" id="aiChatForm">
+  <label class="sr-only" for="aiChatInput" id="unifiedAIInputLabel">Rubuta tambayarka</label>
+  <textarea id="aiChatInput" rows="3" maxlength="2000" placeholder="Rubuta tambayarka a nan..." required></textarea>
+  <button type="submit" id="aiChatSend">Aika ➤</button>
+ </form>
+ <div class="ai-chat-foot"><span id="aiChatStatus" role="status">Ana iya amfani da Hausa ko Turanci.</span><button type="button" id="aiChatClear">Share tattaunawa</button></div>
+ <small class="unified-ai-note">Lura: ƙirƙirar hoto na amfani da Cloudflare AI credits. Kada ka aika kalmomin sirri ko bayanan banki.</small>
+</section>
+<style>
+.unified-ai{padding:22px!important;border-radius:20px!important}
+.unified-ai-modes{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.unified-ai-mode{min-height:44px;padding:10px 16px;border:1px solid #cbdce8;border-radius:11px;background:#fff;color:#173b55;font-weight:850;cursor:pointer}
+.unified-ai-mode.active{background:linear-gradient(135deg,#0f766e,#145c83);border-color:transparent;color:#fff;box-shadow:0 7px 18px #0f766e25}
+.unified-ai-description{font-size:13px;color:#526579;margin:0 0 12px}
+.unified-ai-form{margin-top:12px}
+.unified-ai-form textarea{width:100%;min-height:82px;resize:vertical}
+.unified-ai-image-result{margin:14px 0;padding:12px;border:1px solid #d5e5ee;border-radius:14px;background:#f4f9fc}
+.unified-ai-image-result img{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:10px;background:#102a43}
+.unified-ai-image-result a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 16px;border-radius:10px;background:#d9fff0;color:#086b5d;font-weight:900}
+.unified-ai-note{display:block;margin-top:12px;color:#667b8c;font-size:11px;line-height:1.6}
+@media(max-width:620px){.unified-ai{padding:15px!important}.unified-ai-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.unified-ai-mode{padding:9px 7px;font-size:12px}.unified-ai-form{display:flex;flex-direction:column}.unified-ai-form button{width:100%;min-height:46px}}
+</style>
 <script>
 (()=> {
  const endpoint="https://nexora-ai-api.khalifamusauba.workers.dev/";
  const form=document.getElementById("aiChatForm"),input=document.getElementById("aiChatInput");
  const log=document.getElementById("aiChatLog"),send=document.getElementById("aiChatSend");
  const status=document.getElementById("aiChatStatus"),clear=document.getElementById("aiChatClear");
+ const description=document.getElementById("unifiedAIDescription");
+ const imageResult=document.getElementById("unifiedAIImageResult");
+ const generatedImage=document.getElementById("unifiedAIGeneratedImage");
+ const imageDownload=document.getElementById("unifiedAIImageDownload");
+ const modeButtons=[...document.querySelectorAll(".unified-ai-mode")];
  if(!form||!input||!log||!send)return;
- const history=[];
+ let mode="chat";const history=[];
  const addMessage=(role,text)=>{
   const row=document.createElement("div");row.className="ai-message "+(role==="user"?"ai-message-user":"ai-message-bot");
   if(role!=="user"){const avatar=document.createElement("span");avatar.className="ai-avatar";avatar.textContent="🤖";row.appendChild(avatar);}
   const bubble=document.createElement("div");bubble.className="ai-bubble";
-  const label=document.createElement("strong");label.textContent=role==="user"?"Kai":"AI Assistant";
+  const label=document.createElement("strong");label.textContent=role==="user"?"Kai":"IMRAN AI";
   const body=document.createElement("p");body.textContent=text;bubble.append(label,body);row.appendChild(bubble);log.appendChild(row);log.scrollTop=log.scrollHeight;return row;
  };
+ const setMode=next=>{
+  mode=next;modeButtons.forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+  imageResult.hidden=true;
+  if(mode==="image"){description.textContent="Bayyana hoton da kake son a ƙirƙira. Za ka iya rubuta umarnin cikin Hausa ko Turanci.";input.placeholder="Misali: Hoton birni na zamani da dare, fitilu masu kyau, ultra realistic...";
+   input.maxLength=1200;send.textContent="✨ Ƙirƙiri Hoto";status.textContent="Rubuta cikakken bayanin hoton da kake so.";}
+  else{description.textContent="Yi tambaya, neman bayani, fassara ko taimakon rubutu cikin Hausa ko Turanci.";input.placeholder="Rubuta tambayarka a nan...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="Ana iya amfani da Hausa ko Turanci.";}
+  input.focus();
+ };
+ modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
  form.addEventListener("submit",async event=>{
-  event.preventDefault();const question=input.value.trim();if(!question)return;
-  if(question.length>2000){status.textContent="Tambayar ta yi tsawo. Ka rage ta zuwa haruffa 2,000.";return;}
-  addMessage("user",question);history.push({role:"user",content:question});input.value="";input.style.height="auto";
-  send.disabled=true;input.disabled=true;send.textContent="Ana tunani…";status.textContent="AI na shirya maka amsa…";
-  const typing=addMessage("assistant","Ina nazari kan tambayarka…");
-  try{
-   const recent=history.slice(-8).map(x=>(x.role==="user"?"Dalibi":"AI Assistant")+": "+x.content).join("\n\n");
-   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Ka amsa a matsayin AI Assistant na IMRAN COMPUTER SCIENCE INSTITUTE. Ka ba da amsa mai amfani, gaskiya, mai saukin fahimta. Idan tambaya tana Hausa, ka amsa da Hausa. Ga tattaunawar baya domin samun mahalli:\n"+recent})});
-   let data={};try{data=await response.json()}catch{}
-   if(!response.ok||!data.reply)throw new Error(data.detail||data.error||"An samu matsala wajen samun amsa. Ka sake gwadawa.");
-   typing.querySelector(".ai-bubble p").textContent=data.reply;history.push({role:"assistant",content:data.reply});
-   status.textContent="An samu amsa. Ci gaba da tambaya idan kana so.";
-  }catch(error){typing.querySelector(".ai-bubble p").textContent=error.message||"Ba a samu amsa ba. Ka sake gwadawa.";status.textContent="Haɗin AI ya samu matsala. Duba intanet sannan ka sake gwadawa.";}
-  finally{send.disabled=false;input.disabled=false;send.textContent="Aika ➤";input.focus();log.scrollTop=log.scrollHeight;}
+  event.preventDefault();const prompt=input.value.trim();if(!prompt)return;
+  const max=mode==="image"?1200:2000;if(prompt.length>max){status.textContent="Rubutun ya yi tsawo. Ka rage shi zuwa haruffa "+max+".";return;}
+  const activeMode=mode;addMessage("user",prompt);input.value="";input.style.height="auto";
+  send.disabled=true;input.disabled=true;modeButtons.forEach(b=>b.disabled=true);
+  if(activeMode==="image"){
+   send.textContent="Ana ƙirƙira…";status.textContent="IMRAN AI na ƙirƙirar hotonka. Wannan na iya ɗaukar ɗan lokaci…";
+   try{
+    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"generate_image",prompt})});
+    let data={};try{data=await response.json()}catch{}
+    if(!response.ok||!data.image)throw new Error(data.detail||data.error||"Ba a samu hoton ba. Ka sake gwadawa.");
+    generatedImage.src=data.image;imageDownload.href=data.image;imageResult.hidden=false;
+    status.textContent="An ƙirƙiri hoton cikin nasara. Za ka iya sauke shi.";
+   }catch(error){addMessage("assistant",error.message||"An samu matsala wajen ƙirƙirar hoto.");status.textContent="Ƙirƙirar hoto ta samu matsala. Ka sake gwadawa.";}
+  }else{
+   send.textContent="Ana tunani…";status.textContent="IMRAN AI na shirya maka amsa…";
+   history.push({role:"user",content:prompt});const typing=addMessage("assistant","Ina nazari kan tambayarka…");
+   try{
+    const recent=history.slice(-8).map(x=>(x.role==="user"?"Dalibi":"IMRAN AI")+": "+x.content).join("\n\n");
+    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Ka amsa a matsayin IMRAN AI na IMRAN COMPUTER SCIENCE INSTITUTE. Ka ba da amsa mai amfani, gaskiya, mai saukin fahimta. Idan tambaya tana Hausa, ka amsa da Hausa. Ga tattaunawar baya domin samun mahalli:\n"+recent})});
+    let data={};try{data=await response.json()}catch{}
+    if(!response.ok||!data.reply)throw new Error(data.detail||data.error||"An samu matsala wajen samun amsa.");
+    typing.querySelector(".ai-bubble p").textContent=data.reply;history.push({role:"assistant",content:data.reply});status.textContent="An samu amsa. Za ka iya ci gaba da tambaya.";
+   }catch(error){typing.querySelector(".ai-bubble p").textContent=error.message||"Ba a samu amsa ba.";status.textContent="Haɗin AI ya samu matsala. Ka sake gwadawa.";}
+  }
+  send.disabled=false;input.disabled=false;modeButtons.forEach(b=>b.disabled=false);send.textContent=mode==="image"?"✨ Ƙirƙiri Hoto":"Aika ➤";input.focus();log.scrollTop=log.scrollHeight;
  });
  input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit();}});
- clear.addEventListener("click",()=>{history.length=0;log.innerHTML="";addMessage("assistant","An share tattaunawar da ta gabata. Sannu da dawowa! Me kake son tambaya?");status.textContent="An fara sabuwar tattaunawa.";});
+ clear.addEventListener("click",()=>{history.length=0;log.innerHTML="";imageResult.hidden=true;addMessage("assistant","An share tattaunawar da ta gabata. Sannu da dawowa! Ni ne IMRAN AI.");status.textContent="An fara sabuwar tattaunawa.";});
+ setMode("chat");
 })();
 </script>
-
-<section class="ai-image-maker" aria-labelledby="aiImageTitle">
- <div class="ai-image-head"><div><span>AI CREATIVE LAB</span><h4 id="aiImageTitle">🎨 Ƙirƙiri Hoto da AI</h4><p>Bayyana hoton da kake so, AI zai ƙirƙira maka shi.</p></div><b>FLUX AI</b></div>
- <label for="aiImagePrompt">Me kake son AI ya zana?</label>
- <textarea id="aiImagePrompt" maxlength="1200" rows="3" placeholder="Misali: Hoton zakara mai kyau a saman dutse, hasken safiya, ultra realistic, professional photography..."></textarea>
- <div class="ai-image-actions"><span id="aiImageStatus" role="status">Ka rubuta bayanin hoton cikin Hausa ko Turanci.</span><button type="button" id="aiImageGenerate">✨ Ƙirƙiri Hoto</button></div>
- <div class="ai-image-result" id="aiImageResult" hidden><img id="aiGeneratedImage" alt="Hoton da AI ya ƙirƙira"><a id="aiImageDownload" download="imran-ai-creation.jpg">⬇️ Sauke Hoto</a></div>
- <small>Ka sani: ƙirƙirar hoto na amfani da AI credits na Cloudflare. Kada ka aika bayanan sirri.</small>
-</section>
-<script>
-(()=>{
  const endpoint="https://nexora-ai-api.khalifamusauba.workers.dev/";
  const prompt=document.getElementById("aiImagePrompt"),button=document.getElementById("aiImageGenerate"),status=document.getElementById("aiImageStatus"),result=document.getElementById("aiImageResult"),image=document.getElementById("aiGeneratedImage"),download=document.getElementById("aiImageDownload");
  if(!prompt||!button||!status||!result||!image||!download)return;
