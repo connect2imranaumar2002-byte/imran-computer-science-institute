@@ -172,6 +172,7 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  <div class="unified-ai-modes" role="group" aria-label="Zaɓi aikin AI">
   <button type="button" class="unified-ai-mode active" data-mode="auto" aria-pressed="true">✨ Auto — AI ta zaɓa</button>
   <button type="button" class="unified-ai-mode" data-mode="chat" aria-pressed="false">💬 Rubutu & Tambayoyi</button>
+  <button type="button" class="unified-ai-mode" data-mode="tutor" aria-pressed="false">📚 Malamin Darussa</button>
   <button type="button" class="unified-ai-mode" data-mode="image" aria-pressed="false">🎨 Ƙirƙirar Hoto</button>
  </div>
  <div class="unified-ai-description" id="unifiedAIDescription">Rubuta abin da kake so kawai. IMRAN AI za ta gane ko kana neman amsa/rubutu ko ƙirƙirar hoto.</div>
@@ -219,8 +220,11 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
  let mode="auto";const history=[];
  const detectIntent=prompt=>{
   const p=prompt.toLocaleLowerCase();
-  const imageIntent=/(ƙirƙir|kirkir|zana|zanamin|zanamin|hoton|hoto|zane|poster|flyer|logo|thumbnail|wallpaper|illustration|generate\s+(an?\s+)?image|create\s+(an?\s+)?image|make\s+(me\s+)?(an?\s+)?(image|picture)|draw\s+(me\s+)?(an?\s+)?(image|picture)|design\s+(a\s+)?(logo|poster|flyer|banner))/i;
-  return imageIntent.test(prompt)?"image":"chat";
+  const imageIntent=/(ƙirƙir|kirkir|zana|zanamin|hoton|hoto|zane|poster|flyer|logo|thumbnail|wallpaper|illustration|generate\s+(an?\s+)?image|create\s+(an?\s+)?image|make\s+(me\s+)?(an?\s+)?(image|picture)|draw\s+(me\s+)?(an?\s+)?(image|picture)|design\s+(a\s+)?(logo|poster|flyer|banner))/i;
+  const tutorIntent=/(darasi|darussa|course|lesson|koyar|koya|koyon|malami|quiz|jarrabawa|exam|html|css|javascript|python|programming|computer fundamentals|database|cybersecurity|artificial intelligence|web development)/i;
+  if(imageIntent.test(prompt))return "image";
+  if(tutorIntent.test(prompt))return "tutor";
+  return "chat";
  };
  const addMessage=(role,text)=>{
   const row=document.createElement("div");row.className="ai-message "+(role==="user"?"ai-message-user":"ai-message-bot");
@@ -234,7 +238,8 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
   imageResult.hidden=true;
   if(mode==="image"){description.textContent="Yanayin ƙirƙirar hoto: bayyana hoton da kake son IMRAN AI ta ƙirƙira.";input.placeholder="Misali: Ƙirƙiri hoton birni na zamani da dare...";input.maxLength=1200;send.textContent="✨ Ƙirƙiri Hoto";status.textContent="An zaɓi ƙirƙirar hoto kai tsaye.";}
   else if(mode==="chat"){description.textContent="Yanayin rubutu: tambayoyi, bayani, fassara da taimakon rubutu.";input.placeholder="Rubuta tambayarka a nan...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="An zaɓi yanayin rubutu kai tsaye.";}
-  else{description.textContent="Rubuta bukatarka kawai. IMRAN AI za ta gane ko kana neman amsa/rubutu ko ƙirƙirar hoto.";input.placeholder="Misali: Ka bayyana min AI, ko ƙirƙiri hoto na mota a bakin teku...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="Auto yana kunne: AI za ta zaɓi aikin da ya dace.";}
+  else if(mode==="tutor"){description.textContent="Malamin AI zai koyar da darussa a hankali, ya ba da misalai, ayyukan gwaji da tambayoyin fahimta.";input.placeholder="Misali: Ka koya min HTML daga matakin farko...";input.maxLength=2000;send.textContent="Tambayi Malami ➤";status.textContent="An zaɓi Malamin Darussa.";}
+  else{description.textContent="Rubuta bukatarka kawai. IMRAN AI za ta gane ko kana neman amsa, darasi ko ƙirƙirar hoto.";input.placeholder="Misali: Ka bayyana min AI, koya min Python, ko ƙirƙiri hoto...";input.maxLength=2000;send.textContent="Aika ➤";status.textContent="Auto yana kunne: AI za ta zaɓi aikin da ya dace.";}
   input.focus();
  };
  modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
@@ -258,7 +263,7 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
    history.push({role:"user",content:prompt});const typing=addMessage("assistant","Ina nazari kan tambayarka…");
    try{
     const recent=history.slice(-8).map(x=>(x.role==="user"?"Dalibi":"IMRAN AI")+": "+x.content).join("\n\n");
-    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Ka amsa a matsayin IMRAN AI na IMRAN COMPUTER SCIENCE INSTITUTE. Ka ba da amsa mai amfani, gaskiya, mai saukin fahimta. Idan tambaya tana Hausa, ka amsa da Hausa. Ga tattaunawar baya domin samun mahalli:\n"+recent})});
+    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:(activeMode==="tutor"?"Ka yi aiki a matsayin Malamin IMRAN COMPUTER SCIENCE INSTITUTE. Ka koyar a matakai masu sauƙin fahimta, ka fara daga abin da ɗalibi ya sani, ka yi amfani da misalai masu aiki, ka ba da ƙaramin aikin gwaji da tambayoyin fahimta. Kada ka yi iƙirarin cewa ka ga ci gaban ɗalibin ko takamaiman darasin shafinsa idan ba a ba ka wannan bayanin ba. Idan tambaya tana Hausa, ka amsa da Hausa. ":"Ka amsa a matsayin IMRAN AI na IMRAN COMPUTER SCIENCE INSTITUTE. Ka ba da amsa mai amfani, gaskiya, mai saukin fahimta. Idan tambaya tana Hausa, ka amsa da Hausa. ")+"Ga tattaunawar baya domin samun mahalli:\n"+recent})});
     let data={};try{data=await response.json()}catch{}
     if(!response.ok||!data.reply)throw new Error(data.detail||data.error||"An samu matsala wajen samun amsa.");
     typing.querySelector(".ai-bubble p").textContent=data.reply;history.push({role:"assistant",content:data.reply});status.textContent="An samu amsa. Za ka iya ci gaba da tambaya.";
