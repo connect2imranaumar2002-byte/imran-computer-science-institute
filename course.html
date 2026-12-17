@@ -349,8 +349,14 @@ if(session&&courseId&&lessonEls.length){
   const submit=document.createElement("button");submit.type="submit";submit.className=prefix==="final"?"final-submit":"iq-submit";submit.textContent="Duba sakamakon";
   const result=document.createElement("div");result.className=prefix==="final"?"final-result":"iq-result";result.hidden=true;
   form.append(submit);box.append(form,result);host.append(box);
+  let countdown=null;
+  if(prefix==="final"){
+   const clock=document.createElement("p");clock.className="iq-result";clock.textContent="⏱ Lokaci: minti 10:00";box.insertBefore(clock,form);
+   let remaining=600;
+   countdown=setInterval(()=>{remaining--;clock.textContent="⏱ Lokaci: "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0){clearInterval(countdown);form.querySelectorAll("input").forEach(x=>x.disabled=true);submit.disabled=true;result.hidden=false;result.className="final-result fail";result.textContent="Lokaci ya ƙare. Ka sake buɗe gwajin domin sake gwadawa."; }},1000);
+  }
   form.addEventListener("submit",e=>{
-   e.preventDefault();let score=0;
+   e.preventDefault();if(countdown)clearInterval(countdown);let score=0;
    questions.forEach((q,i)=>{const chosen=form.querySelector('input[name="'+prefix+"-"+i+'"]:checked');if(chosen&&chosen.value===q.answer)score++;});
    const passed=score>=passCount;result.hidden=false;result.className=(prefix==="final"?"final-result":"iq-result")+(passed?" pass":" fail");
    result.textContent="Sakamako: "+score+"/"+questions.length+". "+(passed?"Madalla! Ka ci wannan gwajin.":"Ba ka kai makin da ake buƙata ba. Ka sake duba darasin sannan ka sake gwadawa.");
@@ -396,7 +402,7 @@ if(session&&courseId&&lessonEls.length){
   if(done.size<lessonEls.length){status.textContent="Ci gaba: "+done.size+"/"+lessonEls.length+" darussa sun kammala. Ka ci quiz na kowane darasi kafin ka danna kammala.";target.innerHTML="";return;}
   if(saved.finalPassed){status.textContent="✓ An ci gwajin ƙarshe a wannan na'ura.";target.innerHTML="";return;}
   status.textContent="An buɗe gwajin ƙarshe. Amsa tambayoyi 10, kana buƙatar 8 daidai.";
-  const finalQuestions=pool.slice(0,10);
+  const shuffled=[...pool];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}const finalQuestions=shuffled.slice(0,10);
   if(finalQuestions.length)createQuiz(target,finalQuestions,"final",Math.ceil(finalQuestions.length*.8));
  }
  refreshFinal();
