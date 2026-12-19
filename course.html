@@ -239,53 +239,16 @@ if(!session){
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const supabase=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
-const paidPrices={"javascript":5000,"python-programming":7000,"web-development":10000,"database-backend":5000,"artificial-intelligence":5000,"cybersecurity-basics":5000,"software-engineering":5000,"creating-applications":5000};
-const freeCourses=new Set(["computer-fundamentals","html-css"]);
+const courseIds=new Set(["computer-fundamentals","html-css","javascript","python-programming","web-development","database-backend","artificial-intelligence","cybersecurity-basics","software-engineering","creating-applications"]);
 const courseId=new URLSearchParams(location.search).get("course");
-const price=paidPrices[courseId];
 const main=document.querySelector("main.content");
 const lessonPanel=main?.querySelector(".panel");
 const videoPanel=document.getElementById("courseVideoPanel");
-function addPaywall(message){
- if(lessonPanel)lessonPanel.hidden=true;
- if(videoPanel)videoPanel.hidden=true;
- let panel=document.getElementById("coursePaywall");
- if(!panel){
-  panel=document.createElement("section");panel.id="coursePaywall";panel.className="panel";
-  panel.style.cssText="max-width:760px;margin:26px auto;border:1px solid #eee5f0;border-radius:20px;padding:28px;box-shadow:0 10px 30px #32113d0d";
-  main.prepend(panel);
- }
- panel.innerHTML='<div style="font-size:34px">🔐</div><h2 style="color:#5e1a75;margin:8px 0">Unlock this Premium Course</h2><p style="color:#746b78">'+message+'</p><p style="font-size:28px;font-weight:900;color:#681d80;margin:16px 0">₦'+price.toLocaleString("en-NG")+'</p><button id="payCourse" class="btn" type="button">Pay with Paystack 🔒</button><p id="payMessage" style="color:#746b78;font-size:13px;margin-top:12px">Biyan kuɗi yana da tsaro. Za a buɗe darasin bayan Paystack ya tabbatar da nasarar biyan kuɗi.</p>';
-  document.getElementById("payCourse").addEventListener("click",async()=>{
-   const button=document.getElementById("payCourse"),status=document.getElementById("payMessage");
-   button.disabled=true;button.textContent="Opening secure payment…";status.textContent="Ana haɗawa da Paystack, ka jira kaɗan.";
-   try{
-    const {data,error}=await supabase.functions.invoke("initialize-payment",{body:{course_id:courseId}});
-    if(error){
-     let message=error.message||"Ba a iya fara biyan kuɗi ba.";
-     if(error.context&&typeof error.context.json==="function"){
-      try{const details=await error.context.json();message=details.error||details.message||message;}catch{}
-     }
-     throw new Error(message);
-    }
-    if(!data?.authorization_url)throw new Error(data?.error||"Ba a iya fara biyan kuɗi ba.");
-    location.href=data.authorization_url;
-   }catch(e){button.disabled=false;button.textContent="Try Payment Again";status.textContent=e.message||"An samu matsala. Ka sake gwadawa."}
-  });
-}
 const {data:{session}}=await supabase.auth.getSession();
 if(!session){
  const next=location.pathname+location.search;
  location.replace("login.html?next="+encodeURIComponent(next));
-}else if(price){
- const [{data:enrollment,error},{data:monthly,error:monthlyError}]=await Promise.all([
-  supabase.from("enrollments").select("status").eq("user_id",session.user.id).eq("course_id",courseId).eq("status","active").maybeSingle(),
-  supabase.from("monthly_subscriptions").select("status,current_period_end").eq("user_id",session.user.id).maybeSingle()
- ]);
- const monthlyAccess=!!monthly&&["active","non_renewing"].includes(monthly.status)&&!!monthly.current_period_end&&new Date(monthly.current_period_end)>new Date();
- if(error||monthlyError){addPaywall("Ba a iya tabbatar da damar shiga wannan kwas ba. Ka sake gwadawa bayan ɗan lokaci.");}
- else if(!enrollment&&!monthlyAccess){addPaywall("Wannan Premium course ne. Za ka iya biyan kuɗin kwas ɗaya ko ka yi Monthly Subscription na ₦3,000 domin buɗe dukkan Premium Courses.");}
-}else if(courseId&&!freeCourses.has(courseId)){
+}else if(!courseId||!courseIds.has(courseId)){
  if(lessonPanel)lessonPanel.hidden=true;
  if(videoPanel)videoPanel.hidden=true;
  const p=document.createElement("section");p.className="panel";p.innerHTML="<h2>Ba a sami wannan kwas ba</h2><p>Ka koma dashboard ka zaɓi kwas daga jerin da ke akwai.</p>";main.prepend(p);
