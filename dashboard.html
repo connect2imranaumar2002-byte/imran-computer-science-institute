@@ -281,12 +281,12 @@ body{background:#f3f7fb!important;color:var(--sd-ink)!important}
 <article class="video-card"><div class="video-poster poster-two"><span>▶</span><small>AI VIDEO 02</small></div><h3>AI da Damar Ƙirƙira</h3><p>Ci gaba da kallon bidiyo na biyu domin faɗaɗa iliminka kan AI.</p><a class="video-fallback" href="https://www.facebook.com/share/v/1EzHKaWoUN/" target="_blank" rel="noopener noreferrer">▶ KALLI BIDIYO NA 2 A FACEBOOK</a></article>
 </div></div></section>
 <main class="wrap content"><div class="sectionhead"><div><h2>My Courses</h2><p>All currently listed institute courses are available from your student account.</p></div></div><div id="courses" class="grid"><div class="status">Loading your courses…</div></div></main>
-<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>Student Benefits</h2><p>Certificates and monthly learning access.</p></div></div><div class="feature-grid"><article class="feature-card"><div class="icon">📢</div><span class="feature-tag">ADVERTISE WITH US</span><h3>Advertiser Login / Sign Up</h3><p>Kasuwanci ko kamfani na iya tallata hajarsa ko ayyukansa a shafin institute. Ƙirƙiri advertiser account domin aika buƙatar talla da bibiyar matsayinta.</p><a href="./advertiser.html" style="display:inline-block;margin-top:9px;padding:11px 15px;background:#0f766e;color:#fff;border-radius:9px;font-weight:850;text-decoration:none">Open Advertiser Portal →</a></article><article class="feature-card"><div class="icon">🎓</div><span class="feature-tag" id="certificateFeeTag">FREE COURSE + FREE CERTIFICATE · COMPUTER FUNDAMENTALS & HTML/CSS</span><h3>My Certificates</h3><p>Computer Fundamentals da HTML &amp; CSS kyauta ne gaba ɗaya: course kyauta, certificate ma kyauta bayan kammala darussa 5. Ga sauran Premium Courses, kuɗin certificate ₦2,000 ne bayan kammala dukkan darussa 5.</p><label for="certificateCourse" style="display:block;font-size:13px;font-weight:800;color:#5e1a75;margin:12px 0 6px">Zaɓi course ɗin da ka kammala</label><select id="certificateCourse" style="width:100%;padding:11px;border:1px solid #e5d8e9;border-radius:8px;margin-bottom:10px"><option value="">Loading courses...</option></select><button type="button" id="requestCertificate">Choose a Completed Course</button><button type="button" id="testCertifier" style="display:block;margin-top:10px;background:#b8860b;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:850;cursor:pointer">🧪 Gwada Certifier (Test Certificate)</button><p id="certificateStatus" style="font-size:12px;margin-top:9px"></p></article><article class="feature-card"><div class="icon">💳</div><span class="feature-tag">₦3,000 / MONTH</span><h3>Monthly Subscription</h3><p>Bi wannan tsarin domin samun damar shiga dukkan Premium Courses. Za a cire ₦3,000 ta atomatik duk wata har sai ka dakatar da sabuntawa.</p><button type="button" id="subscribeMonthly" style="background:#681d80;color:#fff">Subscribe Now · ₦3,000 / Month</button><p id="monthlyStatus" style="font-size:12px;margin-top:10px">Ana duba matsayin subscription…</p></article></div></section>
+<section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>Student Benefits</h2><p>Certificates and monthly learning access.</p></div></div><div class="feature-grid"><article class="feature-card"><div class="icon">📢</div><span class="feature-tag">ADVERTISE WITH US</span><h3>Advertiser Login / Sign Up</h3><p>Kasuwanci ko kamfani na iya tallata hajarsa ko ayyukansa a shafin institute. Ƙirƙiri advertiser account domin aika buƙatar talla da bibiyar matsayinta.</p><a href="./advertiser.html" style="display:inline-block;margin-top:9px;padding:11px 15px;background:#0f766e;color:#fff;border-radius:9px;font-weight:850;text-decoration:none">Open Advertiser Portal →</a></article><article class="feature-card"><div class="icon">🎓</div><span class="feature-tag" id="certificateFeeTag">FREE COURSE + FREE CERTIFICATE · COMPUTER FUNDAMENTALS & HTML/CSS</span><h3>My Certificates</h3><p>Dukkan courses da official certificates kyauta ne. Za ka samu certificate bayan ka kammala darussa 5 na course ɗin.</p><label for="certificateCourse" style="display:block;font-size:13px;font-weight:800;color:#5e1a75;margin:12px 0 6px">Zaɓi course ɗin da ka kammala</label><select id="certificateCourse" style="width:100%;padding:11px;border:1px solid #e5d8e9;border-radius:8px;margin-bottom:10px"><option value="">Loading courses...</option></select><button type="button" id="requestCertificate">Choose a Completed Course</button><button type="button" id="testCertifier" style="display:block;margin-top:10px;background:#b8860b;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:850;cursor:pointer">🧪 Gwada Certifier (Test Certificate)</button><p id="certificateStatus" style="font-size:12px;margin-top:9px"></p></article><article class="feature-card"><div class="icon">🎉</div><span class="feature-tag">100% FREE LEARNING</span><h3>No Subscription Required</h3><p>Ba a buƙatar biyan kuɗi ko subscription. Buɗe dukkan darussa kyauta, ka yi koyo a lokacin da ya dace da kai.</p></article></div></section>
 <section class="wrap" style="padding:0 0 38px"><div class="sectionhead"><div><h2>My Issued Certificates</h2><p>Certificates you have earned — including FREE course certificates.</p></div></div><div id="certificateList" class="status">Loading certificates…</div></section>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const sb=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
-const freeCertificateCourses=new Set(["computer-fundamentals","html-css"]);
+const freeCertificateCourses=new Set(["computer-fundamentals","html-css","javascript","python-programming","web-development","database-backend","artificial-intelligence","cybersecurity-basics","software-engineering","creating-applications"]);
 const courseNames={"computer-fundamentals":"Computer Fundamentals","html-css":"HTML & CSS","javascript":"JavaScript","python-programming":"Python Programming","web-development":"Web Development","database-backend":"Database & Backend","artificial-intelligence":"Artificial Intelligence","cybersecurity-basics":"Cybersecurity Basics","software-engineering":"Software Engineering","creating-applications":"Creating Applications"};
 const {data:{session}}=await sb.auth.getSession();
 if(session){
@@ -302,28 +302,6 @@ if(session){
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)logStudentActivity("heartbeat");});
  const select=document.getElementById("certificateCourse"),status=document.getElementById("certificateStatus"),button=document.getElementById("requestCertificate");
  const testButton=document.getElementById("testCertifier");
- const monthlyButton=document.getElementById("subscribeMonthly"),monthlyStatus=document.getElementById("monthlyStatus");
- if(monthlyButton&&monthlyStatus){
-  const {data:monthly}=await sb.from("monthly_subscriptions").select("status,current_period_end,cancel_at_period_end").eq("user_id",session.user.id).maybeSingle();
-  if(monthly&&monthly.current_period_end&&new Date(monthly.current_period_end)>new Date()&&["active","non_renewing"].includes(monthly.status)){
-   monthlyButton.textContent=monthly.status==="non_renewing"?"Subscription Will End · View Status":"Subscription Active ✓";
-   monthlyButton.disabled=true;monthlyButton.style.opacity=".7";
-   monthlyStatus.textContent="Damar Premium Courses ɗinka tana aiki har zuwa "+new Date(monthly.current_period_end).toLocaleDateString("en-NG")+(monthly.cancel_at_period_end?" · Ba za a sabunta ta ba.":" · Ana sabunta ta duk wata.");
-  }else if(monthly?.status==="past_due"){
-   monthlyStatus.textContent="Biyan wata-wata bai yi nasara ba. Ka sake biyan kuɗi domin dawo da damar shiga.";
-  }else{
-   monthlyStatus.textContent="Biyan ₦3,000 a wata zai buɗe dukkan Premium Courses.";
-  }
-  monthlyButton.addEventListener("click",async()=>{
-   monthlyButton.disabled=true;monthlyButton.textContent="Ana haɗawa da Paystack…";monthlyStatus.textContent="Ana shirya biyan kuɗin subscription.";
-   try{
-    const {data,error}=await sb.functions.invoke("initialize-monthly-subscription",{body:{}});
-    if(error){let message=error.message;if(error.context?.json){try{const detail=await error.context.json();message=detail.error||detail.message||message}catch{}}throw new Error(message);}
-    if(!data?.authorization_url)throw new Error(data?.error||"Ba a iya fara subscription ba.");
-    location.href=data.authorization_url;
-   }catch(e){monthlyButton.disabled=false;monthlyButton.textContent="Sake Gwada · ₦3,000 / Month";monthlyStatus.textContent=e.message||"An samu matsala wajen fara subscription.";}
-  });
- }
  testButton.addEventListener("click",async()=>{
   testButton.disabled=true;testButton.textContent="Ana gwada Certifier…";status.textContent="Ana ƙoƙarin bayar da test certificate zuwa email ɗin account ɗinka.";
   try{
@@ -363,9 +341,9 @@ if(session){
  list.innerHTML=certs?.length?certs.map(x=>'<div style="padding:15px 0;border-bottom:1px solid #eee"><strong>'+courseNames[x.course_id]+'</strong> · '+x.certificate_number+'<br><span style="display:inline-block;margin:6px 0;color:#16703a;font-size:12px;font-weight:800">✓ Official Institute Certificate</span><br><a href="certificate.html?id='+encodeURIComponent(x.id)+'" style="display:inline-block;margin-top:7px;padding:10px 14px;background:#681d80;color:white;border-radius:7px;text-decoration:none;font-weight:800">View / Download Official Certificate ↗</a></div>').join(''):'Ba ka da certificate tukuna. Ka kammala duk darussa 5 na course sannan ka nema.';
  function updateCertificateChoice(){
   const courseId=select.value,free=freeCertificateCourses.has(courseId);
-  document.getElementById("certificateFeeTag").textContent=free?"FREE CERTIFICATE · NO PAYMENT REQUIRED":"CERTIFICATE · ₦2,000 FOR PREMIUM COURSES";
-  button.textContent=courseId?(free?"Get FREE Certificate →":"Pay ₦2,000 & Get Certificate →"):"Choose a Completed Course";
-  status.textContent=courseId?(free?"Course da certificate kyauta ne.":"Certificate ₦2,000 ne."):"Zaɓin course zai buɗe ne bayan an kammala darussa 5.";
+  document.getElementById("certificateFeeTag").textContent="ALL COURSES + CERTIFICATES FREE · NO PAYMENT REQUIRED";
+  button.textContent=courseId?"Get FREE Certificate →":"Choose a Completed Course";
+  status.textContent=courseId?"Course da certificate kyauta ne.":"Zaɓin course zai buɗe ne bayan an kammala darussa 5.";
 }
 select.addEventListener("change",updateCertificateChoice);updateCertificateChoice();
 button.addEventListener("click",async()=>{
@@ -380,11 +358,7 @@ button.addEventListener("click",async()=>{
     status.textContent="An bayar da certificate kyauta! Ana buɗe shi yanzu…";
     location.href="certificate.html?id="+encodeURIComponent(data.certificate_id);return;
    }
-   status.textContent="Ana haɗawa da Paystack…";
-   const {data,error}=await sb.functions.invoke("initialize-payment",{body:{type:"certificate",course_id:courseId}});
-   if(error){let msg=error.message;if(error.context?.json){try{const x=await error.context.json();msg=x.error||x.message||msg}catch{}}throw new Error(msg);}
-   if(!data?.authorization_url)throw new Error(data?.error||"Ba a iya fara biyan kuɗi ba.");
-   location.href=data.authorization_url;
+   throw new Error("Ba a san wannan course ba. Ka sake zaɓa daga jerin courses.");
   }catch(e){status.textContent=e.message||"An samu matsala.";button.disabled=false;}
  });
 }
@@ -417,11 +391,9 @@ else{
  const displayName=(registeredName||meta.full_name||meta.name||"Student").trim();
  document.getElementById("studentName").textContent=displayName.toLocaleUpperCase("en");
  document.getElementById("studentName").style.display="inline-block";
- const paidPrices={"javascript":5000,"python-programming":7000,"web-development":10000,"database-backend":5000,"artificial-intelligence":5000,"cybersecurity-basics":5000,"software-engineering":5000,"creating-applications":5000};
  document.getElementById("courses").innerHTML=courses.map(c=>{
-  const price=paidPrices[c[0]];
-  const badge=price?'<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:#fff1d8;color:#8a5200;font-size:11px;font-weight:900">PREMIUM · ₦'+price.toLocaleString("en-NG")+'</span>':'<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f8ef;color:#16703a;font-size:11px;font-weight:900">FREE COURSE · FREE CERTIFICATE</span>';
-  return '<article class="card"><div class="icon">'+c[1]+'</div><h3>'+c[2]+'</h3>'+badge+'<p>'+c[3]+'</p><a href="course.html?course='+encodeURIComponent(c[0])+'">'+(price?"View Course & Pay →":"Open Free Course →")+'</a></article>';
+  const badge='<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f8ef;color:#16703a;font-size:11px;font-weight:900">FREE COURSE · FREE CERTIFICATE</span>';
+  return '<article class="card"><div class="icon">'+c[1]+'</div><h3>'+c[2]+'</h3>'+badge+'<p>'+c[3]+'</p><a href="course.html?course='+encodeURIComponent(c[0])+'">Open Free Course →</a></article>';
  }).join("");
 }
 document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.replace("login.html")});
