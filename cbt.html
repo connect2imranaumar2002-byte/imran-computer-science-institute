@@ -14,6 +14,15 @@ a{color:inherit}.btn,button,select{font:inherit}.btn,button{border:0;border-radi
 main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:17px;box-shadow:0 10px 28px #102a4309}.panel h2{margin:0 0 7px;font-size:21px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
 .category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
 .category{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;color:var(--ink);min-height:110px}.category strong{display:block;font-size:16px;margin:7px 0 3px}.category small{color:var(--muted);font-weight:600}.category.active{border:2px solid var(--blue);background:#f3f7ff}
+
+.category{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;overflow:hidden}
+.category .logo-wrap{width:100%;height:76px;display:flex;align-items:center;justify-content:center;background:#f7f9fc;border:1px solid #edf1f6;border-radius:10px;padding:7px}
+.category .exam-logo{display:block;max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain}
+.category .logo-fallback{font-size:26px;font-weight:950;letter-spacing:.04em;color:#2457d6}
+.category strong{margin:4px 0 0}
+.category small{line-height:1.35}
+@media(max-width:700px){.category{min-height:140px}.category .logo-wrap{height:70px}.category .exam-logo{max-height:56px}}
+
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:7px}.field select{width:100%;padding:12px;border:1px solid #cbd9e5;border-radius:10px;background:white;color:var(--ink)}
 .notice{padding:13px;border-radius:11px;background:#edf6ff;color:#24517b;font-size:13px;line-height:1.55}.error{background:#fff0f0;color:#a52d35}.success{background:#eaf8ef;color:#176b37}
 .topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.topic{padding:12px;text-align:left;background:#f7faff;color:var(--ink);border:1px solid var(--line);font-size:13px}.topic.active{border:2px solid var(--teal);background:#eaf8f5}
@@ -33,12 +42,24 @@ main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);bo
 <section id="selection" class="panel hidden">
 <h2>1. Choose an examination</h2><p class="muted">Each examination category has its own question bank and exam style.</p>
 <div class="category-grid" id="categories">
-<button class="category" data-code="jamb"><span>🎓</span><strong>JAMB</strong><small>UTME practice</small></button>
-<button class="category" data-code="waec"><span>📘</span><strong>WAEC</strong><small>Senior school examination</small></button>
-<button class="category" data-code="neco"><span>📝</span><strong>NECO</strong><small>National examination</small></button>
-<button class="category" data-code="software"><span>💻</span><strong>Software</strong><small>Software skills</small></button>
-<button class="category" data-code="computer-science"><span>🖥️</span><strong>Computer Science</strong><small>Computing subjects</small></button>
-<button class="category" data-code="all-education"><span>📚</span><strong>All Education</strong><small>Mixed learning topics</small></button>
+<button class="category" data-code="jamb">
+ <span class="logo-wrap"><img class="exam-logo" src="https://www.jamb.gov.ng/assets/images/logo.png" alt="JAMB official logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>JAMB</span></span>
+ <strong>JAMB</strong><small>UTME practice</small></button>
+<button class="category" data-code="waec">
+ <span class="logo-wrap"><img class="exam-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Waec_logo.png" alt="WAEC logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>WAEC</span></span>
+ <strong>WAEC</strong><small>Senior school examination</small></button>
+<button class="category" data-code="neco">
+ <span class="logo-wrap"><img class="exam-logo" src="https://neco.gov.ng/wp-content/uploads/2024/02/neco-logo.png" alt="NECO logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>NECO</span></span>
+ <strong>NECO</strong><small>National examination</small></button>
+<button class="category" data-code="software">
+ <span class="logo-wrap"><span class="logo-fallback" style="color:#0f766e">DEV</span></span>
+ <strong>Software</strong><small>Software skills</small></button>
+<button class="category" data-code="computer-science">
+ <span class="logo-wrap"><span class="logo-fallback" style="color:#2457d6">CS</span></span>
+ <strong>Computer Science</strong><small>Computing subjects</small></button>
+<button class="category" data-code="all-education">
+ <span class="logo-wrap"><span class="logo-fallback" style="color:#b45309">EDU</span></span>
+ <strong>All Education</strong><small>Mixed learning topics</small></button>
 </div>
 <div class="steps">
 <div class="field"><label for="subject">2. Choose subject / darasi</label><select id="subject" disabled><option value="">Choose examination first</option></select></div>
