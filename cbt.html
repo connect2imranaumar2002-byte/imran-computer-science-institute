@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><meta name="robots" content="noindex,follow">
+<title>CBT Examination Centre | IMRAN COMPUTER SCIENCE INSTITUTE</title>
+<style>
+:root{--ink:#102a43;--blue:#2457d6;--teal:#0f766e;--line:#dce6ef;--muted:#60758a}*{box-sizing:border-box}
+body{margin:0;background:#f3f7fb;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(110deg,#071a2d,#123b5b);color:white;padding:15px 0}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:14px}.brand small{display:block;color:#b8d8e8;font-size:10px;letter-spacing:1.3px;margin-top:3px}
+a{color:inherit}.btn,button,select{font:inherit}.btn,button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}.btn.secondary,button.secondary{background:#e8eff7;color:var(--ink)}button:disabled{opacity:.55;cursor:not-allowed}
+.hero{padding:30px 0 22px;background:radial-gradient(ellipse at 90% 10%,#d9f2f0,transparent 40%),linear-gradient(115deg,#eaf1fb,#fff);border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.16em;font-weight:900;color:var(--teal)}h1{font-size:clamp(25px,5vw,38px);margin:8px 0;color:var(--ink)}.hero p{color:var(--muted);margin:0;line-height:1.6}
+main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:17px;box-shadow:0 10px 28px #102a4309}.panel h2{margin:0 0 7px;font-size:21px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.category{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;color:var(--ink);min-height:110px}.category strong{display:block;font-size:16px;margin:7px 0 3px}.category small{color:var(--muted);font-weight:600}.category.active{border:2px solid var(--blue);background:#f3f7ff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:7px}.field select{width:100%;padding:12px;border:1px solid #cbd9e5;border-radius:10px;background:white;color:var(--ink)}
+.notice{padding:13px;border-radius:11px;background:#edf6ff;color:#24517b;font-size:13px;line-height:1.55}.error{background:#fff0f0;color:#a52d35}.success{background:#eaf8ef;color:#176b37}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.topic{padding:12px;text-align:left;background:#f7faff;color:var(--ink);border:1px solid var(--line);font-size:13px}.topic.active{border:2px solid var(--teal);background:#eaf8f5}
+.exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.timer{font-size:19px;font-weight:950;color:#b45309;font-variant-numeric:tabular-nums}.progress{height:8px;border-radius:20px;background:#eaf0f5;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));width:0}
+.question{font-size:19px;line-height:1.6;font-weight:800;margin:18px 0}.option{display:flex;align-items:flex-start;gap:11px;padding:14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;color:#29465e;cursor:pointer}.option.selected{border-color:var(--blue);background:#eff4ff}.option input{margin-top:4px;accent-color:var(--blue)}
+.palette{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:17px 0}.palette button{padding:9px 0;background:#edf2f7;color:var(--ink);font-size:12px}.palette button.done{background:#d8f2e8;color:#116149}.palette button.current{outline:2px solid var(--blue);background:#e8efff}
+.exam-actions{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}.set-label{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--teal)}
+.result-score{font-size:42px;font-weight:950;color:var(--ink);margin:7px 0}.hidden{display:none!important}
+@media(max-width:700px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.panel{padding:15px}.question{font-size:17px}.palette{grid-template-columns:repeat(5,minmax(0,1fr))}.topic-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="dashboard.html" style="text-decoration:none">IMRAN COMPUTER SCIENCE INSTITUTE<small>STUDENT CBT CENTRE</small></a><a class="btn secondary" href="dashboard.html">← Dashboard</a></div></header>
+<section class="hero"><div class="wrap"><span class="kicker">PRACTICE · PREPARE · EXCEL</span><h1>Computer-Based Test Centre</h1><p>Zaɓi jarabawa, darasi da topic. Choose your exam, subject and topic, then begin your practice test.</p></div></section>
+<main class="wrap">
+<div id="status" class="notice">Checking your student account…</div>
+<section id="selection" class="panel hidden">
+<h2>1. Choose an examination</h2><p class="muted">Each examination category has its own question bank and exam style.</p>
+<div class="category-grid" id="categories">
+<button class="category" data-code="jamb"><span>🎓</span><strong>JAMB</strong><small>UTME practice</small></button>
+<button class="category" data-code="waec"><span>📘</span><strong>WAEC</strong><small>Senior school examination</small></button>
+<button class="category" data-code="neco"><span>📝</span><strong>NECO</strong><small>National examination</small></button>
+<button class="category" data-code="software"><span>💻</span><strong>Software</strong><small>Software skills</small></button>
+<button class="category" data-code="computer-science"><span>🖥️</span><strong>Computer Science</strong><small>Computing subjects</small></button>
+<button class="category" data-code="all-education"><span>📚</span><strong>All Education</strong><small>Mixed learning topics</small></button>
+</div>
+<div class="steps">
+<div class="field"><label for="subject">2. Choose subject / darasi</label><select id="subject" disabled><option value="">Choose examination first</option></select></div>
+<div class="field"><label>3. Choose topic / batu</label><div class="muted" id="topicCount">Choose a subject to view its topics.</div></div>
+<div class="field"><label>Exam format</label><div class="notice">20 questions · 2 sets of 10 · 40 minutes · Pass mark 60%</div></div>
+</div>
+<div id="topics" class="topic-list"></div>
+<div style="display:flex;justify-content:flex-end;margin-top:17px"><button id="startBtn" disabled>Start examination →</button></div>
+</section>
+<section id="exam" class="panel hidden">
+<div class="exam-top"><div><span class="kicker" id="examMeta">EXAMINATION</span><h2 id="examTitle">Practice Test</h2><div class="muted" id="examTopic"></div></div><div class="timer" id="timer">40:00</div></div>
+<div class="progress"><span id="progressFill"></span></div>
+<div class="exam-top"><span class="set-label" id="setLabel">SET 1 · QUESTIONS 1–10</span><span class="muted" id="questionCount">Question 1 of 20</span></div>
+<div id="questionText" class="question"></div><div id="options"></div>
+<div id="palette" class="palette"></div>
+<div class="exam-actions"><button id="prevBtn" class="secondary">← Previous</button><div style="display:flex;gap:8px"><button id="nextBtn">Next →</button><button id="submitBtn" class="hidden" style="background:#0f766e">Submit Exam</button></div></div>
+<p class="muted">Your answers are saved in this page while you work. Submit after completing Set 1 and Set 2. Tab changes may be recorded for exam integrity.</p>
+</section>
+<section id="result" class="panel hidden"><span class="kicker">EXAM RESULT</span><h2 id="resultTitle">Your result</h2><div class="result-score" id="score"></div><div class="notice" id="resultStatus"></div><div id="review"></div><div style="margin-top:18px;display:flex;gap:9px;flex-wrap:wrap"><button id="againBtn">Try another attempt</button><a class="btn secondary" href="dashboard.html" style="text-decoration:none">Return to dashboard</a></div></section>
+</main>
+<script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const supabase=createClient("https://jswfiuxoftvhdjnwftzn.supabase.co","sb_publishable_uqXBnDpbrqEGb_QL3EMGzQ_dqMfRmeu");
+const $=id=>document.getElementById(id);
+const state={examCode:"",subject:"",topic:null,topics:[],questions:[],answers:{},index:0,attempt:null,expiresAt:0,timerId:null,submitting:false};
+const labels={jamb:"JAMB",waec:"WAEC",neco:"NECO",software:"Software", "computer-science":"Computer Science","all-education":"All Education"};
+function status(message,error=false){$("status").textContent=message;$("status").className="notice"+(error?" error":"");}
+async function invoke(body){const {data,error}=await supabase.functions.invoke("exam-engine",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function init(){const {data:{session}}=await supabase.auth.getSession();if(!session){status("Please sign in to your student account before entering the CBT centre.",true);return;}status("Account verified. Choose an examination category below.");$("selection").classList.remove("hidden");}
+$("categories").addEventListener("click",async e=>{const b=e.target.closest("[data-code]");if(!b)return;state.examCode=b.dataset.code;state.subject="";state.topic=null;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));$("subject").disabled=true;$("subject").innerHTML="<option>Loading subjects…</option>";$("topics").innerHTML="";$("startBtn").disabled=true;
+try{const d=await invoke({action:"catalog",exam_code:state.examCode});const subjects=d.subjects||[];$("subject").innerHTML='<option value="">Select a subject</option>'+subjects.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("");$("subject").disabled=!subjects.length;if(!subjects.length)status("No subjects have been added for this category yet.",true);else status(labels[state.examCode]+" subjects loaded. Choose a subject.",false);}
+catch(err){status(err.message||"Could not load subjects.",true);$("subject").innerHTML='<option value="">Unable to load</option>';}
+});
+$("subject").addEventListener("change",()=>{state.subject=$("subject").value;state.topic=null;state.topics=[];$("topics").innerHTML="";$("startBtn").disabled=true;if(!state.subject)return;invoke({action:"catalog",exam_code:state.examCode}).then(d=>{state.topics=(d.topics||[]).filter(t=>t.subject===state.subject);$("topicCount").textContent=state.topics.length+" topics available";$("topics").innerHTML=state.topics.map(t=>'<button class="topic" data-topic="'+escapeHtml(t.topic_slug)+'">'+escapeHtml(t.topic_name_en)+'</button>').join("");}).catch(e=>status(e.message,true));});
+$("topics").addEventListener("click",e=>{const b=e.target.closest("[data-topic]");if(!b)return;state.topic=state.topics.find(t=>t.topic_slug===b.dataset.topic);document.querySelectorAll(".topic").forEach(x=>x.classList.toggle("active",x===b));$("startBtn").disabled=!state.topic;});
+$("startBtn").addEventListener("click",async()=>{if(!state.topic)return;$("startBtn").disabled=true;$("startBtn").textContent="Preparing exam…";try{const d=await invoke({action:"start",exam_code:state.examCode,subject:state.subject,topic_slug:state.topic.topic_slug,language:"en"});state.attempt=d.attempt;state.questions=d.questions;state.answers={};state.index=0;state.expiresAt=Date.now()+d.duration_seconds*1000;$("selection").classList.add("hidden");$("exam").classList.remove("hidden");$("examMeta").textContent=labels[state.examCode].toUpperCase()+" · "+state.subject.toUpperCase();$("examTitle").textContent=state.subject;$("examTopic").textContent=state.topic.topic_name_en;$("status").classList.add("hidden");renderQuestion();startTimer();}catch(e){status(e.message||"Could not start exam.",true);}finally{$("startBtn").disabled=!state.topic;$("startBtn").textContent="Start examination →";}});
+function renderQuestion(){const q=state.questions[state.index];if(!q)return;const n=state.index+1;$("setLabel").textContent=n<=10?"SET 1 · QUESTIONS 1–10":"SET 2 · QUESTIONS 11–20";$("questionCount").textContent="Question "+n+" of 20";$("progressFill").style.width=(n/20*100)+"%";$("questionText").textContent=n+". "+q.prompt;$("options").innerHTML=q.options.map((o,i)=>'<label class="option '+(state.answers[q.id]===i?"selected":"")+'"><input type="radio" name="answer" value="'+i+'" '+(state.answers[q.id]===i?"checked":"")+'><span><b>'+String.fromCharCode(65+i)+'.</b> '+escapeHtml(o)+'</span></label>').join("");$("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{state.answers[q.id]=Number(input.value);renderQuestion();}));$("palette").innerHTML=state.questions.map((x,i)=>'<button class="'+(i===state.index?"current ":"")+(state.answers[x.id]!==undefined?"done":"")+'" data-index="'+i+'">'+(i+1)+'</button>').join("");$("palette").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{state.index=Number(b.dataset.index);renderQuestion();}));$("prevBtn").disabled=state.index===0;$("nextBtn").classList.toggle("hidden",state.index===19);$("submitBtn").classList.toggle("hidden",state.index!==19);$("submitBtn").textContent=state.index>=10?"Submit Exam":"Finish Set 1 & continue";}
+$("prevBtn").addEventListener("click",()=>{if(state.index>0){state.index--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(state.index<19){state.index++;renderQuestion();}});
+$("submitBtn").addEventListener("click",async()=>{if(state.index<19){state.index=10;renderQuestion();return;}if(!confirm("Submit your exam now? You will not be able to change your answers."))return;await submitExam();});
+function startTimer(){clearInterval(state.timerId);const tick=()=>{const left=Math.max(0,Math.ceil((state.expiresAt-Date.now())/1000));$("timer").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");if(!left){clearInterval(state.timerId);submitExam(true);}};tick();state.timerId=setInterval(tick,1000);}
+async function submitExam(auto=false){if(state.submitting)return;state.submitting=true;$("submitBtn").disabled=true;$("submitBtn").textContent="Submitting…";try{const d=await invoke({action:"submit",attempt_id:state.attempt.id,answers:state.answers});clearInterval(state.timerId);showResult(d.result);}catch(e){status(e.message||"Submission failed. Please retry.",true);$("submitBtn").disabled=false;$("submitBtn").textContent="Retry Submit";state.submitting=false;}}
+function showResult(r){$("exam").classList.add("hidden");$("result").classList.remove("hidden");$("resultTitle").textContent=state.subject+" · "+state.topic.topic_name_en;$("score").textContent=r.score+" / "+r.total+" ("+r.percentage+"%)";$("resultStatus").textContent=r.expired?"Time expired. Your attempt has been recorded.":r.passed?"PASS — Well done!":"NOT PASSED — Review the explanations and try again."; $("resultStatus").className="notice "+(r.passed?"success":"error");$("review").innerHTML=(r.details||[]).map((d,i)=>'<div style="border-top:1px solid #e5edf4;padding:13px 0"><b>'+(i+1)+'. '+escapeHtml(d.prompt)+'</b><p class="muted">Your answer: '+escapeHtml(d.selected_option||"Not answered")+'</p><p style="color:'+(d.correct?'#087f68':'#b45309')+';font-size:13px;font-weight:800">Correct answer: '+escapeHtml(d.correct_option)+'</p><p class="muted">'+escapeHtml(d.explanation||"")+'</p></div>').join("");}
+$("againBtn").addEventListener("click",()=>location.reload());
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.attempt)invoke({action:"event",attempt_id:state.attempt.id,event:{type:"visibility_hidden"}}).catch(()=>{});});
+window.addEventListener("blur",()=>{if(state.attempt)invoke({action:"event",attempt_id:state.attempt.id,event:{type:"window_blur"}}).catch(()=>{});});
+init().catch(e=>status(e.message||"Unable to verify account.",true));
+</script>
+</body></html>
