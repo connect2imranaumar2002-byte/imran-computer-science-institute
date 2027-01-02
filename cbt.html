@@ -18,7 +18,7 @@ main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);bo
 .category{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;overflow:hidden}
 .category .logo-wrap{width:100%;height:76px;display:flex;align-items:center;justify-content:center;background:#f7f9fc;border:1px solid #edf1f6;border-radius:10px;padding:7px}
 .category .exam-logo{display:block;max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain}
-.category .logo-fallback{display:block;font-size:26px;font-weight:950;letter-spacing:.04em;color:#2457d6}.category [hidden]{display:none!important}
+.category .logo-fallback{display:block;font-size:26px;font-weight:950;letter-spacing:.04em;color:#2457d6}.category .logo-art{width:62px;height:62px;display:block}.category .logo-mark{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%}.category .logo-mark b{font-size:23px;letter-spacing:.04em}.category [hidden]{display:none!important}
 .category strong{margin:4px 0 0}
 .category small{line-height:1.35}
 @media(max-width:700px){.category{min-height:140px}.category .logo-wrap{height:70px}.category .exam-logo{max-height:56px}}
@@ -43,22 +43,22 @@ main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);bo
 <h2>1. Choose an examination</h2><p class="muted">Each examination category has its own question bank and exam style.</p>
 <div class="category-grid" id="categories">
 <button class="category" data-code="jamb">
- <span class="logo-wrap"><img class="exam-logo" hidden src="https://www.jamb.gov.ng/assets/images/logo.png" alt="JAMB official logo" onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="logo-fallback" style="color:#15803d">JAMB</span></span>
+ <span class="logo-wrap"><span class="logo-mark" aria-label="JAMB logo"><svg class="logo-art" viewBox="0 0 100 100" role="img" aria-label="Green JAMB-inspired education crest"><circle cx="50" cy="43" r="35" fill="#15803d"/><circle cx="50" cy="43" r="29" fill="none" stroke="white" stroke-width="2"/><path d="M29 48 Q39 43 50 51 Q61 43 71 48 L71 65 Q60 60 50 67 Q40 60 29 65Z" fill="white"/><path d="M50 14 L44 30 H56Z" fill="#f6ba66"/><path d="M50 28 V43" stroke="#f6ba66" stroke-width="4" stroke-linecap="round"/><text x="50" y="91" font-size="15" font-weight="900" text-anchor="middle" fill="#15803d">JAMB</text></svg><b style="color:#15803d">JAMB</b></span></span>
  <strong>JAMB</strong><small>UTME practice</small></button>
 <button class="category" data-code="waec">
- <span class="logo-wrap"><img class="exam-logo" hidden src="https://commons.wikimedia.org/wiki/Special:FilePath/Waec_logo.png" alt="WAEC logo" onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="logo-fallback">WAEC</span></span>
+ <span class="logo-wrap"><span class="logo-mark"><img class="exam-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Waec_logo.png" alt="WAEC logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b class="logo-fallback" hidden>WAEC</b></span></span>
  <strong>WAEC</strong><small>Senior school examination</small></button>
 <button class="category" data-code="neco">
- <span class="logo-wrap"><img class="exam-logo" hidden src="https://neco.gov.ng/wp-content/uploads/2024/02/neco-logo.png" alt="NECO logo" onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="logo-fallback" style="color:#15803d">NECO</span></span>
+ <span class="logo-wrap"><span class="logo-mark" aria-label="NECO logo"><svg class="logo-art" viewBox="0 0 100 100" role="img" aria-label="Gold and green NECO-inspired examination crest"><path d="M50 5 L88 28 L82 73 L50 95 L18 73 L12 28Z" fill="#eab308" stroke="#15803d" stroke-width="5"/><path d="M50 22 L44 40 H56Z" fill="#15803d"/><path d="M50 38 V58" stroke="#15803d" stroke-width="4" stroke-linecap="round"/><path d="M31 60 Q40 54 50 61 Q60 54 69 60 L69 72 Q59 67 50 74 Q41 67 31 72Z" fill="#fff"/><text x="50" y="88" font-size="13" font-weight="900" text-anchor="middle" fill="#14532d">NECO</text></svg><b style="color:#15803d">NECO</b></span></span>
  <strong>NECO</strong><small>National examination</small></button>
 <button class="category" data-code="software">
- <span class="logo-wrap"><span class="logo-fallback" style="color:#0f766e">DEV</span></span>
+ <span class="logo-wrap"><span class="logo-mark"><svg class="logo-art" viewBox="0 0 100 100" role="img" aria-label="Software development logo"><rect x="12" y="18" width="76" height="62" rx="12" fill="#0f766e"/><path d="M39 35 L25 49 L39 63 M61 35 L75 49 L61 63 M56 30 L44 68" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="color:#0f766e">DEV</b></span></span>
  <strong>Software</strong><small>Software skills</small></button>
 <button class="category" data-code="computer-science">
- <span class="logo-wrap"><span class="logo-fallback" style="color:#2457d6">CS</span></span>
+ <span class="logo-wrap"><span class="logo-mark"><svg class="logo-art" viewBox="0 0 100 100" role="img" aria-label="Computer science microchip logo"><rect x="25" y="25" width="50" height="50" rx="8" fill="#2457d6"/><rect x="36" y="36" width="28" height="28" rx="4" fill="none" stroke="white" stroke-width="4"/><path d="M38 12V25 M50 12V25 M62 12V25 M38 75V88 M50 75V88 M62 75V88 M12 38H25 M12 50H25 M12 62H25 M75 38H88 M75 50H88 M75 62H88" stroke="#2457d6" stroke-width="5" stroke-linecap="round"/></svg><b style="color:#2457d6">CS</b></span></span>
  <strong>Computer Science</strong><small>Computing subjects</small></button>
 <button class="category" data-code="all-education">
- <span class="logo-wrap"><span class="logo-fallback" style="color:#b45309">EDU</span></span>
+ <span class="logo-wrap"><span class="logo-mark"><svg class="logo-art" viewBox="0 0 100 100" role="img" aria-label="Education graduation cap logo"><path d="M8 36 L50 16 L92 36 L50 56Z" fill="#b45309"/><path d="M25 48 V68 Q50 88 75 68 V48" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><path d="M90 38 V65" stroke="#92400e" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="70" r="5" fill="#92400e"/></svg><b style="color:#b45309">EDU</b></span></span>
  <strong>All Education</strong><small>Mixed learning topics</small></button>
 </div>
 <div class="steps">
