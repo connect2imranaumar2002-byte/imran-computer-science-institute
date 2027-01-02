@@ -18,7 +18,7 @@ main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);bo
 .category{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;overflow:hidden}
 .category .logo-wrap{width:100%;height:76px;display:flex;align-items:center;justify-content:center;background:#f7f9fc;border:1px solid #edf1f6;border-radius:10px;padding:7px}
 .category .exam-logo{display:block;max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain}
-.category .logo-fallback{font-size:26px;font-weight:950;letter-spacing:.04em;color:#2457d6}
+.category .logo-fallback{display:block;font-size:26px;font-weight:950;letter-spacing:.04em;color:#2457d6}.category [hidden]{display:none!important}
 .category strong{margin:4px 0 0}
 .category small{line-height:1.35}
 @media(max-width:700px){.category{min-height:140px}.category .logo-wrap{height:70px}.category .exam-logo{max-height:56px}}
@@ -43,13 +43,13 @@ main{padding:25px 0 60px}.panel{background:white;border:1px solid var(--line);bo
 <h2>1. Choose an examination</h2><p class="muted">Each examination category has its own question bank and exam style.</p>
 <div class="category-grid" id="categories">
 <button class="category" data-code="jamb">
- <span class="logo-wrap"><img class="exam-logo" src="https://www.jamb.gov.ng/assets/images/logo.png" alt="JAMB official logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>JAMB</span></span>
+ <span class="logo-wrap"><img class="exam-logo" hidden src="https://www.jamb.gov.ng/assets/images/logo.png" alt="JAMB official logo" onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="logo-fallback" style="color:#15803d">JAMB</span></span>
  <strong>JAMB</strong><small>UTME practice</small></button>
 <button class="category" data-code="waec">
- <span class="logo-wrap"><img class="exam-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Waec_logo.png" alt="WAEC logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>WAEC</span></span>
+ <span class="logo-wrap"><img class="exam-logo" hidden src="https://commons.wikimedia.org/wiki/Special:FilePath/Waec_logo.png" alt="WAEC logo" onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="logo-fallback">WAEC</span></span>
  <strong>WAEC</strong><small>Senior school examination</small></button>
 <button class="category" data-code="neco">
- <span class="logo-wrap"><img class="exam-logo" src="https://neco.gov.ng/wp-content/uploads/2024/02/neco-logo.png" alt="NECO logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>NECO</span></span>
+ <span class="logo-wrap"><img class="exam-logo" hidden src="https://neco.gov.ng/wp-content/uploads/2024/02/neco-logo.png" alt="NECO logo" onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="logo-fallback" style="color:#15803d">NECO</span></span>
  <strong>NECO</strong><small>National examination</small></button>
 <button class="category" data-code="software">
  <span class="logo-wrap"><span class="logo-fallback" style="color:#0f766e">DEV</span></span>
